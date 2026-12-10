@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit — UI Kit</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="ui.js"></script>
+  <script src="docs.js"></script>
+</head>
+<body>
+
+<header class="docs-top">
+  <button class="docs-menu" aria-label="Menu">☰</button>
+  <span class="brand">◆ Kit</span><span class="version">v1.0</span>
+  <span class="spacer"></span>
+  <a href="example.html">Example page</a>
+  <a href="ui.css" download>ui.css</a>
+  <a href="ui.js" download>ui.js</a>
+  <div class="segmented" data-segmented id="docs-theme" aria-label="Theme">
+    <button aria-pressed="true" value="auto">Auto</button><button aria-pressed="false" value="light">Light</button><button aria-pressed="false" value="dark">Dark</button>
+  </div>
+</header>
+
+<div class="docs">
+<nav class="docs-side">
+  <input class="input" type="search" placeholder="Search" aria-label="Search components">
+  <h6>Getting started</h6>
+  <a href="#install">Install</a>
+  <h6>Foundations</h6>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#spacing">Spacing &amp; shape</a>
+  <a href="#layout">Layout</a>
+  <h6>Actions</h6>
+  <a href="#button">Button</a>
+  <a href="#link">Link</a>
+  <a href="#segmented">Segmented control</a>
+  <h6>Forms</h6>
+  <a href="#input">Text field</a>
+  <a href="#float">Floating label</a>
+  <a href="#select">Select</a>
+  <a href="#textarea">Text area</a>
+  <a href="#check">Checkbox &amp; radio</a>
+  <a href="#switch">Switch</a>
+  <a href="#option">Option picker</a>
+  <a href="#swatches">Color swatches</a>
+  <h6>Content</h6>
+  <a href="#card">Card</a>
+  <a href="#tile">Tile</a>
+  <a href="#hero">Hero</a>
+  <a href="#badge">Badge</a>
+  <a href="#avatar">Avatar</a>
+  <a href="#specs">Spec list</a>
+  <a href="#table">Table</a>
+  <a href="#accordion">Accordion</a>
+  <h6>Feedback</h6>
+  <a href="#alert">Alert</a>
+  <a href="#banner">Banner</a>
+  <a href="#toast">Toast</a>
+  <a href="#modal">Modal</a>
+  <a href="#spinner">Spinner</a>
+  <h6>Navigation</h6>
+  <a href="#nav">Nav bar</a>
+  <a href="#subnav">Sub nav</a>
+  <a href="#tabs">Tabs</a>
+  <a href="#footer">Footer</a>
+  <h6>Motion</h6>
+  <a href="#reveal">Reveal on scroll</a>
+</nav>
+
+<main class="docs-main">
+
+<div class="docs-intro">
+  <h1>Kit</h1>
+  <p>A small UI kit with a clean, minimal look. One CSS file, one optional JS file, no build step. Every component below is live — copy the markup and go.</p>
+</div>
+
+<!-- ============ GETTING STARTED ============ -->
+<section class="doc" id="install">
+  <h2>Install</h2>
+  <p>Add the stylesheet. Add the script only if you use tabs, segmented controls, toasts, theme switching or reveal-on-scroll.</p>
+  <div class="ex-code" style="border: 1px solid var(--border); border-radius: 14px; margin-top: 16px"><pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;script src="ui.js"&gt;&lt;/script&gt;</code></pre></div>
+  <h3>Theming</h3>
+  <p>Light and dark follow the system. Force one with <code>&lt;html data-theme="dark"&gt;</code> or <code>ui.setTheme("light" | "dark" | "auto")</code>. Restyle by overriding tokens:</p>
+  <div class="ex-code" style="border: 1px solid var(--border); border-radius: 14px; margin-top: 12px"><pre><code>:root {
+  --accent: #bf5af2;
+  --radius-lg: 24px;
+}</code></pre></div>
+</section>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section class="doc" id="colors">
+  <h2>Colors</h2>
+  <p>All color comes from CSS variables. Values update with the theme.</p>
+  <h3>Neutrals</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--bg"><div class="chip" style="background: var(--bg)"></div><div><code>--bg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--surface"><div class="chip" style="background: var(--surface)"></div><div><code>--surface</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--surface-2"><div class="chip" style="background: var(--surface-2)"></div><div><code>--surface-2</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--border"><div class="chip" style="background: var(--border)"></div><div><code>--border</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--muted"><div class="chip" style="background: var(--muted)"></div><div><code>--muted</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--text"><div class="chip" style="background: var(--text)"></div><div><code>--text</code><div class="val"></div></div></div>
+  </div>
+  <h3>Accent &amp; status</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--accent"><div class="chip" style="background: var(--accent)"></div><div><code>--accent</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--link"><div class="chip" style="background: var(--link)"></div><div><code>--link</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--success"><div class="chip" style="background: var(--success)"></div><div><code>--success</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--warning"><div class="chip" style="background: var(--warning)"></div><div><code>--warning</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--danger"><div class="chip" style="background: var(--danger)"></div><div><code>--danger</code><div class="val"></div></div></div>
+  </div>
+</section>
+
+<section class="doc" id="typography">
+  <h2>Typography</h2>
+  <p>The system font. Headlines are large, semibold and tightly spaced; body text is 17px. Sizes step down on small screens.</p>
+  <div style="margin-top: 20px">
+    <div class="type-row"><div class="meta"><code>.headline-xl</code>80 / 600</div><div class="headline-xl">Big idea.</div></div>
+    <div class="type-row"><div class="meta"><code>.headline</code>56 / 600</div><div class="headline">Headline</div></div>
+    <div class="type-row"><div class="meta"><code>.title</code>40 / 600</div><div class="title">Section title</div></div>
+    <div class="type-row"><div class="meta"><code>.subhead</code>28 / 400</div><div class="subhead">A subhead that explains.</div></div>
+    <div class="type-row"><div class="meta"><code>body</code>17 / 400</div><div>Body text is set at 17px with comfortable line height for reading.</div></div>
+    <div class="type-row"><div class="meta"><code>.eyebrow</code>17 / 600</div><div class="eyebrow">New</div></div>
+    <div class="type-row"><div class="meta"><code>.caption</code>12 / 400</div><div class="caption">Small print and footnotes.</div></div>
+    <div class="type-row"><div class="meta"><code>.gradient-text</code></div><div class="subhead gradient-text">Made for everything.</div></div>
+  </div>
+</section>
+
+<section class="doc" id="spacing">
+  <h2>Spacing &amp; shape</h2>
+  <p>Spacing is built on an 8px unit (<code>--space</code>). Corners get rounder as things get bigger.</p>
+  <h3>Spacing</h3>
+  <div class="scale-row"><code>calc(var(--space) * 1)</code><div class="bar" style="width: 8px"></div>8</div>
+  <div class="scale-row"><code>calc(var(--space) * 2)</code><div class="bar" style="width: 16px"></div>16</div>
+  <div class="scale-row"><code>calc(var(--space) * 3)</code><div class="bar" style="width: 24px"></div>24</div>
+  <div class="scale-row"><code>calc(var(--space) * 5)</code><div class="bar" style="width: 40px"></div>40</div>
+  <div class="scale-row"><code>calc(var(--space) * 8)</code><div class="bar" style="width: 64px"></div>64</div>
+  <div class="scale-row"><code>.section</code><div class="bar" style="width: 100px"></div>100 (section padding)</div>
+  <h3>Radius &amp; elevation</h3>
+  <div class="shape-row">
+    <div><div class="shape" style="border-radius: var(--radius)"></div><code>--radius</code> 12</div>
+    <div><div class="shape" style="border-radius: var(--radius-lg)"></div><code>--radius-lg</code> 18</div>
+    <div><div class="shape" style="border-radius: var(--radius-xl)"></div><code>--radius-xl</code> 28</div>
+    <div><div class="shape" style="border-radius: var(--pill); width: 160px"></div><code>--pill</code></div>
+    <div><div class="shape" style="border-radius: var(--radius-lg); box-shadow: var(--shadow); border: 0; background: var(--bg)"></div><code>--shadow</code></div>
+  </div>
+</section>
+
+<section class="doc" id="layout">
+  <h2>Layout</h2>
+  <p>A centered 980px <code>.container</code> (<code>.wide</code> for 1440px), <code>.section</code> for vertical rhythm (<code>.alt</code> for a gray band), and flex/grid helpers.</p>
+  <div class="ex" data-title="Row, stack and grid" data-bg="surface">
+    <div class="grid">
+      <div class="card">One</div>
+      <div class="card">Two</div>
+      <div class="card">Three</div>
+    </div>
+  </div>
+  <p class="classes"><code>.container</code><code>.wide</code><code>.section</code><code>.alt</code><code>.row</code><code>.row.center</code><code>.stack</code><code>.grid</code><code>.grid.two</code><code>.center</code><code>.muted</code></p>
+</section>
+
+<!-- ============ ACTIONS ============ -->
+<section class="doc" id="button">
+  <h2>Button</h2>
+  <p>Pill-shaped. Use one primary button per view; pair it with a secondary.</p>
+  <div class="ex" data-title="Variants">
+    <div class="row">
+      <button class="btn">Primary</button>
+      <button class="btn secondary">Secondary</button>
+      <button class="btn gray">Gray</button>
+      <button class="btn dark">Dark</button>
+      <button class="btn danger">Delete</button>
+    </div>
+  </div>
+  <div class="ex" data-title="Sizes">
+    <div class="row">
+      <button class="btn sm">Small</button>
+      <button class="btn">Medium</button>
+      <button class="btn lg">Large</button>
+    </div>
+  </div>
+  <div class="ex" data-title="States">
+    <div class="row">
+      <button class="btn" disabled>Disabled</button>
+      <button class="btn gray"><span class="spinner" style="width:14px;height:14px"></span> Loading</button>
+    </div>
+  </div>
+  <div class="ex" data-title="Full width">
+    <div style="max-width: 360px"><button class="btn lg block">Continue</button></div>
+  </div>
+  <p class="classes"><code>.btn</code><code>.secondary</code><code>.gray</code><code>.dark</code><code>.danger</code><code>.sm</code><code>.lg</code><code>.block</code></p>
+</section>
+
+<section class="doc" id="link">
+  <h2>Link</h2>
+  <p>Plain links, or links with a trailing chevron for "go somewhere" actions.</p>
+  <div class="ex">
+    <div class="links" style="justify-content: flex-start">
+      <a href="#">Plain link</a>
+      <a class="link-chevron" href="#">Learn more</a>
+      <a class="link-chevron" href="#">Buy</a>
+    </div>
+  </div>
+  <p class="classes"><code>.link-chevron</code><code>.links</code></p>
+</section>
+
+<section class="doc" id="segmented">
+  <h2>Segmented control</h2>
+  <p>Pick one of a few options. Needs <code>ui.js</code>; listen for the <code>change</code> event.</p>
+  <div class="ex">
+    <div class="segmented" data-segmented>
+      <button aria-pressed="true">Day</button>
+      <button aria-pressed="false">Week</button>
+      <button aria-pressed="false">Month</button>
+      <button aria-pressed="false">Year</button>
+    </div>
+  </div>
+  <div class="ex-code" style="border: 1px solid var(--border); border-radius: 14px; margin-top: 12px"><pre><code>el.addEventListener("change", (e) =&gt; console.log(e.detail)); // "Week"</code></pre></div>
+</section>
+
+<!-- ============ FORMS ============ -->
+<section class="doc" id="input">
+  <h2>Text field</h2>
+  <p>Tall, rounded fields with a blue focus ring. Wrap in <code>.field</code> for a label, hint or error.</p>
+  <div class="ex" data-title="With label and hint">
+    <div class="field" style="max-width: 420px">
+      <label for="f1">Name</label>
+      <input id="f1" class="input" placeholder="Sam Rivera">
+      <span class="hint">As it appears on your card.</span>
+    </div>
+  </div>
+  <div class="ex" data-title="Error">
+    <div class="field" style="max-width: 420px">
+      <label for="f2">Email</label>
+      <input id="f2" class="input" value="not-an-email" aria-invalid="true">
+      <span class="error">Enter a valid email address.</span>
+    </div>
+  </div>
+  <p class="classes"><code>.field</code><code>.input</code><code>.hint</code><code>.error</code><code>aria-invalid="true"</code></p>
+</section>
+
+<section class="doc" id="float">
+  <h2>Floating label</h2>
+  <p>The label sits inside the field and shrinks up when you type. The input needs <code>placeholder=" "</code>.</p>
+  <div class="ex">
+    <div class="stack" style="max-width: 420px">
+      <div class="float"><input id="fl1" class="input" placeholder=" "><label for="fl1">Email or Phone Number</label></div>
+      <div class="float"><input id="fl2" class="input" type="password" placeholder=" "><label for="fl2">Password</label></div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="select">
+  <h2>Select</h2>
+  <div class="ex">
+    <select class="select" style="max-width: 420px" aria-label="Country">
+      <option>United States</option>
+      <option>Canada</option>
+      <option>United Kingdom</option>
+    </select>
+  </div>
+</section>
+
+<section class="doc" id="textarea">
+  <h2>Text area</h2>
+  <div class="ex">
+    <textarea class="textarea" style="max-width: 420px" placeholder="Message"></textarea>
+  </div>
+</section>
+
+<section class="doc" id="check">
+  <h2>Checkbox &amp; radio</h2>
+  <div class="ex">
+    <div class="row" style="gap: 28px">
+      <label class="check"><input type="checkbox" checked> Remember me</label>
+      <label class="check"><input type="radio" name="bill" checked> Monthly</label>
+      <label class="check"><input type="radio" name="bill"> Yearly</label>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="switch">
+  <h2>Switch</h2>
+  <p>For settings that take effect right away.</p>
+  <div class="ex">
+    <div class="stack">
+      <label class="switch"><input type="checkbox" role="switch" checked> Notifications</label>
+      <label class="switch"><input type="checkbox" role="switch"> Low power mode</label>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="option">
+  <h2>Option picker</h2>
+  <p>Large selectable boxes for choosing one option, like a configurator. Wraps a hidden radio.</p>
+  <div class="ex">
+    <div class="stack" style="max-width: 420px; gap: 12px">
+      <label class="option"><input type="radio" name="storage" checked><div class="row"><strong>256GB</strong><span>$999</span></div></label>
+      <label class="option"><input type="radio" name="storage"><div class="row"><strong>512GB</strong><span>$1,199</span></div></label>
+      <label class="option"><input type="radio" name="storage"><div class="row"><strong>1TB</strong><span>$1,399</span></div></label>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="swatches">
+  <h2>Color swatches</h2>
+  <p>Uses the segmented-control behavior from <code>ui.js</code>.</p>
+  <div class="ex">
+    <div class="swatches" data-segmented>
+      <button class="swatch" aria-pressed="true" value="Graphite" style="background:#3a3a3c" aria-label="Graphite"></button>
+      <button class="swatch" aria-pressed="false" value="Ocean" style="background:#0071e3" aria-label="Ocean"></button>
+      <button class="swatch" aria-pressed="false" value="Sunset" style="background:#ff7a45" aria-label="Sunset"></button>
+      <button class="swatch" aria-pressed="false" value="Silver" style="background:#e3e4e5" aria-label="Silver"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENT ============ -->
+<section class="doc" id="card">
+  <h2>Card</h2>
+  <p>A white panel with a soft shadow. Add <code>.hover</code> to make it grow slightly on hover. Looks best on a <code>--surface</code> background.</p>
+  <div class="ex" data-bg="surface">
+    <div class="grid">
+      <div class="card hover">
+        <h3>Get it fast. Get it free.</h3>
+        <p class="muted">Most orders arrive within three days.</p>
+        <a class="link-chevron" href="#">Learn more</a>
+      </div>
+      <div class="card">
+        <h3>Help when you need it.</h3>
+        <p class="muted">Talk to a specialist any time.</p>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.card</code><code>.hover</code></p>
+</section>
+
+<section class="doc" id="tile">
+  <h2>Tile</h2>
+  <p>Big rounded promo panel with centered text and an art area at the bottom. Light by default, <code>.dark</code> for black.</p>
+  <div class="ex">
+    <div class="grid two">
+      <div class="tile" style="min-height: 320px">
+        <h2 class="title">Product</h2>
+        <p class="subhead">A short, punchy line.</p>
+        <div class="links"><a class="link-chevron" href="#">Learn more</a><a class="link-chevron" href="#">Buy</a></div>
+        <div class="art"><div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#8ec5ff,#0071e3)"></div></div>
+      </div>
+      <div class="tile dark" style="min-height: 320px">
+        <h2 class="title">Product Pro</h2>
+        <p class="subhead">More room for bigger work.</p>
+        <div class="row center"><button class="btn">Learn more</button><button class="btn secondary">Buy</button></div>
+        <div class="art"><div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#ffd59e,#ff7a45)"></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.tile</code><code>.dark</code><code>.art</code></p>
+</section>
+
+<section class="doc" id="hero">
+  <h2>Hero</h2>
+  <p>The big centered intro at the top of a page.</p>
+  <div class="ex">
+    <header class="hero" style="padding: 24px 0">
+      <div class="eyebrow">New</div>
+      <h1 class="headline">Product</h1>
+      <p class="subhead">Small enough to carry. <span class="gradient-text">Built to last.</span></p>
+      <div class="row"><button class="btn">Buy</button><button class="btn secondary">Learn more</button></div>
+    </header>
+  </div>
+</section>
+
+<section class="doc" id="badge">
+  <h2>Badge</h2>
+  <p>Small colored label text, like "New". Add <code>.pill</code> for a background.</p>
+  <div class="ex">
+    <div class="row">
+      <span class="badge">New</span>
+      <span class="badge accent">Updated</span>
+      <span class="badge success">In stock</span>
+      <span class="badge danger">Sold out</span>
+      <span class="badge muted">Coming soon</span>
+      <span class="badge accent pill">Pill</span>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="avatar">
+  <h2>Avatar</h2>
+  <div class="ex">
+    <div class="row"><span class="avatar">SR</span><div><strong>Sam Rivera</strong><div class="caption">Usually replies in 2 min</div></div></div>
+  </div>
+</section>
+
+<section class="doc" id="specs">
+  <h2>Spec list</h2>
+  <p>Two-column label/value list for tech specs or details.</p>
+  <div class="ex">
+    <dl class="specs">
+      <dt>Size</dt><dd>24 × 16 cm</dd>
+      <dt>Battery</dt><dd>Up to 22 hours</dd>
+      <dt>Weight</dt><dd>420 grams</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="doc" id="table">
+  <h2>Table</h2>
+  <div class="ex">
+    <table class="table">
+      <thead><tr><th>Order</th><th>Status</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>#1042</td><td><span class="badge success">Delivered</span></td><td>$999</td></tr>
+        <tr><td>#1043</td><td><span class="badge accent">Shipped</span></td><td>$1,199</td></tr>
+        <tr><td>#1044</td><td><span class="badge danger">Cancelled</span></td><td>$49</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc" id="accordion">
+  <h2>Accordion</h2>
+  <p>Built on native <code>&lt;details&gt;</code> — no JavaScript.</p>
+  <div class="ex">
+    <div>
+      <details class="accordion" open><summary>How long does shipping take?</summary><div class="body">Most orders arrive in two business days.</div></details>
+      <details class="accordion"><summary>Can I return it?</summary><div class="body">Yes, within 14 days, for any reason.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="doc" id="alert">
+  <h2>Alert</h2>
+  <div class="ex">
+    <div class="stack">
+      <div class="alert info">Orders placed today ship tomorrow.</div>
+      <div class="alert success">Your order has been placed.</div>
+      <div class="alert warning">Only 3 left in stock.</div>
+      <div class="alert danger">We couldn't process your payment.</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="banner">
+  <h2>Banner</h2>
+  <p>A full-width strip of news above the nav bar.</p>
+  <div class="ex" data-bg="flush">
+    <div class="banner">Orders over $50 ship free. <a class="link-chevron" href="#">Shop now</a></div>
+  </div>
+</section>
+
+<section class="doc" id="toast">
+  <h2>Toast</h2>
+  <p>A short frosted message at the bottom of the screen. Needs <code>ui.js</code>.</p>
+  <div class="ex">
+    <button class="btn gray" onclick="ui.toast('Added to cart')">Show toast</button>
+  </div>
+</section>
+
+<section class="doc" id="modal">
+  <h2>Modal</h2>
+  <p>Built on native <code>&lt;dialog&gt;</code>. Closes with Escape or any button inside <code>&lt;form method="dialog"&gt;</code>.</p>
+  <div class="ex">
+    <div>
+      <button class="btn gray" onclick="document.getElementById('demo-modal').showModal()">Open modal</button>
+      <dialog id="demo-modal" class="modal center">
+        <h3 style="font-size: 28px">Remove this item?</h3>
+        <p class="muted">It will be removed from your cart.</p>
+        <form method="dialog" class="stack" style="margin-top: 24px; gap: 10px">
+          <button class="btn lg block">Remove</button>
+          <button class="btn lg block gray">Cancel</button>
+        </form>
+      </dialog>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="spinner">
+  <h2>Spinner</h2>
+  <div class="ex">
+    <span class="spinner"></span>
+  </div>
+</section>
+
+<!-- ============ NAVIGATION ============ -->
+<section class="doc" id="nav">
+  <h2>Nav bar</h2>
+  <p>Thin frosted-glass bar that sticks to the top of the page. Links hide on phones.</p>
+  <div class="ex" data-bg="flush">
+    <nav class="nav">
+      <div class="container">
+        <a class="brand" href="#">◆ Kit</a>
+        <ul>
+          <li><a href="#">Store</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+        <a href="#" aria-label="Search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="5.3"/><path d="M10.8 10.8L15 15"/></svg></a>
+      </div>
+    </nav>
+  </div>
+</section>
+
+<section class="doc" id="subnav">
+  <h2>Sub nav</h2>
+  <p>Product-level bar that sticks just under the nav bar.</p>
+  <div class="ex" data-bg="flush">
+    <div class="subnav">
+      <div class="container">
+        <span class="title-sm">Product</span>
+        <div class="row" style="gap: 20px">
+          <a href="#" style="font-size: 12px; color: var(--text)">Overview</a>
+          <a href="#" style="font-size: 12px; color: var(--text)">Details</a>
+          <button class="btn sm">Buy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="tabs">
+  <h2>Tabs</h2>
+  <p>Needs <code>ui.js</code>. Each button points at its panel with <code>aria-controls</code>. Arrow keys move between tabs.</p>
+  <div class="ex">
+    <div>
+      <div class="tabs" data-tabs>
+        <button aria-controls="tab-a" aria-selected="true">Overview</button>
+        <button aria-controls="tab-b">Specs</button>
+        <button aria-controls="tab-c">Reviews</button>
+      </div>
+      <div id="tab-a" style="padding-top: 20px">Overview content.</div>
+      <div id="tab-b" style="padding-top: 20px">Specs content.</div>
+      <div id="tab-c" style="padding-top: 20px">Reviews content.</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="footer">
+  <h2>Footer</h2>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <footer class="footer">
+      <div class="container">
+        <div class="cols">
+          <div><h4>Shop</h4><ul><li><a href="#">Store</a></li><li><a href="#">Accessories</a></li></ul></div>
+          <div><h4>Account</h4><ul><li><a href="#">Manage account</a></li><li><a href="#">Orders</a></li></ul></div>
+          <div><h4>Support</h4><ul><li><a href="#">Help</a></li><li><a href="#">Contact</a></li></ul></div>
+        </div>
+        <div class="legal row" style="justify-content: space-between">
+          <span>Copyright © 2026 Kit. All rights reserved.</span>
+          <span class="row" style="gap: 16px"><a href="#">Privacy</a><a href="#">Terms</a></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ MOTION ============ -->
+<section class="doc" id="reveal">
+  <h2>Reveal on scroll</h2>
+  <p>Add <code>class="reveal"</code> to anything and it fades up the first time it scrolls into view. Needs <code>ui.js</code>. Turned off for people who ask for reduced motion. See it on the <a href="example.html">example page</a>.</p>
+  <div class="ex-code" style="border: 1px solid var(--border); border-radius: 14px; margin-top: 12px"><pre><code>&lt;h2 class="headline reveal"&gt;Fades in.&lt;/h2&gt;</code></pre></div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
