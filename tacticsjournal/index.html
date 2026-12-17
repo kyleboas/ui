@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactics Journal — UI Kit</title>
+  <script>try { var t = localStorage.getItem("tj-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="ui.js"></script>
+  <script src="docs.js"></script>
+</head>
+<body>
+
+<header class="docs-top">
+  <button class="docs-menu" aria-label="Menu">☰</button>
+  <span class="brand"><img src="assets/logo.png" alt="">Tactics Journal</span><span class="version">UI Kit</span>
+  <span class="spacer"></span>
+  <a href="example.html">Example</a>
+  <a href="ui.css" download>ui.css</a>
+  <a href="ui.js" download>ui.js</a>
+  <div class="theme-setting">
+    <label class="theme-setting-label sr-only" for="docs-theme">Theme</label>
+    <select id="docs-theme" class="theme-setting-select" data-theme-select>
+      <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+
+<div class="docs">
+<nav class="docs-side">
+  <input class="docs-search" type="search" placeholder="Search" aria-label="Search components">
+  <h6>Getting started</h6>
+  <a href="#install">Install</a>
+  <a href="#principles">Principles</a>
+  <h6>Foundations</h6>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#spacing">Spacing &amp; shape</a>
+  <a href="#layout">Layout</a>
+  <h6>Navigation</h6>
+  <a href="#header">Site header</a>
+  <a href="#footer">Footer</a>
+  <a href="#filter">Segmented filter</a>
+  <a href="#post-nav">Post navigation</a>
+  <h6>Actions</h6>
+  <a href="#button">Button</a>
+  <a href="#next-step">Next-step link</a>
+  <a href="#link-button">Link button</a>
+  <h6>Forms</h6>
+  <a href="#subscribe">Subscribe form</a>
+  <a href="#fields">Labeled fields</a>
+  <a href="#theme">Theme setting</a>
+  <a href="#legal">Legal note</a>
+  <h6>Content</h6>
+  <a href="#post-title">Post title</a>
+  <a href="#prose">Article prose</a>
+  <a href="#table">Table</a>
+  <a href="#references">References</a>
+  <a href="#tweet">Post from X</a>
+  <a href="#hub-feed">Hub feed</a>
+  <a href="#archive">Archive list</a>
+  <a href="#author">Author card</a>
+  <a href="#tag">Tag pill</a>
+  <a href="#sponsor">Sponsored by</a>
+  <h6>Feedback</h6>
+  <a href="#message">Message</a>
+</nav>
+
+<main class="docs-main">
+
+<div class="docs-intro">
+  <h1>Tactics Journal UI Kit</h1>
+  <p>The look of tacticsjournal.com in one CSS file and one optional JS file. Class names match the site, so anything built here drops into it unchanged. Every component below is live. Copy the markup and go.</p>
+</div>
+
+<!-- ============ GETTING STARTED ============ -->
+<section class="doc" id="install">
+  <h2>Install</h2>
+  <p>Add the stylesheet. Add the script for the theme setting, filters and the mobile menu.</p>
+  <div class="ex-code" style="border: 1px solid var(--border); border-radius: 14px; margin-top: 16px"><pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;script src="ui.js"&gt;&lt;/script&gt;</code></pre></div>
+  <h3>Theming</h3>
+  <p>Light and dark follow the system. Force one with <code>&lt;html data-theme="dark"&gt;</code> or <code>ui.setTheme("system" | "light" | "dark")</code>, which is remembered. To avoid a flash of the wrong theme, put this in the <code>&lt;head&gt;</code>:</p>
+  <div class="ex-code" style="border: 1px solid var(--border); border-radius: 14px; margin-top: 12px"><pre><code>&lt;script&gt;try { var t = localStorage.getItem("tj-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}&lt;/script&gt;</code></pre></div>
+</section>
+
+<section class="doc" id="principles">
+  <h2>Principles</h2>
+  <p>A quiet editorial publication about football tactics. The work and its evidence matter more than decoration.</p>
+  <h3>Prefer</h3>
+  <p>A clear editorial hierarchy, a narrow reading measure, open space between ideas, plain claims with visible support, and one obvious action per reading moment.</p>
+  <h3>Avoid</h3>
+  <p>Marketing templates, cards around every section, gradients, glows and ornamental shadows, stock imagery, and clusters of equally loud buttons. Color is never the only sign of a state.</p>
+  <h3>Copy</h3>
+  <p>Plain English. Sentence-case headings that name the subject. Calls to action name the result: "Subscribe", "Read the archive".</p>
+</section>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section class="doc" id="colors">
+  <h2>Colors</h2>
+  <p>All color comes from CSS variables, and values change with the theme. Blue is for actions only.</p>
+  <h3>Neutrals</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--bg"><div class="chip" style="background: var(--bg)"></div><div><code>--bg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--surface"><div class="chip" style="background: var(--surface)"></div><div><code>--surface</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--border"><div class="chip" style="background: var(--border)"></div><div><code>--border</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--text-muted"><div class="chip" style="background: var(--text-muted)"></div><div><code>--text-muted</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--text-secondary"><div class="chip" style="background: var(--text-secondary)"></div><div><code>--text-secondary</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--text"><div class="chip" style="background: var(--text)"></div><div><code>--text</code><div class="val"></div></div></div>
+  </div>
+  <h3>Action &amp; state</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--btn-accent"><div class="chip" style="background: var(--btn-accent)"></div><div><code>--btn-accent</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--action-link"><div class="chip" style="background: var(--action-link)"></div><div><code>--action-link</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--link"><div class="chip" style="background: var(--link)"></div><div><code>--link</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--success-bg"><div class="chip" style="background: var(--success-bg)"></div><div><code>--success-bg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--error-text"><div class="chip" style="background: var(--error-text)"></div><div><code>--error-text</code><div class="val"></div></div></div>
+  </div>
+</section>
+
+<section class="doc" id="typography">
+  <h2>Typography</h2>
+  <p>Helvetica for the shell, navigation, headings, labels, controls and dates. A serif for article prose and excerpts. Monospace only for code and identifiers.</p>
+  <div style="margin-top: 20px">
+    <div class="type-row"><div class="meta"><code>.post-title</code>32 / 700</div><div class="post-title" style="margin: 0">How Arsenal build through the half-space</div></div>
+    <div class="type-row"><div class="meta"><code>.entry h2</code>24 / 700</div><div class="entry"><h2 style="margin: 0">The first pass</h2></div></div>
+    <div class="type-row"><div class="meta"><code>.hub-feed-title</code>20 / 600</div><div class="hub-feed-title" style="padding: 0">The case for a back three</div></div>
+    <div class="type-row"><div class="meta"><code>.entry p</code>18 serif</div><div class="entry"><p style="margin: 0">The left-sided centre-back steps into midfield and the full-back holds the width.</p></div></div>
+    <div class="type-row"><div class="meta"><code>body</code>16 / 400</div><div>Shell, navigation, labels and controls.</div></div>
+    <div class="type-row"><div class="meta"><code>.post-date</code>16 muted</div><div class="post-date" style="margin: 0">22 October 2026</div></div>
+    <div class="type-row"><div class="meta"><code>.gate-legal</code>11 muted</div><div class="gate-legal" style="margin: 0; text-align: left">Small print sits directly under the form it qualifies.</div></div>
+  </div>
+</section>
+
+<section class="doc" id="spacing">
+  <h2>Spacing &amp; shape</h2>
+  <p>Spacing and type do the separating; surfaces are for real groups. Controls are pills, fields are softly rounded, messages are nearly square.</p>
+  <h3>Measures</h3>
+  <div class="scale-row"><code>--site-padding</code><div class="bar" style="width: 22px"></div>22 (side padding)</div>
+  <div class="scale-row"><code>--form-width</code><div class="bar" style="width: 180px"></div>360 (forms)</div>
+  <div class="scale-row"><code>--measure</code><div class="bar" style="width: 280px"></div>560, 760 from 768px</div>
+  <h3>Radius</h3>
+  <div class="shape-row">
+    <div><div class="shape" style="border-radius: 4px"></div>4 (message, code)</div>
+    <div><div class="shape" style="border-radius: 10px"></div>10 (field)</div>
+    <div><div class="shape" style="border-radius: 14px"></div>14 (panel)</div>
+    <div><div class="shape" style="border-radius: var(--pill); width: 160px"></div><code>--pill</code></div>
+  </div>
+</section>
+
+<section class="doc" id="layout">
+  <h2>Layout</h2>
+  <p>One narrow column: <code>.wrapper</code> is 560px wide, 760px from the 768px breakpoint, with 22px side padding. <code>.page-top-spacing</code> clears the header. Align titles, prose and controls to the same left edge.</p>
+  <div class="ex" data-title="Page shell" data-collapsed>
+    <header class="site-header">…</header>
+    <div class="wrapper">
+      <article class="post page-top-spacing">…</article>
+    </div>
+    <footer class="site-footer">…</footer>
+  </div>
+  <p class="classes"><code>.wrapper</code><code>.page-top-spacing</code><code>.r-section</code><code>.r-section--no-top-padding</code></p>
+</section>
+
+<!-- ============ NAVIGATION ============ -->
+<section class="doc" id="header">
+  <h2>Site header</h2>
+  <p>Logo, primary links, a divider, the secondary links, then search. Below 768px the links fold into a menu.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <header class="site-header">
+      <a href="#" class="site-logo" aria-label="Tactics Journal home"><img src="assets/logo.png" alt="Tactics Journal"></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#" class="active">Home</a>
+        <a href="#">Board</a>
+        <span class="site-nav-divider"></span>
+        <a href="#">About</a>
+        <a href="#">Follow</a>
+        <a href="#">Contact</a>
+        <a href="#">Key</a>
+      </nav>
+      <div class="site-actions">
+        <a href="#" class="site-action" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16L21 21"/></svg></a>
+        <details class="site-menu">
+          <summary class="site-action" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary>
+          <div class="site-menu-panel">
+            <a href="#">Home</a>
+            <a href="#">Board</a>
+            <div class="site-menu-divider" aria-hidden="true"></div>
+            <a href="#">About</a>
+            <a href="#">Follow</a>
+            <a href="#">Contact</a>
+            <a href="#">Key</a>
+          </div>
+        </details>
+      </div>
+    </header>
+  </div>
+  <p class="classes"><code>.site-header</code><code>.site-logo</code><code>.site-nav</code><code>.active</code><code>.site-nav-divider</code><code>.site-actions</code><code>.site-action</code><code>.site-menu</code></p>
+</section>
+
+<section class="doc" id="footer">
+  <h2>Footer</h2>
+  <p>A quiet directory on the surface color, then the copyright and legal links.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <footer class="site-footer">
+      <div class="footer-content">
+        <nav class="footer-directory" aria-label="Site directory">
+          <div>
+            <h3 class="footer-directory-title">Explore</h3>
+            <ul class="footer-directory-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Archive</a></li>
+              <li><a href="#">Recommended</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-directory-title">Follow</h3>
+            <ul class="footer-directory-list">
+              <li><a href="#">Twitter</a></li>
+              <li><a href="#">BlueSky</a></li>
+              <li><a href="#">RSS</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-directory-title">Connect</h3>
+            <ul class="footer-directory-list">
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <section class="footer-bottom">
+          <div class="footer-legal">
+            <p class="footer-copyright">Copyright © 2023–2026 Tactics Journal. All rights reserved.</p>
+            <ul class="footer-legal-links">
+              <li><a href="#">Privacy</a></li>
+              <li><a href="#">Cookies</a></li>
+              <li><a href="#">Terms</a></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </footer>
+  </div>
+  <p class="classes"><code>.site-footer</code><code>.footer-directory</code><code>.footer-directory-title</code><code>.footer-directory-list</code><code>.footer-legal</code></p>
+</section>
+
+<section class="doc" id="filter">
+  <h2>Segmented filter</h2>
+  <p>A few peer views of one list. The active view is bold, and <code>aria-pressed</code> says so too. Point <code>data-filter-target</code> at a list whose rows carry <code>data-archive-type</code> and ui.js filters it.</p>
+  <div class="ex">
+    <div class="archive-filter" role="group" aria-label="Filter archive">
+      <button type="button" class="archive-filter-btn" data-filter="all" aria-pressed="false">All</button>
+      <button type="button" class="archive-filter-btn active" data-filter="home" aria-pressed="true">Home</button>
+      <button type="button" class="archive-filter-btn" data-filter="board" aria-pressed="false">Board</button>
+      <button type="button" class="archive-filter-btn" data-filter="ama" aria-pressed="false">AMA</button>
+    </div>
+  </div>
+  <p class="classes"><code>.archive-filter</code><code>.archive-filter-btn</code><code>.active</code></p>
+</section>
+
+<section class="doc" id="post-nav">
+  <h2>Post navigation</h2>
+  <p>The quiet actions under a lead post.</p>
+  <div class="ex">
+    <div class="post-navigation">
+      <a href="#">Comment</a>
+      <a href="#">Back to top</a>
+      <a href="#">Email this post</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIONS ============ -->
+<section class="doc" id="button">
+  <h2>Button</h2>
+  <p>Blue pill for the one primary action in a group; outline pill for the rest.</p>
+  <div class="ex" data-title="Primary and secondary">
+    <div class="account-edit-actions" style="margin: 0">
+      <button type="submit" class="account-btn account-btn--primary">Submit for approval</button>
+      <button type="button" class="account-btn account-btn--secondary">Cancel</button>
+    </div>
+  </div>
+  <div class="ex" data-title="Disabled">
+    <button type="button" class="account-btn account-btn--primary" disabled>Sending…</button>
+  </div>
+  <p class="classes"><code>.account-btn</code><code>.account-btn--primary</code><code>.account-btn--secondary</code><code>.account-edit-actions</code></p>
+</section>
+
+<section class="doc" id="next-step">
+  <h2>Next-step link</h2>
+  <p>Blue text and a chevron, underlined on hover. It names the result and never competes with a pill button.</p>
+  <div class="ex">
+    <a class="r-editorial-cta-link" href="#">Read our editorial practices</a>
+  </div>
+</section>
+
+<section class="doc" id="link-button">
+  <h2>Link button</h2>
+  <p>A minor action, such as stepping back, that should read as a link.</p>
+  <div class="ex">
+    <button type="button" class="account-link-button">Use a different email</button>
+  </div>
+</section>
+
+<!-- ============ FORMS ============ -->
+<section class="doc" id="subscribe">
+  <h2>Subscribe form</h2>
+  <p>The one email subscription control: a pill field with the button inside, and the legal note directly underneath.</p>
+  <div class="ex">
+    <div class="email-form">
+      <form action="/api/subscribe" method="post">
+        <input type="email" name="email" placeholder="Enter your email..." required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="gate-legal">Get every new post by email. By continuing, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</p>
+    </div>
+  </div>
+  <p class="classes"><code>.email-form</code><code>.gate-legal</code></p>
+</section>
+
+<section class="doc" id="fields">
+  <h2>Labeled fields</h2>
+  <p>Multi-field forms. Every input has a visible label; mark optional fields rather than required ones.</p>
+  <div class="ex" data-title="Form">
+    <form class="account-edit-form" novalidate>
+      <div class="account-form-group">
+        <label for="f-name">Brand name</label>
+        <input id="f-name" type="text" name="brand_name" placeholder="Your brand name">
+      </div>
+      <div class="account-form-group">
+        <label for="f-site">Website <span class="account-form-count">optional</span></label>
+        <input id="f-site" type="url" name="website_url" placeholder="https://example.com">
+      </div>
+      <div class="account-edit-actions">
+        <button type="submit" class="account-btn account-btn--primary">Submit for approval</button>
+      </div>
+    </form>
+  </div>
+  <div class="ex" data-title="Select and text area">
+    <div class="account-edit-form">
+      <div class="account-form-group">
+        <label for="f-provider">Provider</label>
+        <select id="f-provider" name="provider">
+          <option>Self-hosted blog</option>
+          <option>Substack</option>
+        </select>
+      </div>
+      <div class="account-form-group">
+        <label for="f-reason">Why do you need this?</label>
+        <textarea id="f-reason" name="reason" rows="3" placeholder="Tell us what the account is for"></textarea>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.account-edit-form</code><code>.account-form-group</code><code>.account-form-count</code></p>
+</section>
+
+<section class="doc" id="theme">
+  <h2>Theme setting</h2>
+  <p>System, Light and Dark. ui.js wires every <code>[data-theme-select]</code> and remembers the choice.</p>
+  <div class="ex">
+    <div class="theme-setting">
+      <label class="theme-setting-label" for="theme-select">Theme</label>
+      <select id="theme-select" class="theme-setting-select" data-theme-select>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="legal">
+  <h2>Legal note</h2>
+  <p>The small print directly under the form it qualifies. Not for facts the reader needs to decide.</p>
+  <div class="ex">
+    <p class="gate-legal">By continuing, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</p>
+  </div>
+</section>
+
+<!-- ============ CONTENT ============ -->
+<section class="doc" id="post-title">
+  <h2>Post title</h2>
+  <p>The first lines of every article: a concrete, sentence-case title and the date.</p>
+  <div class="ex">
+    <article class="post">
+      <h1 class="post-title">How Arsenal build through the half-space</h1>
+      <p class="post-date">22 October 2026</p>
+    </article>
+  </div>
+</section>
+
+<section class="doc" id="prose">
+  <h2>Article prose</h2>
+  <p>Post bodies live in <code>.entry</code>: serif paragraphs and lists, sans headings and quotes, underlined links.</p>
+  <div class="ex">
+    <div class="entry">
+      <p>The left-sided centre-back steps into midfield, the full-back holds the width, and the eight arrives late between them. Link a source <a href="#">where the claim depends on it</a>.</p>
+      <h2>The first pass</h2>
+      <ul>
+        <li>The centre-back carries until a midfielder jumps.</li>
+        <li>The full-back stays wide to pin the winger.</li>
+      </ul>
+      <blockquote><p>If your players don't understand what you are looking for, it makes no sense.</p></blockquote>
+      <p>Inline <code>code</code> is only for identifiers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="table">
+  <h2>Table</h2>
+  <p>For exact lookup. Text columns align left, numbers right.</p>
+  <div class="ex">
+    <div class="entry">
+      <table>
+        <thead><tr><th>Player</th><th class="num">Progressive passes</th><th class="num">Minutes</th></tr></thead>
+        <tbody>
+          <tr><td>Centre-back</td><td class="num">8.4</td><td class="num">1,240</td></tr>
+          <tr><td>Full-back</td><td class="num">5.1</td><td class="num">1,105</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="references">
+  <h2>References</h2>
+  <p>The sources at the end of a post, numbered automatically.</p>
+  <div class="ex">
+    <div class="entry">
+      <h2 id="references-demo" class="references-heading">References</h2>
+      <ol>
+        <li><a href="#">Match footage, 18 October 2026</a></li>
+        <li><a href="#">Post-match press conference</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="tweet">
+  <h2>Post from X</h2>
+  <p>A static quote that loads nothing from X.</p>
+  <div class="ex">
+    <div class="entry">
+      <blockquote class="tweet-quote">
+        <p>I think Newcastle made the pitch dry for this match to make it more difficult to play on the ground.</p>
+        <footer class="tweet-quote__cite">— Tactics Journal (@TacticsJournal) <a href="#">May 7, 2023</a></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="hub-feed">
+  <h2>Hub feed</h2>
+  <p>The latest posts on the home and section pages. Rows separated by a hairline, not cards.</p>
+  <div class="ex">
+    <div class="hub-feed">
+      <div class="hub-feed-item">
+        <h3 class="hub-feed-title"><a href="#">How Arsenal build through the half-space</a></h3>
+        <time class="hub-feed-date">22 October 2026</time>
+        <div class="hub-feed-excerpt"><p>Three players occupy one lane, and the opposing winger has to choose who to follow.</p></div>
+      </div>
+      <div class="hub-feed-item">
+        <h3 class="hub-feed-title"><a href="#">The case for a back three</a></h3>
+        <time class="hub-feed-date">14 October 2026</time>
+        <div class="hub-feed-excerpt"><p>A back three is a decision about who starts the attack, and where.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="archive">
+  <h2>Archive list</h2>
+  <p>Dated lists of posts: title, a dotted leader, then the day. Rows, not cards.</p>
+  <div class="ex">
+    <div class="archive">
+      <div class="year-month">
+        <h3 class="year">2026</h3>
+        <h3 class="month">October</h3>
+      </div>
+      <ul class="archive-list">
+        <li data-archive-type="home">
+          <div class="post-title-archive"><a href="#">How Arsenal build through the half-space</a><span class="dots-archive"></span></div>
+          <span class="post-date-archive">22nd</span>
+        </li>
+        <li data-archive-type="home">
+          <div class="post-title-archive"><a href="#">The case for a back three</a><span class="dots-archive"></span></div>
+          <span class="post-date-archive">14th</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="author">
+  <h2>Author card</h2>
+  <p>Ends a personal post, followed by the subscribe form. The larger version is the home page hero.</p>
+  <div class="ex" data-title="After a post">
+    <section class="post-author">
+      <div class="post-author-profile">
+        <img src="assets/kyleboas.jpeg" alt="Kyle Boas" class="post-author-img">
+        <div class="post-author-text">
+          <h2 class="post-author-name">Kyle Boas</h2>
+          <p class="r-sub-statement">Author of the Tactics Journal</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="ex" data-title="Home hero">
+    <div class="r-hero">
+      <div class="post-author-profile home-author-card">
+        <img src="assets/kyleboas.jpeg" alt="Kyle Boas" class="post-author-img">
+        <div class="post-author-text">
+          <h2 class="post-author-name">Kyle Boas</h2>
+          <p class="r-sub-statement">Author of the Tactics Journal</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="tag">
+  <h2>Tag pill</h2>
+  <p>Free-form tags in search and filters. Not for actions.</p>
+  <div class="ex">
+    <span class="tag">Pressing</span>
+    <span class="tag">Build-up</span>
+    <span class="tag">Premier League<span class="remove-tag" role="button" aria-label="Remove Premier League">&times;</span></span>
+  </div>
+</section>
+
+<section class="doc" id="sponsor">
+  <h2>Sponsored by</h2>
+  <p>The closing note after a post. One per page.</p>
+  <div class="ex">
+    <aside class="ama-sponsor" aria-label="Sponsor">
+      <p class="ama-sponsor__label">Sponsored by</p>
+      <a class="ama-sponsor__row" href="#" rel="sponsored noopener">
+        <span class="ama-sponsor__logo"><img src="assets/logo.png" alt="" width="34" height="34"></span>
+        <span class="ama-sponsor__copy">
+          <span class="ama-sponsor__name">Board</span>
+          <span class="ama-sponsor__description">The minimal tactics board that is <em>yours.</em></span>
+        </span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="doc" id="message">
+  <h2>Message</h2>
+  <p>The result of an action, inside the form it belongs to. Say what happened and what to do next.</p>
+  <div class="ex" data-title="Status">
+    <div class="account-message" role="status">Publication added. Verify it to start receiving comments.</div>
+  </div>
+  <div class="ex" data-title="Error">
+    <div class="account-message account-message--error" role="alert">That code has expired. Request a new one.</div>
+  </div>
+  <p class="classes"><code>.account-message</code><code>.account-message--error</code></p>
+</section>
+
+</main>
+</div>
+</body>
+</html>

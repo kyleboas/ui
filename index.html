@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Kits — Kyle Boas</title>
+  <meta name="description" content="UI kits by Kyle Boas. Each one is a CSS file, an optional JS file, and a docs page with live components.">
+  <link rel="stylesheet" href="basic/ui.css">
+  <style>
+    .kits-main { max-width: 1040px; margin: 0 auto; padding: 72px 24px 120px; }
+    .kits-main > h1 { font-size: 48px; line-height: 1.08; margin-bottom: 12px; }
+    .kits-main > p { font-size: 19px; color: var(--muted); max-width: 600px; margin: 0 0 48px; }
+    .kits { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; list-style: none; padding: 0; margin: 0; }
+    .kit { display: flex; flex-direction: column; }
+    .kit-shot { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+    .kit-shot iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 960px; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+    .kit h2 { font-size: 22px; margin: 18px 0 4px; }
+    .kit p { color: var(--muted); margin: 0 0 10px; }
+    .kit-links { display: flex; gap: 18px; font-size: 15px; }
+    @media (max-width: 600px) { .kits-main { padding-top: 48px; } .kits-main > h1 { font-size: 36px; } }
+  </style>
+</head>
+<body>
+<main class="kits-main">
+  <h1>UI Kits</h1>
+  <p>Each kit is one CSS file, one optional JS file, and a docs page where every component is live with its markup to copy.</p>
+
+  <!-- Add one <li> per kit folder. -->
+  <ul class="kits">
+    <li class="kit">
+      <a class="kit-shot" href="basic/" aria-label="Basic kit docs"><iframe src="basic/example.html" title="Basic kit example page" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a>
+      <h2>Basic</h2>
+      <p>A clean, minimal kit for general use.</p>
+      <div class="kit-links"><a href="basic/">Docs</a><a href="basic/example.html">Example page</a></div>
+    </li>
+    <li class="kit">
+      <a class="kit-shot" href="tacticsjournal/" aria-label="Tactics Journal kit docs"><iframe src="tacticsjournal/example.html" title="Tactics Journal kit example page" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a>
+      <h2>Tactics Journal</h2>
+      <p>The look of tacticsjournal.com, with class names that match the site.</p>
+      <div class="kit-links"><a href="tacticsjournal/">Docs</a><a href="tacticsjournal/example.html">Example page</a></div>
+    </li>
+  </ul>
+</main>
+<script>
+  // Scale each 1280px-wide preview to fit its thumbnail.
+  function fit() {
+    document.querySelectorAll('.kit-shot').forEach(function (box) {
+      box.querySelector('iframe').style.transform = 'scale(' + box.clientWidth / 1280 + ')';
+    });
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
