@@ -1,0 +1,372 @@
+/* ui.css — the Divernote look as a standalone kit: a terminal grid drawn in
+   the system monospace on a warm near-black, white text, one grey for what is
+   quiet and one sea-green accent. Rows are text lines, not cards; a ">" in the
+   margin is the cursor. Phone sheets (settings, actions, edit menu, keybar)
+   switch to the system font, as the app's do. Class names match the app's
+   page (ios/terminal-web/page/styles.css), and values are taken from it and
+   from the terminal renderer's colours (scripts/lib/divernotes-notes-frame.mjs).
+
+   The app is dark only. Its four theme colours (--bg, --fg, --dim, --accent)
+   can be replaced, as the app's /theme file does. */
+
+:root {
+  /* The /theme file's four colours */
+  --bg: #1e1a1d;
+  --fg: #ffffff;
+  --dim: #808080;
+  --accent: #8abeb7;
+
+  /* Bars, rules and sheets */
+  --bar: #2d2d30;            /* sheet groups, menus, user-message blocks */
+  --bar-key: #3a3a3e;        /* pressed rows and keys */
+  --separator: #3c3c40;      /* between rows in a group */
+  --rule: #505050;           /* the input's top and bottom rules */
+  --keys-rule: #4a4448;
+  --chip-border: #3a3438;
+  --sheet: #18181a;          /* settings and mockup sheets */
+  --keybar: #000000;
+  --muted: #8a8a8a;          /* sheet footers, device status */
+  --note: #b8b8b8;           /* sheet notes */
+  --disabled: #6a6a6a;
+  --scrim: rgba(0, 0, 0, 0.35);
+
+  /* State colours from the terminal renderer. Never the only signal: every
+     state also says itself in words or a glyph. */
+  --live: var(--accent);     /* working, online */
+  --review: #b5bd68;         /* review, done, diff additions */
+  --blocked: #ffff00;        /* blocked, strained */
+  --error: #cc6666;          /* failed, diff removals, errors */
+  --destructive: #e06c6c;    /* destructive actions in sheets */
+  --pi-dim: #666666;         /* agent footer, times */
+  --priority-high: #b4b4b4;
+  --priority-mid: #8a8a8a;
+  --priority-low: #5f5f5f;
+  --relay: #f0c674;
+  --json-string: #e5c07b;
+  --json-number: #d19a66;
+  --block-custom: #2d2838;
+
+  /* The grid. A phone fits about 56 columns; past 700px the text is 15px. */
+  --font-family: "SF Mono", ui-monospace, Menlo, "JetBrains Mono", monospace;
+  --text-family: var(--font-family);
+  --system: -apple-system, system-ui, sans-serif;
+  --font-auto: clamp(9px, calc((100vw - 16px) / 56 / 0.6), 12px);
+  --font-size: var(--font-auto);
+  --line-height: 1.32;
+  --letter-spacing: normal;
+  --cell: 0.6em;
+  --margin: 8px;
+  --line: calc(var(--font-size) * var(--line-height));
+
+  color-scheme: dark;
+}
+@media (min-width: 700px) and (min-height: 500px) {
+  :root { --font-auto: 15px; }
+}
+
+/* ---------- Appearance (/settings), set on <html> ---------- */
+:root[data-font="menlo"] { --text-family: Menlo, Monaco, monospace; }
+:root[data-font="courier"] { --text-family: "Courier New", Courier, monospace; }
+:root[data-font="helvetica"] { --text-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+:root[data-font="sf"] { --text-family: system-ui, -apple-system, sans-serif; }
+:root[data-font="avenir"] { --text-family: "Avenir Next", Avenir, sans-serif; }
+:root[data-font="georgia"] { --text-family: Georgia, serif; }
+:root[data-text-size="smaller"] { --font-size: calc(var(--font-auto) * 0.75); }
+:root[data-text-size="small"] { --font-size: calc(var(--font-auto) * 0.87); }
+:root[data-text-size="large"] { --font-size: calc(var(--font-auto) * 1.15); }
+:root[data-text-size="larger"] { --font-size: calc(var(--font-auto) * 1.3); }
+:root[data-line-spacing="compact"] { --line-height: 1.15; }
+:root[data-line-spacing="relaxed"] { --line-height: 1.5; }
+:root[data-line-spacing="loose"] { --line-height: 1.7; }
+:root[data-margins="narrow"] { --margin: 2px; }
+:root[data-margins="wide"] { --margin: 16px; }
+:root[data-margins="wider"] { --margin: 32px; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-family); font-size: var(--font-size); line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing); font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+a { color: var(--accent); text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- App frame ---------- */
+/* .app is the whole page: the screen of lines, then the page links. */
+.app {
+  display: flex; flex-direction: column; height: 100dvh; width: 100%;
+  padding: env(safe-area-inset-top) 0 0; background: var(--bg); color: var(--fg);
+}
+.screen {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  padding: 4px var(--margin) 0; overflow: hidden;
+  font-family: var(--font-family); font-size: var(--font-size); line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing); font-variant-ligatures: none;
+}
+.app .screen { flex: 1; min-height: 0; }
+.scroller { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pinned { flex: none; }
+
+/* ---------- Lines and runs ---------- */
+/* One terminal row. Text past the edge is cut, never wrapped. */
+.line { min-height: var(--line); white-space: pre; overflow: hidden; text-overflow: clip; }
+.line.spacer::before { content: " "; }
+.cells { display: inline-block; vertical-align: top; font-family: var(--text-family); }
+.plain { color: inherit; }
+.bold { font-weight: 700; }
+.dim { opacity: 0.55; }
+.inv { background: var(--fg); color: var(--bg); }
+/* The renderer's colour runs, named by their hex as the page names them */
+.fg-ffffff { color: var(--fg); }
+.fg-808080 { color: var(--dim); }
+.fg-8abeb7 { color: var(--accent); }
+.fg-505050 { color: var(--rule); }
+.fg-666666 { color: var(--pi-dim); }
+.fg-b5bd68 { color: var(--review); }
+.fg-ffff00 { color: var(--blocked); }
+.fg-cc6666 { color: var(--error); }
+.accent { color: var(--accent); }
+
+/* ---------- Rows: notes, tasks, projects, issues ---------- */
+/* marker · glyph · text, one cell apart. The marker is the cursor: ">" on
+   the selected row. A note keeps an empty glyph so its text lines up one
+   column before a task's. */
+.row {
+  display: flex; gap: 1ch; min-height: var(--line); white-space: pre; overflow: hidden;
+  font-family: var(--text-family); cursor: default;
+}
+.row::before { content: " "; flex: none; width: 1ch; font-family: var(--font-family); }
+.row.selected::before { content: ">"; }
+.row-glyph { flex: none; min-width: 1ch; font-family: var(--font-family); }
+.row-glyph:empty { min-width: 0; }
+.row-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: clip; }
+/* Notes are cut at the edge; issue titles end in an ellipsis */
+.row-project + .row-title { text-overflow: ellipsis; }
+.row-project { flex: none; width: 16ch; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+.row-end { flex: none; margin-left: auto; padding-left: 1ch; opacity: 0.55; }
+.row-note { font-weight: 700; }
+/* A done task, a completed project, a closed or quiet row */
+.row.done { opacity: 0.55; }
+/* Selected: the whole row in ordinary text, done or not */
+.row.selected, .row.selected .row-project, .row.selected .row-end, .row.selected .row-glyph { opacity: 1; color: var(--fg); }
+.row.selected .row-end { font-weight: 700; }
+/* Held to rearrange */
+.row.lifted { color: var(--accent); }
+.row.lifted .row-project { color: inherit; }
+
+/* Issue and device state glyphs */
+.state-live { color: var(--live); }
+.state-done { color: var(--review); }
+.state-blocked { color: var(--blocked); }
+.state-failed { color: var(--error); }
+.state-quiet { opacity: 0.55; }
+.priority-high { color: var(--priority-high); }
+.priority-mid { color: var(--priority-mid); }
+.priority-low { color: var(--priority-low); }
+
+/* A day's heading on Notes, a section label in a project */
+.day-label { min-height: var(--line); padding-left: 1ch; color: var(--dim); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+/* A task's wrapped text, under its title */
+.task-continuation { min-height: var(--line); padding-left: 4ch; white-space: pre-wrap; }
+
+/* ---------- Page title (an open project, note or issue) ---------- */
+.page-title { min-height: var(--line); padding-left: 1ch; font-weight: 700; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.page-meta { min-height: var(--line); padding-left: 1ch; opacity: 0.55; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Issue log ---------- */
+.log-text { padding-left: 1ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log-text + .log-text, .log-event + .log-text, .log-text + .log-event, .log-event + .log-event,
+.log-block + .log-text, .log-text + .log-block, .log-block + .log-event, .log-event + .log-block,
+.log-working { margin-top: var(--line); }
+.log-event { padding-left: 1ch; color: var(--dim); white-space: pre-wrap; }
+.log-event.accent { color: var(--accent); }
+/* The user's message, on Pi's block background across the pane */
+.log-block { padding: var(--line) 1ch; background: var(--bar); white-space: pre-wrap; overflow-wrap: anywhere; }
+.log-block.custom { background: var(--block-custom); }
+.log-time { margin-top: var(--line); text-align: center; color: var(--pi-dim); }
+.log-working { padding-left: 1ch; color: var(--dim); white-space: pre; }
+.log-working .spinner { color: var(--accent); }
+.diff-add { color: var(--review); }
+.diff-remove { color: var(--error); }
+
+/* ---------- Empty state ---------- */
+.empty { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--line) * 6); padding-left: 1ch; }
+.empty-title { font-weight: 700; }
+.empty-hint { opacity: 0.55; }
+
+/* ---------- Keys ---------- */
+.keys-help { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 2ch; padding-left: 1ch; }
+.keys-help-title { grid-column: 1 / -1; font-weight: 700; }
+.keys-help dt { color: var(--accent); white-space: pre; }
+.keys-help dd { margin: 0; opacity: 0.55; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.keys-chip { display: inline-block; min-width: 4.5ch; padding: 0 0.4ch; text-align: center; border: 1px solid var(--chip-border); border-radius: 3px; color: var(--fg); }
+
+/* ---------- Composer ---------- */
+/* ─ label ──────  /  input with the cursor drawn in  /  ──────── */
+.composer { flex: none; }
+.composer-rule { display: flex; align-items: center; gap: 1ch; min-height: var(--line); color: var(--rule); white-space: nowrap; }
+.composer-rule::before, .composer-rule::after { content: ""; border-top: 1px solid var(--rule); }
+.composer-rule::before { flex: none; width: 1ch; }
+.composer-rule::after { flex: 1; }
+.composer-rule:empty { gap: 0; }
+.composer-rule:empty::before { display: none; }
+.composer-label { color: var(--dim); overflow: hidden; text-overflow: ellipsis; }
+.composer-input { position: relative; display: block; min-height: var(--line); cursor: text; overflow-wrap: anywhere; color: var(--fg); }
+.composer-field {
+  position: absolute; inset: 0; width: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent;
+  font: inherit; letter-spacing: inherit; color: transparent; caret-color: transparent; -webkit-text-fill-color: transparent;
+}
+.composer-mirror { position: relative; display: block; min-height: var(--line); white-space: pre-wrap; pointer-events: none; }
+.composer-placeholder { color: var(--dim); }
+.cursor { background: var(--fg); color: var(--bg); }
+/* What sits above and below the input: device and agent, cost and model */
+.status-line { display: flex; justify-content: space-between; gap: 1ch; min-height: var(--line); color: var(--pi-dim); font-family: var(--text-family); white-space: nowrap; }
+.status-left, .status-right { overflow: hidden; text-overflow: ellipsis; }
+.status-right { flex: none; max-width: 100%; margin-left: auto; color: var(--dim); }
+.status-line .ctx-warn { color: var(--blocked); }
+.status-line .ctx-full { color: var(--error); }
+
+/* ---------- Command menu ---------- */
+.menu { flex: none; }
+.menu .row { gap: 1ch; }
+.menu .row-title { flex: none; }
+.menu .row-end { padding-left: 2ch; opacity: 0.55; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.menu .row:not(.selected) .row-title { opacity: 0.55; }
+.menu .row.selected .row-end { font-weight: 400; }
+
+/* ---------- Page links ---------- */
+/* ‹ assistant              ↑ notes  repos ↓ */
+.page-nav {
+  flex: none; display: flex; gap: 2ch; min-height: calc(var(--line) + 4px);
+  padding: 4px var(--margin) calc(4px + env(safe-area-inset-bottom));
+  font-family: var(--text-family); font-size: var(--font-size); line-height: var(--line-height); white-space: nowrap; overflow: hidden;
+}
+.page-go { flex: none; padding: 0; border: 0; background: none; font: inherit; color: var(--dim); cursor: pointer; }
+.page-go:first-child:not(.page-go-back), .page-go-back + .page-go { margin-left: auto; }
+.page-go.ready { color: var(--accent); }
+.page-exts { display: flex; gap: 2ch; }
+.page-ext { color: var(--accent); }
+.page-ext.on { color: var(--fg); font-weight: 700; }
+
+/* ---------- Landing: the diver, about, waitlist ---------- */
+.landing-diver {
+  display: block; width: 112px; height: 94px; margin: 0; background: var(--accent);
+  -webkit-mask: url("assets/diver-mark.png") center / contain no-repeat; mask: url("assets/diver-mark.png") center / contain no-repeat;
+  animation: landing-float 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes landing-float { 50% { transform: translateY(-6px) rotate(-3deg); } }
+.about-heading { margin: var(--line) 0 0; font: inherit; color: var(--dim); }
+.about-heading:first-child { margin-top: 0; }
+.about-text { margin: 0; padding-left: 2ch; }
+.about-link { color: var(--accent); text-decoration: none; }
+.landing-rule { display: flex; align-items: center; gap: 1ch; line-height: 1; }
+.landing-rule::before, .landing-rule::after { content: ""; border-top: 1px solid var(--rule); }
+.landing-rule::before { flex: none; width: 1ch; }
+.landing-rule::after { flex: 1; }
+.landing-status { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.landing-status-error { color: var(--error); }
+.landing-status-done { color: var(--accent); }
+.landing-composer { display: block; position: relative; padding: 6px 0 7px; border-bottom: 1px solid var(--rule); cursor: text; }
+.landing-email {
+  display: block; width: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent;
+  font: inherit; color: transparent; caret-color: transparent; -webkit-text-fill-color: transparent;
+}
+.landing-mirror { position: absolute; inset: 6px 0 7px; white-space: pre; overflow: hidden; pointer-events: none; color: var(--fg); }
+.landing-cursor { background: var(--fg); color: var(--bg); }
+.landing-placeholder { color: var(--dim); }
+.landing-row { display: flex; gap: 2ch; margin: 6px 0 0; }
+.landing-go { flex: none; padding: 0; border: 0; background: none; font: inherit; color: var(--dim); cursor: pointer; }
+.landing-go:last-child { margin-left: auto; }
+
+/* ---------- Sheets (web settings, mockups) ---------- */
+.sheet { display: flex; flex-direction: column; background: var(--sheet); color: var(--fg); font: 15px var(--system); }
+.sheet-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--bar); }
+.sheet-title { margin: 0; font-size: 17px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet-done { border: 0; padding: 4px 0; background: none; color: var(--accent); font: 600 17px var(--system); cursor: pointer; }
+.settings-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 16px 32px; width: 100%; max-width: 640px; margin: 0 auto; }
+.settings-heading { margin: 20px 4px 6px; font-size: 13px; font-weight: 400; text-transform: uppercase; color: var(--muted); }
+.settings-group { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: var(--bar); }
+.settings-row { margin: 0; padding: 11px 14px; }
+.settings-row + .settings-row { border-top: 1px solid var(--separator); }
+.settings-note { color: var(--note); font-size: 14px; line-height: 1.35; }
+.settings-origin, .settings-code, .settings-word { font-family: var(--font-family); overflow-wrap: anywhere; }
+.settings-code { font-size: 20px; }
+.settings-action { border: 0; background: var(--bar); color: var(--accent); text-align: left; font: 15px var(--system); cursor: pointer; }
+.settings-action:active { background: var(--bar-key); }
+.settings-action:disabled { color: var(--disabled); cursor: default; }
+.settings-action.destructive { color: var(--destructive); }
+.settings-input, .settings-select { display: block; border: 0; outline: none; resize: none; width: 100%; background: var(--bar); color: #ffffff; font-size: 15px; }
+.settings-input { font-family: var(--font-family); }
+.settings-select { font-family: var(--system); }
+.settings-device { display: flex; flex-direction: column; gap: 6px; }
+.settings-device-line { display: flex; justify-content: space-between; gap: 12px; }
+.settings-device-status { color: var(--muted); font-size: 13px; }
+.settings-footer { margin: 6px 4px 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+
+/* ---------- Action sheet ---------- */
+.actions { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; padding: 0 8px calc(8px + env(safe-area-inset-bottom)); background: var(--scrim); }
+.actions.inline { position: relative; inset: auto; z-index: auto; padding: 8px; }
+.actions-panel { width: 100%; max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.actions-list { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--bar); }
+.action { border: 0; background: var(--bar); color: var(--accent); padding: 16px; font: 500 17px var(--system); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.actions-list .action + .action { border-top: 1px solid var(--separator); }
+.action:active { background: var(--bar-key); }
+.action.destructive { color: var(--destructive); }
+.actions-cancel { border-radius: 14px; color: #d4d4d4; font-weight: 600; }
+
+/* ---------- Edit menu and dictation ---------- */
+.edit-menu { display: inline-flex; align-items: stretch; max-width: 100%; border-radius: 999px; overflow: hidden; background: var(--bar); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
+.edit-item { flex: none; border: 0; padding: 9px 14px; background: none; color: var(--fg); font: 500 15px var(--system); white-space: nowrap; cursor: pointer; }
+.edit-item + .edit-item { border-left: 1px solid var(--separator); }
+.edit-item:active { background: var(--bar-key); }
+.dictation { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 9px 14px; background: var(--bar); color: var(--fg); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); font: 500 15px var(--system); white-space: nowrap; }
+.dictation::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--destructive); animation: dictation-pulse 1.2s ease-in-out infinite; }
+@keyframes dictation-pulse { 50% { opacity: 0.3; } }
+
+/* ---------- Keybar ---------- */
+.keybar { display: flex; align-items: center; height: 48px; padding: 0 4px; border-radius: 14px 14px 0 0; background: var(--keybar); font-family: var(--system); }
+.keybar-keys {
+  flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.keybar-keys::-webkit-scrollbar { display: none; }
+.bar-key {
+  flex: 1 0 auto; min-width: 42px; height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin: 0; border: 0; border-radius: 8px; padding: 0 6px; background: none; color: #ffffff;
+  font: 400 15px var(--system); white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.bar-key.two-line { font-size: 13px; line-height: 1.08; }
+.bar-key.arrow { font-size: 11px; }
+.key-line { display: block; }
+.bar-key.pressed, .bar-key:active { background: #2c2c2e; }
+.bar-key.on { background: #ffffff; color: #000000; }
+
+/* ---------- Theme file (/theme) ---------- */
+.theme-code { margin: 0; padding: 8px 12px; overflow-x: auto; white-space: pre; tab-size: 2; color: var(--fg); font: 13px/1.5 var(--font-family); font-variant-ligatures: none; }
+.theme-key { color: var(--accent); }
+.theme-string { color: var(--json-string); }
+.theme-number { color: var(--json-number); }
+.theme-punct { color: var(--dim); }
+.theme-bad { text-decoration: underline wavy var(--destructive); }
+.theme-error { margin: 8px; color: var(--destructive); font: 12px/1.4 var(--font-family); }
+.theme-preview { margin: 8px; border-radius: 8px; padding: 8px 10px; background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); font: 11px/1.4 var(--font-family); }
+.theme-preview-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theme-preview-dim { color: var(--dim); }
+.theme-preview-accent { color: var(--accent); }
+
+/* ---------- Page changes ---------- */
+.page-slide-in { animation: page-slide-in 180ms ease-out; }
+.page-slide-back { animation: page-slide-back 180ms ease-out; }
+.page-fade { animation: page-fade 160ms ease-out; }
+@keyframes page-slide-in { from { transform: translateX(28px); opacity: 0.35; } to { transform: none; opacity: 1; } }
+@keyframes page-slide-back { from { transform: translateX(-28px); opacity: 0.35; } to { transform: none; opacity: 1; } }
+@keyframes page-fade { from { opacity: 0.2; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-slide-in, .page-slide-back, .page-fade, .landing-diver, .dictation::before { animation: none; }
+}

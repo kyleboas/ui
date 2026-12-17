@@ -47,7 +47,7 @@ body { background: var(--bg); }
 .doc > p { color: var(--muted); max-width: 680px; }
 .doc > h3 { font: 600 17px var(--font); margin: 28px 0 10px; }
 .doc .classes { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
-.doc .classes code { margin-right: 4px; }
+.doc .classes code { display: inline-block; margin: 0 4px 4px 0; }
 
 .ex { margin-top: 20px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .ex-title { font-size: 13px; font-weight: 600; padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--muted); }

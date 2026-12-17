@@ -4,6 +4,10 @@ UI kits.
 
 - `basic/` — clean, minimal kit: `ui.css` + `ui.js`. Open `basic/index.html` for the docs (live preview, code and copy button per component) and `basic/example.html` for a demo page.
 - `tacticsjournal/` — the look of tacticsjournal.com. Class names match the site, so markup drops straight in. Same layout: `index.html` docs, `example.html` article page.
+- `deck/` — the look of Deck, the native Mac and iPhone multi-column reader (kyleboas/deck), as a web rendition: column headers, reader, tiles, menus, settings. Same layout: `index.html` docs, `example.html` a Deck window of columns (one per screen on a phone).
+- `scope/` — the look of livescope / infinitescope (kyleboas/scope), the STARS-style radar scope. Dark only, like the site. Class names follow the site (its element ids become classes). Same layout: `index.html` docs, `example.html` a full scope screen.
+- `divernote/` — Divernote's terminal look (kyleboas/divernote): monospace rows, cursor, composer, phone sheets. Dark only, like the app. Same layout: `index.html` docs, `example.html` a Notes timeline.
+- `diverfeed/` — the diverfeed reader (kyleboas/diverfeed): Verdana rows, monospaced cursor and icons, feed list, open post. Same layout: `index.html` docs, `example.html` the phone-style app.
 
 `index.html` at the root lists every kit; add a `<li>` there for each new kit folder. Published at https://ui.kyleboas.com by Cloudflare Pages, which deploys `main` as-is (no build step, output directory is the repo root).
 
