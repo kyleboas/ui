@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1c1e">
+  <title>scope — UI Kit</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js"></script>
+  <script src="ui.js"></script>
+</head>
+<body>
+
+<header class="docs-top">
+  <button class="docs-menu" aria-label="Menu">☰</button>
+  <span class="brand"><img src="assets/icon.svg" alt="">scope</span><span class="version">UI Kit</span>
+  <span class="spacer"></span>
+  <a href="example.html">Example</a>
+  <a href="ui.css" download>ui.css</a>
+  <a href="ui.js" download>ui.js</a>
+</header>
+
+<div class="docs">
+<nav class="docs-side">
+  <input class="docs-search" type="search" placeholder="Search" aria-label="Search components">
+  <h6>Getting started</h6>
+  <a href="#install">Install</a>
+  <a href="#principles">Principles</a>
+  <h6>Foundations</h6>
+  <a href="#colors">Colors</a>
+  <a href="#scope-colors">Scope colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#shape">Shape &amp; depth</a>
+  <a href="#layout">App frame</a>
+  <h6>Header</h6>
+  <a href="#header">Header bar</a>
+  <a href="#search">Search</a>
+  <a href="#altf">Altitude filter</a>
+  <a href="#more">More menu</a>
+  <a href="#servers">Servers</a>
+  <h6>Scope</h6>
+  <a href="#radar">Radar picture</a>
+  <a href="#datablock">Data blocks</a>
+  <a href="#views">View bar</a>
+  <a href="#flt">Arrival and departure filter</a>
+  <a href="#layers">Layers</a>
+  <a href="#split">Split view</a>
+  <a href="#pick">Pick menu</a>
+  <a href="#wxpop">Weather pop-up</a>
+  <a href="#notes">Notes and idle</a>
+  <h6>Side panel</h6>
+  <a href="#card">Airport card</a>
+  <a href="#fq">Frequencies</a>
+  <a href="#atis">Runways, weather and ATIS</a>
+  <a href="#procs">Procedures</a>
+  <a href="#aircraft">Aircraft card</a>
+  <a href="#atc">ATC on duty</a>
+  <a href="#audio">Live audio</a>
+  <h6>Replays and boards</h6>
+  <a href="#tlp">Replay list</a>
+  <a href="#tlbar">Replay bar</a>
+  <a href="#atcp">ATC panel</a>
+  <a href="#board">Board</a>
+  <a href="#rlog">Radio log</a>
+</nav>
+
+<main class="docs-main">
+
+<div class="docs-intro">
+  <h1>scope UI Kit</h1>
+  <p>The look of livescope and infinitescope, the STARS-style radar scope, in one CSS file and one optional JS file. Dark only, as on the sites. The site's ids become classes of the same name (<code>#card</code> is <code>.card</code>, <code>#tlbar</code> is <code>.tlbar</code>), and its own class names are kept, so markup moves between the two with little change.</p>
+</div>
+
+<!-- ============ GETTING STARTED ============ -->
+<section class="doc" id="install">
+  <h2>Install</h2>
+  <p>Add the stylesheet. Add the script for pop-overs, one-of button groups, the altitude filter, layers, procedure chips, the split view, the replay bar and the UTC clock.</p>
+  <div class="ex-code" style="border: 1px solid var(--line); border-radius: 14px; margin-top: 16px"><pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;script src="ui.js"&gt;&lt;/script&gt;</code></pre></div>
+  <h3>Dark only</h3>
+  <p>The scope has no light mode. <code>color-scheme</code> is dark and every color comes from a CSS variable on <code>:root</code>.</p>
+</section>
+
+<section class="doc" id="principles">
+  <h2>Principles</h2>
+  <p>A watch-only scope. The traffic is the picture; everything else stays out of its way.</p>
+  <h3>Prefer</h3>
+  <p>Black behind the scope, dim words for controls that sit on it, full brightness only for what's on, picked or talking. Monospace for anything read off a radio or a chart: callsigns, frequencies, procedures, METARs, ATIS. The system sans for sentences and headings.</p>
+  <h3>Avoid</h3>
+  <p>Bars and boxes on the scope, color as decoration, and bright controls. Green is the data block, white is selected, red is an emergency, orange is a replay; don't spend those colors on anything else.</p>
+  <h3>Copy</h3>
+  <p>Controller words in capitals (ALL, ARR, DEP, APP, CTR, TAGS). Everything else in sentence case, short and plain.</p>
+</section>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section class="doc" id="colors">
+  <h2>Colors</h2>
+  <p>The panels use Apple's dark grays. Links are a soft blue; cyan is ATC, orange is replays, green is live audio.</p>
+  <h3>Panels</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--bg"><div class="chip" style="background: var(--bg)"></div><div><code>--bg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--alt"><div class="chip" style="background: var(--alt)"></div><div><code>--alt</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--card"><div class="chip" style="background: var(--card)"></div><div><code>--card</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--line"><div class="chip" style="background: var(--line)"></div><div><code>--line</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--soft"><div class="chip" style="background: var(--soft)"></div><div><code>--soft</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--dim"><div class="chip" style="background: var(--dim)"></div><div><code>--dim</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--fg2"><div class="chip" style="background: var(--fg2)"></div><div><code>--fg2</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--fg"><div class="chip" style="background: var(--fg)"></div><div><code>--fg</code><div class="val"></div></div></div>
+  </div>
+  <h3>Meaning</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--link"><div class="chip" style="background: var(--link)"></div><div><code>--link</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--atc"><div class="chip" style="background: var(--atc)"></div><div><code>--atc</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--replay"><div class="chip" style="background: var(--replay)"></div><div><code>--replay</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--live"><div class="chip" style="background: var(--live)"></div><div><code>--live</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--bad"><div class="chip" style="background: var(--bad)"></div><div><code>--bad</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--warn"><div class="chip" style="background: var(--warn)"></div><div><code>--warn</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--ifr"><div class="chip" style="background: var(--ifr)"></div><div><code>--ifr</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--lifr"><div class="chip" style="background: var(--lifr)"></div><div><code>--lifr</code><div class="val"></div></div></div>
+  </div>
+</section>
+
+<section class="doc" id="scope-colors">
+  <h2>Scope colors</h2>
+  <p>What the canvas draws with (<code>COL</code> in the site's script). The map is near-black grays so the traffic reads first.</p>
+  <h3>Traffic</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--db"><div class="chip" style="background: var(--db)"></div><div><code>--db</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--db-dim"><div class="chip" style="background: var(--db-dim)"></div><div><code>--db-dim</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--sel"><div class="chip" style="background: var(--sel)"></div><div><code>--sel</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--alert"><div class="chip" style="background: var(--alert)"></div><div><code>--alert</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--target"><div class="chip" style="background: var(--target)"></div><div><code>--target</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--hist"><div class="chip" style="background: var(--hist)"></div><div><code>--hist</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--ptl"><div class="chip" style="background: var(--ptl)"></div><div><code>--ptl</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--gnd"><div class="chip" style="background: var(--gnd)"></div><div><code>--gnd</code><div class="val"></div></div></div>
+  </div>
+  <h3>Map</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--scope"><div class="chip" style="background: var(--scope)"></div><div><code>--scope</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--coast"><div class="chip" style="background: var(--coast)"></div><div><code>--coast</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--ring"><div class="chip" style="background: var(--ring)"></div><div><code>--ring</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--rwy"><div class="chip" style="background: var(--rwy)"></div><div><code>--rwy</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--apt"><div class="chip" style="background: var(--apt)"></div><div><code>--apt</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--proc-app"><div class="chip" style="background: var(--proc-app)"></div><div><code>--proc-app</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--proc-sel"><div class="chip" style="background: var(--proc-sel)"></div><div><code>--proc-sel</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--final"><div class="chip" style="background: var(--final)"></div><div><code>--final</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--as-b"><div class="chip" style="background: var(--as-b)"></div><div><code>--as-b</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--as-c"><div class="chip" style="background: var(--as-c)"></div><div><code>--as-c</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--ctr"><div class="chip" style="background: var(--ctr)"></div><div><code>--ctr</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--boat"><div class="chip" style="background: var(--boat)"></div><div><code>--boat</code><div class="val"></div></div></div>
+  </div>
+  <h3>Weather and boards</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--wx-sigmet"><div class="chip" style="background: var(--wx-sigmet)"></div><div><code>--wx-sigmet</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--wx-csigmet"><div class="chip" style="background: var(--wx-csigmet)"></div><div><code>--wx-csigmet</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--wx-cwa"><div class="chip" style="background: var(--wx-cwa)"></div><div><code>--wx-cwa</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--arr"><div class="chip" style="background: var(--arr)"></div><div><code>--arr</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--dep"><div class="chip" style="background: var(--dep)"></div><div><code>--dep</code><div class="val"></div></div></div>
+  </div>
+</section>
+
+<section class="doc" id="typography">
+  <h2>Typography</h2>
+  <p>The system sans (<code>--sans</code>) for sentences, headings and most buttons; <code>--mono</code> (ui-monospace, Menlo) for the header, data blocks and anything aviation. Small sizes throughout: the scope is the big thing.</p>
+  <div style="margin-top: 20px">
+    <div class="type-row"><div class="meta"><code>.clock</code>14 / 600 mono</div><div><span class="clock">02:39:57Z</span></div></div>
+    <div class="type-row"><div class="meta"><code>.radar .db</code>11 bold mono, green</div><div><svg width="150" height="34" class="radar" style="background: none"><text class="db" x="0" y="13" fill="#6ee36e">UAL1532</text><text class="db" x="0" y="27" fill="#6ee36e" xml:space="preserve">030↓ 17</text></svg></div></div>
+    <div class="type-row"><div class="meta"><code>.card h3</code>13 / 600 sans</div><div class="card" style="background: none; padding: 0; border: 0"><h3 style="margin: 0">Frequencies</h3></div></div>
+    <div class="type-row"><div class="meta"><code>.card</code>13 / 1.5 sans</div><div class="card" style="background: none; padding: 0; border: 0">San Francisco International Airport</div></div>
+    <div class="type-row"><div class="meta"><code>.atis .raw</code>12 / 1.6 mono</div><div class="atis" style="margin: 0"><div class="raw">METAR KSFO 162156Z 01008KT 10SM SCT200 13/10 A3017</div></div></div>
+    <div class="type-row"><div class="meta"><code>button</code>13 / 500 sans, dim</div><div><button>Info</button> <button class="on">KSFO</button></div></div>
+    <div class="type-row"><div class="meta"><code>.views button</code>11 sans, #555</div><div style="background: #000; padding: 6px"><span class="views" style="position: static"><button>MAP</button><button>GND</button><button class="on">APP</button></span></div></div>
+  </div>
+</section>
+
+<section class="doc" id="shape">
+  <h2>Shape &amp; depth</h2>
+  <p>Small radii. Floating panels have a 1px <code>--line</code> border and one soft shadow (<code>0 6px 24px #0008</code>); nothing else casts one.</p>
+  <div class="shape-row" style="margin-top: 16px">
+    <div><div class="shape" style="border-radius: 4px"></div>4 (buttons, fields)</div>
+    <div><div class="shape" style="border-radius: 5px"></div>5 (chips, selects)</div>
+    <div><div class="shape" style="border-radius: 6px"></div>6 (menus)</div>
+    <div><div class="shape" style="border-radius: 8px"></div>8 (replay bar)</div>
+    <div><div class="shape" style="border-radius: 10px; box-shadow: var(--shadow)"></div>10 (panels)</div>
+    <div><div class="shape" style="border-radius: 12px 12px 0 0"></div>12 (phone sheet)</div>
+  </div>
+</section>
+
+<section class="doc" id="layout">
+  <h2>App frame</h2>
+  <p><code>.scope</code> is the page: the scope on the left, a 330px side panel on the right, the header floating over the map. Add <code>.no-side</code> to drop the panel. Under 820px the panel becomes a bottom sheet (portrait) or a drawer (landscape), shown with <code>.list-open</code>; <code>[data-info]</code> on the airport button does that in ui.js. Under 480px ALT and the icon buttons move into the ⋯ menu. See the <a href="example.html">example</a> full screen.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <div class="scope">
+      <header class="scope-header">
+        <span class="clock" data-clock>02:39:57Z</span>
+        <div class="srch"><input class="q" placeholder="Search..." aria-label="Search airports and aircraft" autocomplete="off" spellcheck="false"></div>
+        <span class="status"></span>
+        <label class="altf"><span class="alt-t">ALT</span><input inputmode="numeric" placeholder="min" aria-label="Lowest altitude">-<input inputmode="numeric" placeholder="max" aria-label="Highest altitude"><span class="alt-m" hidden>TAGS</span></label>
+        <button class="list-btn on" data-info>KSFO</button>
+        <span class="hmetar">162156Z 01008KT 10SM SCT200 13/10 A3017</span>
+        <button class="more-btn" data-toggle="#frame-more" aria-label="More">⋯</button>
+        <div class="more" id="frame-more" hidden><button>BOARD</button><button>REPLAYS</button></div>
+      </header>
+      <div class="wrap">
+        <div class="tiles one">
+          <div class="tile">
+            <svg class="radar" viewBox="200 200 600 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Scope around KSFO">
+              <path class="coast" d="M250 0 L262 70 L246 140 L270 230 L300 300 L322 360 L318 420 L334 470 L352 540 L360 610 L388 700 L400 790 L446 880 L470 1000"/>
+              <path class="coast" d="M372 300 L396 330 L430 352 L452 390 L470 430 L492 470 L520 520 L560 560 L600 600 L630 640 L650 690 L638 700 L604 660 L566 626 L530 600 L498 560 L470 520 L446 470 L420 430 L398 392 L382 350 Z"/>
+              <path class="coast" d="M372 300 L380 250 L420 200 L470 170 L520 180 L560 220 L540 260 L500 270 L470 300 L452 330 L430 352"/>
+              <circle class="ring" cx="500" cy="500" r="90"/>
+              <circle class="ring" cx="500" cy="500" r="180"/>
+              <circle class="ring" cx="500" cy="500" r="270"/>
+              <circle class="ring" cx="500" cy="500" r="360"/>
+              <circle class="ring outer" cx="500" cy="500" r="450"/>
+              <line class="final" x1="506.5" y1="506.9" x2="586" y2="549.1"/>
+              <line class="final" style="stroke-dasharray:none" x1="544.9" y1="530.6" x2="547.7" y2="525.3"/>
+              <line class="final" style="stroke-dasharray:none" x1="584.6" y1="551.8" x2="587.4" y2="546.5"/>
+              <line class="final" x1="509.4" y1="501.6" x2="588.8" y2="543.8"/>
+              <line class="final" style="stroke-dasharray:none" x1="547.7" y1="525.3" x2="550.5" y2="520"/>
+              <line class="final" style="stroke-dasharray:none" x1="587.4" y1="546.5" x2="590.2" y2="541.2"/>
+              <line class="rwy" x1="491.6" y1="498" x2="508.4" y2="507"/>
+              <line class="rwy" x1="491.6" y1="493" x2="508.4" y2="502"/>
+              <line class="rwy" x1="493.9" y1="505.7" x2="500.1" y2="494.3"/>
+              <line class="rwy" x1="498.9" y1="505.7" x2="505.1" y2="494.3"/>
+              <text class="apt-txt" x="512" y="488">KSFO</text>
+              <g class="ac">
+              <circle class="hist" cx="655" cy="578" r="2.4" opacity="0.25"/>
+              <circle class="hist" cx="652" cy="576.4" r="2.4" opacity="0.37"/>
+              <circle class="hist" cx="649" cy="574.8" r="2.4" opacity="0.49"/>
+              <circle class="hist" cx="646" cy="573.2" r="2.4" opacity="0.61"/>
+              <circle class="hist" cx="643" cy="571.6" r="2.4" opacity="0.73"/>
+              <line class="ptl" x1="640" y1="570" x2="629.8" y2="564.6"/>
+              <circle class="tgt" cx="640" cy="570" r="2.4"/><line class="ldr" x1="644" y1="566" x2="650" y2="558"/>
+              <text class="db" x="653" y="556">UAL1532</text><text class="db" x="653" y="569" xml:space="preserve">030↓ 17</text>
+              </g>
+              <g class="ac">
+              <circle class="hist" cx="408.9" cy="310.8" r="2.4" opacity="0.25"/>
+              <circle class="hist" cx="412.1" cy="314.7" r="2.4" opacity="0.37"/>
+              <circle class="hist" cx="415.4" cy="318.5" r="2.4" opacity="0.49"/>
+              <circle class="hist" cx="418.6" cy="322.3" r="2.4" opacity="0.61"/>
+              <circle class="hist" cx="421.8" cy="326.2" r="2.4" opacity="0.73"/>
+              <line class="ptl" x1="425" y1="330" x2="436" y2="343.1"/>
+              <circle class="tgt" cx="425" cy="330" r="2.4"/><line class="ldr" x1="429" y1="326" x2="435" y2="318"/>
+              <text class="db" x="438" y="316">ASA204</text><text class="db" x="438" y="329" xml:space="preserve">078↓ 25</text>
+              </g>
+              <g class="ac sel">
+              <circle class="hist" cx="621" cy="356.4" r="2.4" opacity="0.25"/>
+              <circle class="hist" cx="618.8" cy="361.1" r="2.4" opacity="0.37"/>
+              <circle class="hist" cx="616.6" cy="365.9" r="2.4" opacity="0.49"/>
+              <circle class="hist" cx="614.4" cy="370.6" r="2.4" opacity="0.61"/>
+              <circle class="hist" cx="612.2" cy="375.3" r="2.4" opacity="0.73"/>
+              <line class="ptl" x1="610" y1="380" x2="602.5" y2="396.1"/>
+              <circle class="tgt" cx="610" cy="380" r="2.4"/><line class="ldr" x1="614" y1="376" x2="620" y2="368"/>
+              <text class="db" x="623" y="366">DAL2118</text><text class="db" x="623" y="379" xml:space="preserve">096↓ 26</text>
+              <text class="db" x="623" y="392">A321 1234 KSFO</text><text class="db" x="623" y="405">N321DN</text>
+              </g>
+              <g class="ac">
+              <circle class="hist" cx="530.5" cy="435.3" r="2.4" opacity="0.25"/>
+              <circle class="hist" cx="532.4" cy="432.2" r="2.4" opacity="0.37"/>
+              <circle class="hist" cx="534.3" cy="429.2" r="2.4" opacity="0.49"/>
+              <circle class="hist" cx="536.2" cy="426.1" r="2.4" opacity="0.61"/>
+              <circle class="hist" cx="538.1" cy="423.1" r="2.4" opacity="0.73"/>
+              <line class="ptl" x1="540" y1="420" x2="546.5" y2="409.6"/>
+              <circle class="tgt" cx="540" cy="420" r="2.4"/><line class="ldr" x1="544" y1="416" x2="550" y2="408"/>
+              <text class="db" x="553" y="406">JBU333</text><text class="db" x="553" y="419" xml:space="preserve">017↑ 18</text>
+              </g>
+            </svg>
+            <div class="layers" id="frame-layers" hidden>
+              <h4>Navigation</h4>
+              <div class="lr"><label><input type="checkbox" data-l="rings" checked><span>Range rings</span></label></div>
+              <div class="lr"><label><input type="checkbox" data-l="finals" checked><span>Extended finals and ILS</span></label></div>
+            </div>
+            <div class="views" data-seg>
+              <button data-layout></button>
+              <button data-layers data-toggle="#frame-layers" aria-label="Layers"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 4L4 8l8 4l8-4zm-8 8l8 4l8-4M4 16l8 4l8-4"/></g></svg></button>
+              <button data-v="3">FLD</button><button data-v="40" class="on">APP</button><button data-v="250">CTR</button>
+            </div>
+          </div>
+          <div class="tile"></div>
+        </div>
+        <div class="flt" data-seg><button data-f="all" class="on">ALL</button><button data-f="arr">ARR</button><button data-f="dep">DEP</button></div>
+      </div>
+      <div class="side">
+        <div class="card">
+          <button class="x" aria-label="Close">✕</button><b>KSFO</b><span class="m"> / SFO</span><br>San Francisco International Airport<br>San Francisco, US · Elev 13 ft<br>
+          <div class="atis"><i class="split">Weather <span class="m">VFR</span></i><div class="raw">METAR KSFO 162156Z 01008KT 10SM SCT200 13/10 A3017</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.scope</code><code>.no-side</code><code>.list-open</code><code>.scope-header</code><code>.wrap</code><code>.tiles</code><code>.tile</code><code>.side</code></p>
+</section>
+
+<!-- ============ HEADER ============ -->
+<section class="doc" id="header">
+  <h2>Header bar</h2>
+  <p>No bar: dim monospace over a dark fade, so the map runs to the top edge. The UTC clock, search, the altitude filter, the picked airport (<code>.list-btn</code>, <code>.on</code> while its card shows), its METAR (colored when IFR or LIFR), then icon buttons.</p>
+  <div class="ex" data-bg="scope-bg flush">
+    <header class="scope-header">
+      <span class="clock" data-clock>02:39:57Z</span>
+      <div class="srch"><input class="q" placeholder="Search..." aria-label="Search airports and aircraft" autocomplete="off" spellcheck="false"></div>
+      <span class="status"></span>
+      <label class="altf"><span class="alt-t">ALT</span><input inputmode="numeric" placeholder="min" aria-label="Lowest altitude">-<input inputmode="numeric" placeholder="max" aria-label="Highest altitude"><span class="alt-m" hidden>TAGS</span></label>
+      <button class="list-btn on">KSFO</button>
+      <span class="hmetar">162156Z 01008KT 10SM SCT200 13/10 A3017</span>
+      <button class="ic" aria-label="Board"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></g></svg></button>
+      <button class="tl-btn" aria-label="Replays"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8v4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></g></svg></button>
+    </header>
+  </div>
+  <div class="ex" data-title="Flight category and other header buttons" data-bg="scope-bg flush">
+    <header class="scope-header">
+      <span class="clock">14:05:12Z</span>
+      <span class="status">adsb.lol · 214 aircraft</span>
+      <button class="list-btn on">KBOS</button>
+      <span class="hmetar c-IFR">161354Z 06012KT 2SM BR OVC007 08/07 A2992</span>
+      <button class="radio-btn">■ KBOS TWR</button>
+      <button class="lw-btn">LiveATC KBOS ✕</button>
+      <button class="atc-btn on">ATC</button>
+      <button class="tl-btn on" aria-label="Replays"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8v4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></g></svg></button>
+    </header>
+  </div>
+  <p class="classes"><code>.scope-header</code><code>.clock</code><code>[data-clock]</code><code>.status</code><code>.list-btn</code><code>.hmetar</code><code>.c-IFR</code><code>.c-LIFR</code><code>.ic</code><code>.tl-btn</code><code>.atc-btn</code><code>.radio-btn</code><code>.lw-btn</code></p>
+</section>
+
+<section class="doc" id="search">
+  <h2>Search</h2>
+  <p>A bare field with a faint fill only while typing. Results drop below it: the ident in bold mono, the name in sans, a dim second line.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="srch" style="text-shadow: none">
+      <input class="q" value="san f" aria-label="Search airports and aircraft" autocomplete="off" spellcheck="false">
+      <div class="res" style="position: relative; top: 6px">
+        <div class="on"><b>KSFO</b>San Francisco International Airport<small>San Francisco, US · <span class="m">SFO</span></small></div>
+        <div><b>KSQL</b>San Carlos Airport<small>San Carlos, US · <span class="m">SQL</span></small></div>
+        <div><b>UAL1532</b>A320 · 3,000 ft<small>KDEN → KSFO</small></div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.srch</code><code>.q</code><code>.res</code><code>.on</code></p>
+</section>
+
+<section class="doc" id="altf">
+  <h2>Altitude filter</h2>
+  <p>Two boxes in hundreds of feet. Bright while it filters; click ALT to turn it off (struck through, values kept). The word after the boxes says what the aircraft outside look like; ui.js cycles TAGS, SHORT, DOTS, HIDE.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="ex-row">
+      <label class="altf"><span class="alt-t">ALT</span><input inputmode="numeric" placeholder="min" aria-label="Lowest altitude">-<input inputmode="numeric" placeholder="max" aria-label="Highest altitude"><span class="alt-m" hidden>TAGS</span></label>
+      <label class="altf"><span class="alt-t">ALT</span><input inputmode="numeric" value="50" aria-label="Lowest altitude">-<input inputmode="numeric" value="180" aria-label="Highest altitude"><span class="alt-m">TAGS</span></label>
+      <label class="altf off"><span class="alt-t">ALT</span><input inputmode="numeric" value="50" aria-label="Lowest altitude">-<input inputmode="numeric" value="180" aria-label="Highest altitude"><span class="alt-m">DOTS</span></label>
+    </div>
+  </div>
+  <p class="classes"><code>.altf</code><code>.alt-t</code><code>.alt-m</code><code>.on</code><code>.off</code></p>
+</section>
+
+<section class="doc" id="more">
+  <h2>More menu</h2>
+  <p>On a narrow header ⋯ (<code>.more-btn</code>) opens what doesn't fit. <code>data-toggle="#id"</code> on any button opens and closes a panel; a click outside or Escape closes it.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="more" style="width: 200px">
+      <label class="altf"><span class="alt-t">ALT</span><input inputmode="numeric" placeholder="min" aria-label="Lowest altitude">-<input inputmode="numeric" placeholder="max" aria-label="Highest altitude"></label>
+      <button><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></g></svg>BOARD</button>
+      <button><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 8v4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></g></svg>REPLAYS</button>
+    </div>
+  </div>
+  <p class="classes"><code>.more-btn</code><code>.more</code><code>[data-toggle]</code></p>
+</section>
+
+<section class="doc" id="servers">
+  <h2>Servers</h2>
+  <p>infinitescope's server picker: one-of buttons in the header, the user count dim beside each. <code>data-seg</code> on the group makes ui.js move <code>.on</code>.</p>
+  <div class="ex" data-bg="scope-bg">
+    <span class="srvs" data-seg style="font: 12px var(--mono)"><button data-srv="casual">Casual<i>412</i></button><button data-srv="training" class="on">Training<i>1,208</i></button><button data-srv="expert">Expert<i>2,931</i></button></span>
+  </div>
+  <p class="classes"><code>.srvs</code><code>[data-seg]</code><code>.on</code></p>
+</section>
+
+<!-- ============ SCOPE ============ -->
+<section class="doc" id="radar">
+  <h2>Radar picture</h2>
+  <p>The site draws on a canvas; the kit gives the same look to an SVG with <code>.radar</code>. Classes per map feature (<code>.coast</code>, <code>.ring</code>, <code>.rwy</code>, <code>.final</code>, <code>.star</code>, <code>.app</code>, <code>.sid</code>, <code>.fix</code>, <code>.apt</code>, <code>.as-b</code>, <code>.as-c</code>, <code>.ctr</code>) and per aircraft. Lines stay 1px at any size. Range rings are every 10 nm, the 50 nm ring brighter.</p>
+  <div class="ex" data-bg="scope-bg flush" data-collapsed>
+    <svg class="radar radar-demo" viewBox="210 230 580 400" role="img" aria-label="Scope around KSFO">
+      <g class="state"><path d="M640 0 L700 210 L860 330 L1000 360"/><path d="M0 930 L260 1000"/></g>
+      <path class="coast" d="M250 0 L262 70 L246 140 L270 230 L300 300 L322 360 L318 420 L334 470 L352 540 L360 610 L388 700 L400 790 L446 880 L470 1000"/>
+      <path class="coast" d="M372 300 L396 330 L430 352 L452 390 L470 430 L492 470 L520 520 L560 560 L600 600 L630 640 L650 690 L638 700 L604 660 L566 626 L530 600 L498 560 L470 520 L446 470 L420 430 L398 392 L382 350 Z"/>
+      <path class="coast" d="M372 300 L380 250 L420 200 L470 170 L520 180 L560 220 L540 260 L500 270 L470 300 L452 330 L430 352"/>
+      <circle class="ring" cx="500" cy="500" r="90"/>
+      <circle class="ring" cx="500" cy="500" r="180"/>
+      <circle class="ring" cx="500" cy="500" r="270"/>
+      <circle class="ring" cx="500" cy="500" r="360"/>
+      <circle class="ring outer" cx="500" cy="500" r="450"/>
+      <path class="star" d="M80 120 L220 220 L360 330 L430 410"/><path class="star" d="M940 140 L780 260 L640 380 L560 450"/>
+      <path class="sid" d="M490 494 L300 400 L120 360 L0 330"/><path class="sid" d="M505 492 L560 380 L600 230 L640 0"/>
+      <path class="app" d="M820 680 L700 600 L620 565"/>
+      <path class="fix" d="M620 561 L624 568 L616 568 Z"/><text class="fix-txt" x="626" y="561">DUMBA</text>
+      <path class="fix" d="M700 596 L704 603 L696 603 Z"/><text class="fix-txt" x="706" y="596">ARCHI</text>
+      <path class="fix" d="M610 606 L614 613 L606 613 Z"/><text class="fix-txt" x="616" y="606">MENLO</text>
+      <path class="fix" d="M820 676 L824 683 L816 683 Z"/><text class="fix-txt" x="826" y="676">SERFR</text>
+      <path class="fix" d="M360 326 L364 333 L356 333 Z"/><text class="fix-txt" x="366" y="326">BRIXX</text>
+      <line class="final" x1="506.5" y1="506.9" x2="586" y2="549.1"/>
+      <line class="final" style="stroke-dasharray:none" x1="544.9" y1="530.6" x2="547.7" y2="525.3"/>
+      <line class="final" style="stroke-dasharray:none" x1="584.6" y1="551.8" x2="587.4" y2="546.5"/>
+      <line class="final" x1="509.4" y1="501.6" x2="588.8" y2="543.8"/>
+      <line class="final" style="stroke-dasharray:none" x1="547.7" y1="525.3" x2="550.5" y2="520"/>
+      <line class="final" style="stroke-dasharray:none" x1="587.4" y1="546.5" x2="590.2" y2="541.2"/>
+      <text class="final-txt" x="596" y="560" text-anchor="middle">IGWQ 28R 111.70</text>
+      <line class="rwy" x1="491.6" y1="498" x2="508.4" y2="507"/>
+      <line class="rwy" x1="491.6" y1="493" x2="508.4" y2="502"/>
+      <line class="rwy" x1="493.9" y1="505.7" x2="500.1" y2="494.3"/>
+      <line class="rwy" x1="498.9" y1="505.7" x2="505.1" y2="494.3"/>
+      <rect class="apt" x="558" y="378" width="4" height="4"/><text class="apt-txt" x="565" y="375">KOAK</text>
+      <rect class="apt" x="758" y="788" width="4" height="4"/><text class="apt-txt" x="765" y="785">KSJC</text>
+      <rect class="apt dim" x="393" y="598" width="4" height="4"/><text class="apt-txt dim" x="400" y="595">KHAF</text>
+      <rect class="apt dim" x="598" y="658" width="4" height="4"/><text class="apt-txt dim" x="605" y="655">KSQL</text>
+      <rect class="apt dim" x="638" y="478" width="4" height="4"/><text class="apt-txt dim" x="645" y="475">KHWD</text>
+      <rect class="apt dim" x="678" y="698" width="4" height="4"/><text class="apt-txt dim" x="685" y="695">KPAO</text>
+      <text class="apt-txt" x="512" y="488">KSFO</text>
+      <g class="ac">
+      <circle class="hist" cx="655" cy="578" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="652" cy="576.4" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="649" cy="574.8" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="646" cy="573.2" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="643" cy="571.6" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="640" y1="570" x2="629.8" y2="564.6"/>
+      <circle class="tgt" cx="640" cy="570" r="2.4"/><line class="ldr" x1="644" y1="566" x2="650" y2="558"/>
+      <text class="db" x="653" y="556">UAL1532</text><text class="db" x="653" y="569" xml:space="preserve">030↓ 17</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="717.7" cy="615.4" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="714.1" cy="613.5" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="710.6" cy="611.6" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="707.1" cy="609.8" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="703.5" cy="607.9" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="700" y1="606" x2="688" y2="599.6"/>
+      <circle class="tgt" cx="700" cy="606" r="2.4"/><line class="ldr" x1="704" y1="602" x2="710" y2="594"/>
+      <text class="db" x="713" y="592">SKW5301</text><text class="db" x="713" y="605" xml:space="preserve">044↓ 20</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="408.9" cy="310.8" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="412.1" cy="314.7" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="415.4" cy="318.5" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="418.6" cy="322.3" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="421.8" cy="326.2" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="425" y1="330" x2="436" y2="343.1"/>
+      <circle class="tgt" cx="425" cy="330" r="2.4"/><line class="ldr" x1="429" y1="326" x2="435" y2="318"/>
+      <text class="db" x="438" y="316">ASA204</text><text class="db" x="438" y="329" xml:space="preserve">078↓ 25</text>
+      </g>
+      <g class="ac sel">
+      <circle class="hist" cx="621" cy="356.4" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="618.8" cy="361.1" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="616.6" cy="365.9" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="614.4" cy="370.6" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="612.2" cy="375.3" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="610" y1="380" x2="602.5" y2="396.1"/>
+      <circle class="tgt" cx="610" cy="380" r="2.4"/><line class="ldr" x1="614" y1="376" x2="620" y2="368"/>
+      <text class="db" x="623" y="366">DAL2118</text><text class="db" x="623" y="379" xml:space="preserve">096↓ 26</text>
+      <text class="db" x="623" y="392">A321 1234 KSFO</text><text class="db" x="623" y="405">N321DN</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="530.5" cy="435.3" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="532.4" cy="432.2" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="534.3" cy="429.2" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="536.2" cy="426.1" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="538.1" cy="423.1" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="540" y1="420" x2="546.5" y2="409.6"/>
+      <circle class="tgt" cx="540" cy="420" r="2.4"/><line class="ldr" x1="544" y1="416" x2="550" y2="408"/>
+      <text class="db" x="553" y="406">JBU333</text><text class="db" x="553" y="419" xml:space="preserve">017↑ 18</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="268.2" cy="276.9" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="274.6" cy="273.5" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="280.9" cy="270.1" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="287.3" cy="266.8" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="293.6" cy="263.4" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="300" y1="260" x2="321.7" y2="248.5"/>
+      <circle class="tgt" cx="300" cy="260" r="2.4"/><line class="ldr" x1="304" y1="256" x2="310" y2="248"/>
+      <text class="db" x="313" y="246">SWA2802</text><text class="db" x="313" y="259" xml:space="preserve">118↑ 36</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="720.6" cy="231.3" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="728.5" cy="229" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="736.4" cy="226.8" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="744.2" cy="224.5" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="752.1" cy="222.3" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="760" y1="220" x2="786.9" y2="212.3"/>
+      <circle class="tgt" cx="760" cy="220" r="2.4"/><line class="ldr" x1="764" y1="216" x2="770" y2="208"/>
+      <text class="db" x="773" y="206">UPS953</text><text class="db" x="773" y="219" xml:space="preserve">194↑ 41</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="833" cy="420" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="830.4" cy="420" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="827.8" cy="420" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="825.2" cy="420" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="822.6" cy="420" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="820" y1="420" x2="811.1" y2="420"/>
+      <circle class="tgt" cx="820" cy="420" r="2.4"/><line class="ldr" x1="824" y1="416" x2="830" y2="408"/>
+      <text class="db" x="833" y="406">N393P</text><text class="db" x="833" y="419" xml:space="preserve">053  13</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="213.3" cy="709.9" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="216.6" cy="705.9" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="220" cy="702" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="223.3" cy="698" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="226.7" cy="694" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="230" y1="690" x2="241.4" y2="676.4"/>
+      <circle class="tgt" cx="230" cy="690" r="2.4"/><line class="ldr" x1="234" y1="686" x2="240" y2="678"/>
+      <text class="db" x="243" y="676">AAL2234</text><text class="db" x="243" y="689" xml:space="preserve">078↓ 26</text>
+      </g>
+      <g class="ac out">
+      <circle class="hist" cx="421.9" cy="830.8" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="421.5" cy="828.7" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="421.1" cy="826.5" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="420.8" cy="824.3" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="420.4" cy="822.2" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="420" y1="820" x2="418.7" y2="812.6"/>
+      <circle class="tgt" cx="420" cy="820" r="2.4"/><line class="ldr" x1="424" y1="816" x2="430" y2="808"/>
+      <text class="db" x="433" y="806">N681DC</text><text class="db" x="433" y="819" xml:space="preserve">011  11</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="879.9" cy="571.5" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="875.9" cy="569.2" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="872" cy="566.9" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="868" cy="564.6" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="864" cy="562.3" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="860" y1="560" x2="846.4" y2="552.2"/>
+      <circle class="tgt" cx="860" cy="560" r="2.4"/><line class="ldr" x1="864" y1="556" x2="870" y2="548"/>
+      <text class="db" x="873" y="546">EJA731</text><text class="db" x="873" y="559" xml:space="preserve">059↓ 23</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="302.8" cy="457.3" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="308.2" cy="459.9" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="313.7" cy="462.4" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="319.1" cy="464.9" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="324.6" cy="467.5" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="330" y1="470" x2="348.5" y2="478.6"/>
+      <circle class="tgt" cx="330" cy="470" r="2.4"/><line class="ldr" x1="334" y1="466" x2="340" y2="458"/>
+      <text class="db" x="343" y="456">QXE2367</text><text class="db" x="343" y="469" xml:space="preserve">091↓ 30</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="467.6" cy="683.4" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="468.1" cy="684.7" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="468.6" cy="686.1" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="469" cy="687.4" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="469.5" cy="688.7" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="470" y1="690" x2="471.6" y2="694.5"/>
+      <circle class="tgt" cx="470" cy="690" r="2.4"/><line class="ldr" x1="474" y1="686" x2="480" y2="678"/>
+      <text class="db" x="483" y="676">N7564X</text><text class="db" x="483" y="689" xml:space="preserve">003  07</text>
+      </g>
+      <g class="ac">
+      <circle class="hist" cx="170.2" cy="511.1" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="160.2" cy="512.9" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="150.1" cy="514.7" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="140.1" cy="516.5" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="130" cy="518.2" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="120" y1="520" x2="85.8" y2="526"/>
+      <circle class="tgt" cx="120" cy="520" r="2.4"/><line class="ldr" x1="124" y1="516" x2="130" y2="508"/>
+      <text class="db" x="133" y="506">SIA38</text><text class="db" x="133" y="519" xml:space="preserve">390  51</text>
+      </g>
+      <g class="ac emer">
+      <circle class="hist" cx="660" cy="286" r="2.4" opacity="0.25"/>
+      <circle class="hist" cx="660" cy="288.8" r="2.4" opacity="0.37"/>
+      <circle class="hist" cx="660" cy="291.6" r="2.4" opacity="0.49"/>
+      <circle class="hist" cx="660" cy="294.4" r="2.4" opacity="0.61"/>
+      <circle class="hist" cx="660" cy="297.2" r="2.4" opacity="0.73"/>
+      <line class="ptl" x1="660" y1="300" x2="660" y2="309.5"/>
+      <circle class="tgt" cx="660" cy="300" r="2.4"/><line class="ldr" x1="664" y1="296" x2="670" y2="288"/>
+      <text class="db" x="673" y="286">N2EM 7700</text><text class="db" x="673" y="299" xml:space="preserve">045  14</text>
+      </g>
+    </svg>
+  </div>
+  <p class="classes"><code>.radar</code><code>.coast</code><code>.state</code><code>.ring</code><code>.ring.outer</code><code>.rwy</code><code>.final</code><code>.final-txt</code><code>.star</code><code>.app</code><code>.sid</code><code>.proc-sel</code><code>.fix</code><code>.apt</code><code>.apt.dim</code><code>.as-b</code><code>.as-c</code><code>.as-d</code><code>.ctr</code><code>.cover</code></p>
+</section>
+
+<section class="doc" id="datablock">
+  <h2>Data blocks</h2>
+  <p>A dot, a short leader up and to the right, then the callsign and, below, altitude in hundreds of feet with ↑ or ↓, two spaces, ground speed in tens of knots. Blue history dots fade out behind it; a gray line shows a minute ahead. Selected is white with type, squawk, destination and registration; filtered out is dim green on a gray dot; an emergency is red with its squawk; ground traffic has a gray dot.</p>
+  <div class="ex" data-bg="scope-bg">
+    <svg class="radar radar-demo" viewBox="20 30 640 100" role="img" aria-label="Data blocks: normal, selected, filtered out, emergency, ground">
+      <g class="ac">
+        <circle class="hist" cx="75" cy="88" r="2.4" opacity="0.25"/>
+        <circle class="hist" cx="72" cy="86.4" r="2.4" opacity="0.37"/>
+        <circle class="hist" cx="69" cy="84.8" r="2.4" opacity="0.49"/>
+        <circle class="hist" cx="66" cy="83.2" r="2.4" opacity="0.61"/>
+        <circle class="hist" cx="63" cy="81.6" r="2.4" opacity="0.73"/>
+        <line class="ptl" x1="60" y1="80" x2="50" y2="74.7"/>
+        <circle class="tgt" cx="60" cy="80" r="2.4"/>
+        <line class="ldr" x1="64" y1="76" x2="70" y2="68"/>
+        <text class="db" x="73" y="66">UAL1532</text>
+        <text class="db" x="73" y="79" xml:space="preserve">030↓ 17</text>
+      </g>
+      <g class="ac sel">
+        <circle class="hist" cx="201" cy="56.4" r="2.4" opacity="0.25"/>
+        <circle class="hist" cx="198.8" cy="61.1" r="2.4" opacity="0.37"/>
+        <circle class="hist" cx="196.6" cy="65.9" r="2.4" opacity="0.49"/>
+        <circle class="hist" cx="194.4" cy="70.6" r="2.4" opacity="0.61"/>
+        <circle class="hist" cx="192.2" cy="75.3" r="2.4" opacity="0.73"/>
+        <line class="ptl" x1="190" y1="80" x2="182.7" y2="95.7"/>
+        <circle class="tgt" cx="190" cy="80" r="2.4"/>
+        <line class="ldr" x1="194" y1="76" x2="200" y2="68"/>
+        <text class="db" x="203" y="66">DAL2118</text>
+        <text class="db" x="203" y="79" xml:space="preserve">096↓ 26</text>
+        <text class="db" x="203" y="92" xml:space="preserve">A321 1234 KSFO</text>
+        <text class="db" x="203" y="105" xml:space="preserve">N321DN</text>
+      </g>
+      <g class="ac out">
+        <circle class="hist" cx="341.9" cy="90.8" r="2.4" opacity="0.25"/>
+        <circle class="hist" cx="341.5" cy="88.7" r="2.4" opacity="0.37"/>
+        <circle class="hist" cx="341.1" cy="86.5" r="2.4" opacity="0.49"/>
+        <circle class="hist" cx="340.8" cy="84.3" r="2.4" opacity="0.61"/>
+        <circle class="hist" cx="340.4" cy="82.2" r="2.4" opacity="0.73"/>
+        <line class="ptl" x1="340" y1="80" x2="338.7" y2="72.8"/>
+        <circle class="tgt" cx="340" cy="80" r="2.4"/>
+        <line class="ldr" x1="344" y1="76" x2="350" y2="68"/>
+        <text class="db" x="353" y="66">N681DC</text>
+        <text class="db" x="353" y="79" xml:space="preserve">011  11</text>
+      </g>
+      <g class="ac emer">
+        <circle class="hist" cx="450" cy="66" r="2.4" opacity="0.25"/>
+        <circle class="hist" cx="450" cy="68.8" r="2.4" opacity="0.37"/>
+        <circle class="hist" cx="450" cy="71.6" r="2.4" opacity="0.49"/>
+        <circle class="hist" cx="450" cy="74.4" r="2.4" opacity="0.61"/>
+        <circle class="hist" cx="450" cy="77.2" r="2.4" opacity="0.73"/>
+        <line class="ptl" x1="450" y1="80" x2="450" y2="89.3"/>
+        <circle class="tgt" cx="450" cy="80" r="2.4"/>
+        <line class="ldr" x1="454" y1="76" x2="460" y2="68"/>
+        <text class="db" x="463" y="66">N2EM 7700</text>
+        <text class="db" x="463" y="79" xml:space="preserve">045  14</text>
+      </g>
+      <g class="ac gnd">
+        <circle class="tgt" cx="560" cy="80" r="1.5"/>
+        <line class="ldr" x1="564" y1="76" x2="570" y2="68"/>
+        <text class="db" x="573" y="66">SKW5301</text>
+        <text class="db" x="573" y="79" xml:space="preserve">CRJ9</text>
+      </g>
+    </svg>
+  </div>
+  <p class="classes"><code>.ac</code><code>.hist</code><code>.ptl</code><code>.tgt</code><code>.ldr</code><code>.db</code><code>.sel</code><code>.out</code><code>.emer</code><code>.gnd</code></p>
+</section>
+
+<section class="doc" id="views">
+  <h2>View bar</h2>
+  <p>Bottom left of each scope: split layout, layers, map background, then the zoom presets. Dim words, brighter when on or hovered; no backgrounds.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="views" data-seg>
+      <button data-layers aria-label="Layers"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 4L4 8l8 4l8-4zm-8 8l8 4l8-4M4 16l8 4l8-4"/></g></svg></button>
+      <button data-bm>MAP</button>
+      <button data-v="0.8">GND</button><button data-v="3">FLD</button><button data-v="40" class="on">APP</button><button data-v="250">CTR</button><button data-v="globe">GLOBE</button>
+    </div>
+  </div>
+  <p class="classes"><code>.views</code><code>[data-seg]</code><code>.on</code><code>[data-layers]</code><code>[data-layout]</code><code>[data-apt]</code></p>
+</section>
+
+<section class="doc" id="flt">
+  <h2>Arrival and departure filter</h2>
+  <p>Bottom right. With an airport picked it shows only its arrivals, departures or both; OTHERS says what the rest look like. <code>.off</code> greys it out while no airport is picked.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="flt" data-seg>
+      <button data-f="all" class="on">ALL</button><button data-f="arr">ARR</button><button data-f="dep">DEP</button><button data-f="both">ARR+DEP</button><button data-h>OTHERS TAGS</button>
+    </div>
+  </div>
+  <div class="ex" data-title="No airport picked" data-bg="scope-bg">
+    <div class="flt off">
+      <button data-f="all" class="on">ALL</button><button data-f="arr">ARR</button><button data-f="dep">DEP</button><button data-f="both">ARR+DEP</button><button data-h>OTHERS TAGS</button>
+    </div>
+  </div>
+  <p class="classes"><code>.flt</code><code>.off</code><code>[data-h]</code></p>
+</section>
+
+<section class="doc" id="layers">
+  <h2>Layers</h2>
+  <p>The stack button's panel: groups under headings, checkboxes, indented sub-layers that dim while their parent is off, and − / + steppers. ui.js dims the sub-rows (<code>data-up</code> names the parent's <code>data-l</code>) and steps the numbers.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="layers" style="width: 300px">
+      <h4>Navigation</h4>
+      <div class="lr"><label><input type="checkbox" data-l="fixes"><span>Fixes</span></label></div>
+      <div class="lr sub" data-up="fixes"><label><input type="checkbox" data-l="fixnames" checked><span>Names</span></label></div>
+      <div class="lr"><label><input type="checkbox" data-l="rings" checked><span>Range rings</span></label></div>
+      <div class="lr"><label><input type="checkbox" data-l="finals" checked><span>Extended finals and ILS</span></label></div>
+      <div class="lr sub" data-up="finals"><label><input type="checkbox" data-l="ilsnames"><span>ILS names and frequencies</span></label></div>
+      <h4>Traffic</h4>
+      <div class="lr"><label><input type="checkbox" data-l="tags" checked><span>Data tags</span></label><span class="tagsz"><button aria-label="Smaller tags">−</button><b>11</b><button aria-label="Larger tags">+</button></span></div>
+      <div class="lr"><span class="tagsz othop" data-range="10,100,10"><span>Filtered-out aircraft opacity</span><span><button aria-label="Fainter">−</button><b>40%</b><button aria-label="Stronger">+</button></span></span></div>
+      <div class="lsrc">Traffic from public ADS-B feeds. Maps: Natural Earth, OurAirports, FAA.</div>
+    </div>
+  </div>
+  <p class="classes"><code>.layers</code><code>.lr</code><code>.sub</code><code>.off</code><code>[data-l]</code><code>[data-up]</code><code>.tagsz</code><code>.othop</code><code>.lsrc</code></p>
+</section>
+
+<section class="doc" id="split">
+  <h2>Split view</h2>
+  <p><code>.tiles</code> holds one scope, a big one and a small one (<code>.big</code>), or two even halves (<code>.even</code>), stacked when the screen is taller than wide. A 2px gap divides them. <code>[data-layout]</code> in the first view bar cycles the three; the second scope's own airport is a bordered button.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <div style="position: relative; height: 260px">
+      <div class="tiles big">
+        <div class="tile">
+          <svg class="radar" viewBox="250 280 500 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Approach view">
+            <path class="coast" d="M250 0 L262 70 L246 140 L270 230 L300 300 L322 360 L318 420 L334 470 L352 540 L360 610 L388 700 L400 790 L446 880 L470 1000"/>
+            <path class="coast" d="M372 300 L396 330 L430 352 L452 390 L470 430 L492 470 L520 520 L560 560 L600 600 L630 640 L650 690 L638 700 L604 660 L566 626 L530 600 L498 560 L470 520 L446 470 L420 430 L398 392 L382 350 Z"/>
+            <path class="coast" d="M372 300 L380 250 L420 200 L470 170 L520 180 L560 220 L540 260 L500 270 L470 300 L452 330 L430 352"/>
+            <circle class="ring" cx="500" cy="500" r="90"/>
+            <circle class="ring" cx="500" cy="500" r="180"/>
+            <circle class="ring" cx="500" cy="500" r="270"/>
+            <circle class="ring" cx="500" cy="500" r="360"/>
+            <circle class="ring outer" cx="500" cy="500" r="450"/>
+            <line class="final" x1="506.5" y1="506.9" x2="586" y2="549.1"/>
+            <line class="final" style="stroke-dasharray:none" x1="544.9" y1="530.6" x2="547.7" y2="525.3"/>
+            <line class="final" style="stroke-dasharray:none" x1="584.6" y1="551.8" x2="587.4" y2="546.5"/>
+            <line class="final" x1="509.4" y1="501.6" x2="588.8" y2="543.8"/>
+            <line class="final" style="stroke-dasharray:none" x1="547.7" y1="525.3" x2="550.5" y2="520"/>
+            <line class="final" style="stroke-dasharray:none" x1="587.4" y1="546.5" x2="590.2" y2="541.2"/>
+            <line class="rwy" x1="491.6" y1="498" x2="508.4" y2="507"/>
+            <line class="rwy" x1="491.6" y1="493" x2="508.4" y2="502"/>
+            <line class="rwy" x1="493.9" y1="505.7" x2="500.1" y2="494.3"/>
+            <line class="rwy" x1="498.9" y1="505.7" x2="505.1" y2="494.3"/>
+            <text class="apt-txt" x="512" y="488">KSFO</text>
+            <g class="ac">
+            <circle class="hist" cx="655" cy="578" r="2.4" opacity="0.25"/>
+            <circle class="hist" cx="652" cy="576.4" r="2.4" opacity="0.37"/>
+            <circle class="hist" cx="649" cy="574.8" r="2.4" opacity="0.49"/>
+            <circle class="hist" cx="646" cy="573.2" r="2.4" opacity="0.61"/>
+            <circle class="hist" cx="643" cy="571.6" r="2.4" opacity="0.73"/>
+            <line class="ptl" x1="640" y1="570" x2="629.8" y2="564.6"/>
+            <circle class="tgt" cx="640" cy="570" r="2.4"/><line class="ldr" x1="644" y1="566" x2="650" y2="558"/>
+            <text class="db" x="653" y="556">UAL1532</text><text class="db" x="653" y="569" xml:space="preserve">030↓ 17</text>
+            </g>
+            <g class="ac">
+            <circle class="hist" cx="408.9" cy="310.8" r="2.4" opacity="0.25"/>
+            <circle class="hist" cx="412.1" cy="314.7" r="2.4" opacity="0.37"/>
+            <circle class="hist" cx="415.4" cy="318.5" r="2.4" opacity="0.49"/>
+            <circle class="hist" cx="418.6" cy="322.3" r="2.4" opacity="0.61"/>
+            <circle class="hist" cx="421.8" cy="326.2" r="2.4" opacity="0.73"/>
+            <line class="ptl" x1="425" y1="330" x2="436" y2="343.1"/>
+            <circle class="tgt" cx="425" cy="330" r="2.4"/><line class="ldr" x1="429" y1="326" x2="435" y2="318"/>
+            <text class="db" x="438" y="316">ASA204</text><text class="db" x="438" y="329" xml:space="preserve">078↓ 25</text>
+            </g>
+            <g class="ac sel">
+            <circle class="hist" cx="621" cy="356.4" r="2.4" opacity="0.25"/>
+            <circle class="hist" cx="618.8" cy="361.1" r="2.4" opacity="0.37"/>
+            <circle class="hist" cx="616.6" cy="365.9" r="2.4" opacity="0.49"/>
+            <circle class="hist" cx="614.4" cy="370.6" r="2.4" opacity="0.61"/>
+            <circle class="hist" cx="612.2" cy="375.3" r="2.4" opacity="0.73"/>
+            <line class="ptl" x1="610" y1="380" x2="602.5" y2="396.1"/>
+            <circle class="tgt" cx="610" cy="380" r="2.4"/><line class="ldr" x1="614" y1="376" x2="620" y2="368"/>
+            <text class="db" x="623" y="366">DAL2118</text><text class="db" x="623" y="379" xml:space="preserve">096↓ 26</text>
+            <text class="db" x="623" y="392">A321 1234 KSFO</text><text class="db" x="623" y="405">N321DN</text>
+            </g>
+            <g class="ac">
+            <circle class="hist" cx="530.5" cy="435.3" r="2.4" opacity="0.25"/>
+            <circle class="hist" cx="532.4" cy="432.2" r="2.4" opacity="0.37"/>
+            <circle class="hist" cx="534.3" cy="429.2" r="2.4" opacity="0.49"/>
+            <circle class="hist" cx="536.2" cy="426.1" r="2.4" opacity="0.61"/>
+            <circle class="hist" cx="538.1" cy="423.1" r="2.4" opacity="0.73"/>
+            <line class="ptl" x1="540" y1="420" x2="546.5" y2="409.6"/>
+            <circle class="tgt" cx="540" cy="420" r="2.4"/><line class="ldr" x1="544" y1="416" x2="550" y2="408"/>
+            <text class="db" x="553" y="406">JBU333</text><text class="db" x="553" y="419" xml:space="preserve">017↑ 18</text>
+            </g>
+          </svg>
+          <div class="views" data-seg><button data-layout></button><button data-v="40" class="on">APP</button><button data-v="250">CTR</button></div>
+        </div>
+        <div class="tile">
+          <svg class="radar" viewBox="420 420 160 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Field view"><circle class="ring" cx="500" cy="500" r="45"/><line class="rwy" x1="491.6" y1="497.5" x2="508.4" y2="502"/><line class="rwy" x1="491.6" y1="493" x2="508.4" y2="497.5"/><line class="rwy" x1="494" y1="505.7" x2="500" y2="494.3"/><line class="rwy" x1="499" y1="505.7" x2="505" y2="494.3"/><text class="apt-txt" x="512" y="488" style="font-size: 6px">KSFO</text></svg>
+          <div class="views" data-seg><button data-apt class="on">KSFO</button><button data-v="3" class="on">FLD</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.tiles</code><code>.one</code><code>.big</code><code>.even</code><code>.tile</code><code>.tapt</code></p>
+</section>
+
+<section class="doc" id="pick">
+  <h2>Pick menu</h2>
+  <p>Where targets overlap, a tap lists them; also the menu on an aircraft. Callsigns in green, as on the scope.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="pick" style="width: 220px">
+      <div class="hd"><b>UAL1532</b>A320 030</div>
+      <div>Follow</div>
+      <div>Show info</div>
+    </div>
+    <div class="pick" style="width: 220px; margin-top: 16px">
+      <div class="ac"><b>SKW5301</b>E75L 044</div>
+      <div class="ac"><b>ASA204</b>B39M 078</div>
+      <div class="more">and 3 more…</div>
+    </div>
+  </div>
+  <p class="classes"><code>.pick</code><code>.hd</code><code>.ac</code><code>.more</code></p>
+</section>
+
+<section class="doc" id="wxpop">
+  <h2>Weather pop-up</h2>
+  <p>A click on a SIGMET, AIRMET or PIREP lists the hazards there, each labelled in its own map color.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="wxpop">
+      <div><div class="wh"><b style="color: var(--wx-sigmet)">SIGMET</b>WA 3 <span>until 0400Z</span></div><div class="wm">Severe turbulence FL250–FL380</div><pre>SFOT WS 160200 SIGMET WHISKEY 3 VALID UNTIL 160400 ...</pre></div>
+      <div><div class="wh"><b style="color: #8fc8f0">PIREP</b>FL340<span>12 min ago</span></div><pre>OAK UA /OV SFO270030/TM 0218/FL340/TP B738/TB MOD</pre></div>
+    </div>
+  </div>
+  <p class="classes"><code>.wxpop</code><code>.wh</code><code>.wm</code></p>
+</section>
+
+<section class="doc" id="notes">
+  <h2>Notes and idle</h2>
+  <p>A quiet note along the top of the scope, the follow pill above the view bar, and the veil after a while without input.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="gnote">Ground map: OpenStreetMap</div><br><br>
+    <div class="fol">FOLLOWING<b>UAL1532</b>✕</div>
+  </div>
+  <div class="ex" data-bg="scope-bg flush">
+    <div class="idle">Paused after a while without input.<br>Tap anywhere to resume.</div>
+  </div>
+  <p class="classes"><code>.gnote</code><code>.fol</code><code>.idle</code></p>
+</section>
+
+<!-- ============ SIDE PANEL ============ -->
+<section class="doc" id="card">
+  <h2>Airport card</h2>
+  <p>The side panel's card on <code>--card</code>: the ident in bold mono, the name and place in sans, then sections under small bright headings. Links are soft blue; ↗ marks a new tab.</p>
+  <div class="ex" data-bg="flush">
+    <div class="side">
+      <div class="card">
+        <button class="x" aria-label="Close">✕</button><b>KSFO</b><span class="m"> / SFO</span><br>San Francisco International Airport<br>San Francisco, US · Elev 13 ft<br>
+        <h3>Frequencies</h3>
+        <div class="fq">
+          <span>APP</span><span><a href="#">128.325</a></span><span>NORCAL APP</span>
+          <span>TWR</span><span><a href="#">120.500</a></span><span></span>
+        </div>
+        <a class="lk" href="#">Listen on LiveATC.net ↗</a><br><a class="lk" href="#">Departures and arrivals board</a>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.side</code><code>.card</code><code>.x</code><code>.m</code><code>.lk</code><code>.dim</code><code>.st</code></p>
+</section>
+
+<section class="doc" id="fq">
+  <h2>Frequencies</h2>
+  <p>Three columns: type dim, frequency bright mono, name dim. A frequency playing is filled (<code>a.on</code>). ILS rows follow with ident, course and glideslope.</p>
+  <div class="ex" data-bg="card-bg">
+    <div class="card" style="padding: 0; border: 0">
+      <div class="fq">
+        <span>APP</span><span><a href="#">128.325</a></span><span>NORCAL APP</span>
+        <span>ATIS</span><span><a href="#">113.700</a></span><span></span>
+        <span>GND</span><span><a href="#" class="on">121.800</a></span><span></span>
+        <span>ILS 28R</span><span>111.70</span><span>IGWQ · 298° true · glideslope 3°</span>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.fq</code><code>a.on</code></p>
+</section>
+
+<section class="doc" id="atis">
+  <h2>Runways, weather and ATIS</h2>
+  <p><code>.atis</code> blocks: a heading (<code>i</code>), with the flight category or ATIS letter and time beside it, then the raw text in mono. Runways in use are a two-column grid.</p>
+  <div class="ex" data-bg="card-bg">
+    <div class="card" style="padding: 0; border: 0">
+      <div class="atis use"><i>Active runways</i><div class="rw"><span>Landing</span><b>28L (visual)  28R (visual)</b><span>Departing</span><b>1L  1R</b></div></div>
+      <div class="atis"><i class="split">Weather <span class="m">VFR</span></i><div class="raw">METAR KSFO 162156Z 01008KT 10SM SCT200 13/10 A3017 RMK AO2 SLP216 T01330100</div></div>
+      <div class="atis"><i>ATIS <b>H</b> <span class="dim">· <span class="m">0156Z</span></span></i><div class="raw">SFO ATIS INFO H 0156Z. 29005KT 10SM FEW200 13/10 A3019 (THREE ZERO ONE NINER). SIMUL VISUAL APPROACH RWY 28L AND QUIET BRIDGE VISUAL RWY 28R. DEPG RWYS 1L, 1R.</div></div>
+    </div>
+  </div>
+  <p class="classes"><code>.atis</code><code>.use</code><code>.raw</code><code>.rw</code><code>.split</code></p>
+</section>
+
+<section class="doc" id="procs">
+  <h2>Procedures</h2>
+  <p>Chips in mono. In use (<code>.use</code>) is brighter, not in use (<code>.off</code>) is faded, the one picked to draw on the map (<code>.on</code>) is filled; ui.js picks one at a time. FAA chart links list below with ↗.</p>
+  <div class="ex" data-bg="card-bg">
+    <div class="card" style="padding: 0; border: 0">
+      <div class="pr">
+        <i>STARs <span class="dim">· 2 matching</span></i><span data-pk="star" class="on">BDEGA4</span><span data-pk="star" class="use">SERFR4</span><span data-pk="star" class="off">DYAMD5</span>
+        <i>Approaches</i><a href="#">ILS OR LOC RWY 28L</a><a href="#">ILS OR LOC RWY 28R</a>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.pr</code><code>span[data-pk]</code><code>.use</code><code>.off</code><code>.on</code></p>
+</section>
+
+<section class="doc" id="aircraft">
+  <h2>Aircraft card</h2>
+  <p>The selected aircraft: callsign, a plain summary, links, then labelled rows (<code>.dt</code>) under thin section rules, and the filed route.</p>
+  <div class="ex" data-bg="card-bg">
+    <div class="card" style="padding: 0; border: 0">
+      <button class="x" aria-label="Close">✕</button><b>DAL2118</b> A321 N321DN<br>
+      9,600 ft · −1200 fpm · 260 kt · track 205°T<br>
+      squawk 1234 · 37.812, −122.301<br>
+      KSEA → KSFO <span class="dim">filed flight plan</span><br>
+      <a href="#">ADS-B Exchange ↗</a> · <a href="#">FlightAware ↗</a>
+      <div class="dt"><i>Aircraft</i><span>Type</span><b>Airbus A321-211</b><span>Operator</span><b>Delta Air Lines</b><span>Built</span><b>2017</b></div>
+      <div class="fp">SEA HAWKZ8 OLM J1 BTG J5 LMT OAK BDEGA4 SFO</div>
+      <div class="fh on"><button>▶</button><b>KSEA → KSFO</b><span class="dim">today · 1 h 52 min</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.dt</code><code>.fp</code><code>.fh</code></p>
+</section>
+
+<section class="doc" id="atc">
+  <h2>ATC on duty</h2>
+  <p>infinitescope's card: position in cyan, controller bright, the time they opened dim.</p>
+  <div class="ex" data-bg="card-bg">
+    <div class="card" style="padding: 0; border: 0">
+      <div class="atc"><span>Tower</span><span>kyle_b</span><span>since 01:12Z</span><span>Ground</span><span>atc_jane</span><span>since 00:48Z</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.atc</code></p>
+</section>
+
+<section class="doc" id="audio">
+  <h2>Live audio</h2>
+  <p>Small buttons in the card; the one playing turns green, one that failed turns red.</p>
+  <div class="ex" data-bg="card-bg">
+    <div class="card" style="padding: 0; border: 0">
+      <div class="au"><button class="on">■ Tower</button><button>▶ Ground</button><button class="err">▶ Approach</button></div>
+    </div>
+  </div>
+  <p class="classes"><code>.au</code><code>.on</code><code>.err</code></p>
+</section>
+
+<!-- ============ REPLAYS & BOARDS ============ -->
+<section class="doc" id="tlp">
+  <h2>Replay list</h2>
+  <p>The header's replay button opens it, pinned under the header at the right. Panels like this are monospace on <code>--bg</code> with a 10px radius.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="tlp">
+      <div class="hd">Replays recorded on the server</div>
+      <div class="rec"><b>KSFO evening push</b><div><button>PLAYING</button></div><i>2026-12-15 · 2.0 h · 60 nm</i></div>
+      <div class="rec"><b>NorCal fog arrivals</b><div><button>PLAY</button></div><i>2026-12-12 · 45 min · 80 nm</i></div>
+      <div class="note">Recordings are kept for 30 days.</div>
+    </div>
+  </div>
+  <p class="classes"><code>.tlp</code><code>.hd</code><code>.rec</code><code>.note</code><code>.err</code></p>
+</section>
+
+<section class="doc" id="tlbar">
+  <h2>Replay bar</h2>
+  <p>Over the top of the scope while a replay plays: play, an orange slider, the time, speeds, toggles, and back to live. <code>.strip</code> is the player strip along the bottom, with skip buttons instead of a slider.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="tlbar">
+      <button data-tl="back">« 10s</button><button data-tl="play">▶</button><button data-tl="fwd">10s »</button><input type="range" min="0" max="1" step="any" value=".35" aria-label="Time">
+      <span class="t">01:42:10Z <i>· 0:38 of 2:00</i></span><span class="ld">KSFO evening push</span>
+      <span class="sp" data-seg><button data-sp="1">1×</button><button data-sp="5">5×</button><button data-sp="10" class="on">10×</button><button data-sp="30">30×</button></span>
+      <button data-tl="tags" class="on">TAGS</button><button data-tl="x">LIVE ✕</button>
+    </div>
+  </div>
+  <div class="ex" data-title="Strip" data-bg="scope-bg flush">
+    <div style="position: relative; height: 60px">
+      <div class="tlbar strip">
+        <button data-tl="back">« 10s</button><button data-tl="play">▶</button><button data-tl="fwd">10s »</button>
+        <span class="t">12:41</span><span class="du">/ 58:00</span>
+        <span class="sp" data-seg><button data-sp="1" class="on">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button></span>
+        <button data-tl="tags" class="on">TAGS</button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.tlbar</code><code>.strip</code><code>[data-tl]</code><code>.t</code><code>.ld</code><code>.du</code><code>.sp</code></p>
+</section>
+
+<section class="doc" id="atcp">
+  <h2>ATC panel</h2>
+  <p>infinitescope's airports with ATC open: count of inbound flights at right, frequencies in cyan, inbounds below.</p>
+  <div class="ex" data-bg="scope-bg">
+    <div class="atcp">
+      <div class="hd">ATC on Expert · 3 airports</div>
+      <div class="ap"><b>KLAX</b><span class="n">14 <i>inbound</i></span><span class="nm">Los Angeles International Airport</span><span class="f">Tower · Ground · Approach</span></div>
+      <div class="inb"><span class="cs">AAL12</span><span class="d">from KJFK</span><span>42 nm</span><span class="d">12 min</span></div>
+      <div class="ap"><b>EGLL</b><span class="n">9 <i>inbound</i></span><span class="nm">London Heathrow Airport</span><span class="f">Tower</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.atcp</code><code>.ap</code><code>.inb</code></p>
+</section>
+
+<section class="doc" id="board">
+  <h2>Board</h2>
+  <p>Takes the card's place in the side panel: the busiest hour, a chart of arrivals (blue) and departures (orange) for the next 12 hours, then the list with a "now" rule. Past rows fade.</p>
+  <div class="ex" data-bg="flush">
+    <div class="bdp" style="height: auto">
+      <div class="bh"><button class="x" aria-label="Close">✕</button><b>KSFO</b> <span class="dim">departures and arrivals</span></div>
+      <div class="pk">Busiest: <b>16–17Z</b> <span class="dim">· ~62 flights</span></div>
+      <div class="bc" aria-hidden="true">
+        <span><i class="arr" style="height: 30%"></i><i class="dep" style="height: 22%"></i></span><span><i class="arr" style="height: 36%"></i><i class="dep" style="height: 28%"></i></span><span><i class="arr" style="height: 42%"></i><i class="dep" style="height: 40%"></i></span><span><i class="arr" style="height: 48%"></i><i class="dep" style="height: 44%"></i></span><span><i class="arr" style="height: 40%"></i><i class="dep" style="height: 30%"></i></span><span><i class="arr" style="height: 28%"></i><i class="dep" style="height: 26%"></i></span><span><i class="arr" style="height: 20%"></i><i class="dep" style="height: 18%"></i></span><span><i class="arr" style="height: 12%"></i><i class="dep" style="height: 10%"></i></span>
+      </div>
+      <div class="lg"><span><i class="arr"></i>Arrivals</span><span><i class="dep"></i>Departures</span><span><i class="ty"></i>Usual</span></div>
+      <div class="tb" data-seg><button data-bt="dep" class="on">DEPARTURES</button><button data-bt="arr">ARRIVALS</button></div>
+      <div class="rh"><span>TIME</span><span>FLIGHT</span><span>TO</span><span>STATUS</span></div>
+      <div class="bl">
+        <div class="r past"><span>0205Z</span><b>UAL1104</b><span>KORD</span><span>departed</span></div>
+        <div class="now">now</div>
+        <div class="r lv"><span>0215Z</span><b>ASA331</b><span>KSEA</span><span class="s-taxiing">taxiing</span></div>
+        <div class="r"><span>0230Z</span><b>SWA1980</b><span>KLAS</span><span>scheduled</span></div>
+        <div class="r"><span>0240Z</span><b>UAL2290</b><span>KDEN</span><span class="s-cancelled">cancelled</span></div>
+      </div>
+      <div class="note">Usual traffic: the same hours over the last 2 days, as seen by OpenSky</div>
+    </div>
+  </div>
+  <p class="classes"><code>.bdp</code><code>.bh</code><code>.pk</code><code>.bc</code><code>.lg</code><code>.tb</code><code>.rh</code><code>.r</code><code>.past</code><code>.lv</code><code>.now</code></p>
+</section>
+
+<section class="doc" id="rlog">
+  <h2>Radio log</h2>
+  <p>Beside a replay: transmissions in time order, who in white, alerts red on a dark red row, warnings amber, lines still to come faint.</p>
+  <div class="ex" data-bg="flush">
+    <div class="rlog" style="height: 220px">
+      <div class="rh">NorCal approach · 4 frequencies</div>
+      <div class="rf"><label><input type="checkbox" checked>APP</label><label><input type="checkbox" checked>TWR</label><label><input type="checkbox">GND</label></div>
+      <div class="rl">
+        <div class="row"><span class="t">01:42:04</span> <span class="who">NCT    </span> United 1532, descend and maintain 3000.</div>
+        <div class="row"><span class="t">01:42:09</span> <span class="who">UAL1532</span> Down to 3000, United 1532.</div>
+        <div class="row warn"><span class="t">01:42:15</span> <span class="who">NCT    </span> Traffic twelve o'clock, 3 miles, opposite direction.</div>
+        <div class="row alert"><span class="t">01:42:20</span> <span class="who">CA     </span> UAL1532 N393P</div>
+        <div class="row future"><span class="t">01:42:31</span> <span class="who">UAL1532</span> Traffic in sight.</div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.rlog</code><code>.rh</code><code>.rf</code><code>.rl</code><code>.row</code><code>.alert</code><code>.warn</code><code>.note</code><code>.future</code></p>
+</section>
+
+</main>
+</div>
+</body>
+</html>

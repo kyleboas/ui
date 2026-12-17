@@ -8,6 +8,7 @@ body { background: var(--bg); }
 .docs-top .brand { font: 600 17px var(--font-display); color: var(--text); }
 .docs-top .version { font-size: 12px; color: var(--muted); }
 .docs-top .spacer { flex: 1; }
+.docs-top a, .docs-top .brand { white-space: nowrap; }
 .docs-top a { font-size: 14px; color: var(--text); }
 .docs-menu { display: none; background: none; border: 0; color: var(--text); font-size: 20px; cursor: pointer; padding: 4px; }
 
@@ -22,7 +23,7 @@ body { background: var(--bg); }
 .docs-side a:hover { background: var(--surface); text-decoration: none; }
 .docs-side a.active { background: var(--surface-2); font-weight: 600; }
 
-.docs-main { padding: 48px 56px 120px; max-width: 1040px; }
+.docs-main { padding: 48px 56px 120px; max-width: 1040px; min-width: 0; }
 .docs-intro { margin-bottom: 56px; }
 .docs-intro h1 { font: 600 48px/1.08 var(--font-display); letter-spacing: -.01em; }
 .docs-intro p { font-size: 19px; color: var(--muted); max-width: 640px; }
@@ -33,7 +34,7 @@ body { background: var(--bg); }
 .doc > p { color: var(--muted); max-width: 680px; }
 .doc > h3 { font: 600 17px var(--font); margin: 28px 0 10px; }
 .doc .classes { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
-.doc .classes code { margin-right: 4px; }
+.doc .classes code { display: inline-block; margin: 0 4px 4px 0; }
 
 .ex { margin-top: 20px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .ex-title { font-size: 13px; font-weight: 600; padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--muted); }
@@ -71,10 +72,12 @@ body { background: var(--bg); }
 .shape { width: 96px; height: 96px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 8px; }
 
 @media (max-width: 900px) {
-  .docs { grid-template-columns: 1fr; }
+  .docs { grid-template-columns: minmax(0, 1fr); }
   .docs-side { display: none; position: fixed; top: 52px; left: 0; width: 280px; z-index: 150; }
   .docs-side.open { display: block; box-shadow: var(--shadow); }
   .docs-menu { display: block; }
   .docs-main { padding: 32px 20px 100px; }
   .type-row { grid-template-columns: 1fr; gap: 6px; }
+  .docs-top { gap: 12px; padding: 0 16px; }
+  .docs-top a[download], .docs-top .version { display: none; }
 }

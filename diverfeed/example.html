@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>diverfeed</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script>try { var t = localStorage.getItem("diverfeed-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body class="page">
+<!-- Placeholder feeds and posts. Tap a row to move the cursor, tap it again to open;
+     ← → ↑ ↓ j k enter and . work as in the app. -->
+<main class="app" data-keys data-animation="slide">
+
+  <section data-page="settings" hidden>
+    <div class="screen">
+      <div class="scroller" data-rows>
+        <div class="row words dim" style="--indent: 1">diverfeed</div>
+        <div class="row choice tap" style="max-width: 48ch"><span class="cursor">&gt;</span><span class="label plain">Hide read</span><span class="side dim">off</span></div>
+        <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">Page animation</span><span class="side dim">slide</span></div>
+        <div class="row"></div>
+        <div class="row words dim" style="--indent: 1">Devices</div>
+        <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">Safari on Mac · web</span><span class="side dim">this device</span></div>
+        <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">iPhone · iPhone</span><span class="side dim"></span></div>
+        <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">+ Pair a device</span><span class="side dim"></span></div>
+        <div class="row"></div>
+        <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">Sign out of this device</span><span class="side dim"></span></div>
+      </div>
+    </div>
+    <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-forward" type="button" data-go="folders">folders ›</button></nav>
+  </section>
+
+  <section data-page="folders" hidden>
+    <div class="screen">
+      <div class="scroller" data-rows>
+        <div class="row words dim" style="--indent: 1">Writing</div>
+        <div class="row choice tap" data-go="list"><span class="cursor">&gt;</span><span class="icon plain">●</span><span class="label bold">New</span><span class="side dim">9</span></div>
+        <div class="row choice tap" data-go="list"><span class="cursor"></span><span class="icon accent">★</span><span class="label plain">Starred</span><span class="side dim"></span></div>
+        <div class="row"></div>
+        <div class="row words dim" style="--indent: 1">Sources</div>
+        <div class="row choice tap" data-go="list"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Analysis Weekly</span><span class="side dim">2</span></div>
+        <div class="row choice tap" data-go="list"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Half-Space Review</span><span class="side dim">3</span></div>
+        <div class="row choice tap" data-go="list" style="--depth: 1"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Half-Space Video</span><span class="side dim">1</span></div>
+        <div class="row choice tap" data-go="list"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Pressing Notes</span><span class="side dim">2</span></div>
+        <div class="row choice tap" data-go="list"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Set Piece Lab</span><span class="side dim">1</span></div>
+        <div class="row choice tap" data-go="list"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Coaching Clips</span><span class="side dim"></span></div>
+      </div>
+    </div>
+    <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button" data-go="settings" data-dir="-1">‹ settings</button><button class="page-go page-go-forward" type="button" data-go="list">new ›</button></nav>
+  </section>
+
+  <section data-page="list">
+    <div class="screen">
+      <div class="scroller" data-rows>
+        <div class="row words dim" style="--indent: 1">Today · 16 December 2026</div>
+        <div class="row choice headline tap" data-go="entry"><span class="cursor">&gt;</span><span class="icon plain">●</span><span class="label plain">How a back three frees the wing-backs to press higher<span class="side dim">Half-Space Review  09:42</span></span></div>
+        <div class="row gap"></div>
+        <div class="row choice headline tap" data-go="entry"><span class="cursor"></span><span class="icon plain">●</span><span class="label plain">Rest defence is deciding the title race more than the attack<span class="side dim">Pressing Notes  08:15</span></span></div>
+        <div class="row gap"></div>
+        <div class="row choice headline tap" data-go="entry"><span class="cursor"></span><span class="icon accent">★</span><span class="label plain">Set pieces: why the six-yard box keeps getting busier<span class="side dim">Set Piece Lab  07:30</span></span></div>
+        <div class="row gap"></div>
+        <div class="row choice headline tap" data-go="entry"><span class="cursor"></span><span class="icon plain">●</span><span class="label plain">The double pivot that never drops<span class="side dim">Analysis Weekly  06:58</span></span></div>
+        <div class="row"></div>
+        <div class="row words dim" style="--indent: 1">Yesterday · 15 December 2026</div>
+        <div class="row choice headline tap" data-go="entry"><span class="cursor"></span><span class="icon plain">●</span><span class="label plain">Video: the goalkeeper as the first line of the build-up<span class="side dim">Half-Space Video  22:10</span></span></div>
+        <div class="row gap"></div>
+        <div class="row choice headline read tap" data-go="entry"><span class="cursor"></span><span class="icon dim">○</span><span class="label plain">Inverted full-backs, two seasons on<span class="side dim">Analysis Weekly  21:04</span></span></div>
+        <div class="row gap"></div>
+        <div class="row choice headline read tap" data-go="entry"><span class="cursor"></span><span class="icon dim">○</span><span class="label plain">Rondo progressions for an under-14 session<span class="side dim">Coaching Clips  18:22</span></span></div>
+        <div class="row gap"></div>
+        <div class="row choice headline tap" data-go="entry"><span class="cursor"></span><span class="icon plain">●</span><span class="label plain">Counter-pressing after a lost throw-in<span class="side dim">Pressing Notes  16:45</span></span></div>
+        <div class="row"></div>
+        <div class="row words dim" style="--indent: 1">Monday · 14 December 2026</div>
+        <div class="row choice headline read tap" data-go="entry"><span class="cursor"></span><span class="icon dim">○</span><span class="label plain">Where the half-space ends and the wing begins<span class="side dim">Half-Space Review  11:20</span></span></div>
+      </div>
+    </div>
+    <div class="under">
+      <div class="menu" data-rows hidden>
+        <div class="row choice tap"><span class="cursor">&gt;</span><span class="label plain">Open</span><span class="side dim"></span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Star</span><span class="side dim">s</span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Mark read</span><span class="side dim">m</span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Mark all read</span><span class="side dim">a</span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Hide read</span><span class="side dim">u</span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Reload</span><span class="side dim">r</span></div>
+      </div>
+    </div>
+    <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button" data-go="folders" data-dir="-1">‹ folders</button><button class="page-go" type="button">mark all read</button><button class="page-go page-go-forward" type="button" data-go="entry">open ›</button></nav>
+  </section>
+
+  <section data-page="entry" hidden>
+    <div class="screen reading">
+      <div class="scroller"></div>
+      <article class="post">
+        <h1 class="post-title"><a href="#">How a back three frees the wing-backs to press higher</a></h1>
+        <p class="post-meta">Half-Space Review · Sam Ortega</p>
+        <p class="post-meta">Today 09:42</p>
+        <div class="entry">
+          <p>With three centre-backs behind them, the wing-backs no longer have to wait for the ball to reach the touchline before they step. They can leave on the first pass into the full-back, and the press starts a whole pass earlier.</p>
+          <p>That is the change most sides made when they moved from a back four. The shape on paper looks more defensive. On the pitch it lets the widest players defend further forward.</p>
+          <h2>The first line of pressure</h2>
+          <p>The outside centre-back covers the space the wing-back leaves. If the opposing winger stays wide, he is followed; if he comes inside, he is passed on to the midfield.</p>
+          <blockquote><p>We wanted the wing-back on the full-back's first touch, not his second.</p></blockquote>
+          <h2>What it costs</h2>
+          <ul>
+            <li>A long switch behind the jumping wing-back is the obvious answer.</li>
+            <li>The outside centre-back must be comfortable defending in the open.</li>
+            <li>The holding midfielder has more ground to cover when the press is beaten.</li>
+          </ul>
+          <p>Teams that do it well accept the switch now and then. The press wins the ball often enough higher up that the trade is worth it.</p>
+        </div>
+        <a class="post-source" href="#">https://example.com/half-space/back-three-wing-backs</a>
+      </article>
+    </div>
+    <div class="under">
+      <div class="menu" data-rows hidden>
+        <div class="row choice tap"><span class="cursor">&gt;</span><span class="label plain">Star</span><span class="side dim">s</span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Next unread</span><span class="side dim">n</span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Share</span><span class="side dim"></span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Open link</span><span class="side dim">o</span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Mark all read</span><span class="side dim"></span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Hide read</span><span class="side dim">u</span></div>
+        <div class="row choice tap"><span class="cursor"></span><span class="label plain">Reload</span><span class="side dim">r</span></div>
+      </div>
+      <span class="status dim">Marked read.</span>
+    </div>
+    <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button" data-go="list" data-dir="-1">‹ new</button><span class="dots" aria-hidden="true"><i class="at"></i><i></i><i></i><i></i><i></i></span><button class="page-go" type="button">star</button><button class="page-go" type="button" data-menu-toggle>more</button></nav>
+  </section>
+
+</main>
+</body>
+</html>

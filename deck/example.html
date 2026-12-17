@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deck</title>
+  <script>try { var t = localStorage.getItem("deck-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+
+<div class="window full">
+  <header class="titlebar desktop-only">
+    <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="titlebar-title">Deck</div>
+    <div class="seg" role="group" aria-label="Workspaces" title="Workspaces (⌘1–⌘9)">
+      <button class="on" aria-pressed="true">1</button><button>2</button><button>3</button>
+    </div>
+  </header>
+
+  <header class="phone-bar phone-only">
+    <button class="phone-title" id="page-title" data-page-title>Home</button>
+    <button class="icon-btn" aria-label="Refresh" title="Refresh"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M12 1.8v2.9H9.1"/></svg></button>
+    <button class="icon-btn" aria-label="More" title="More"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><circle class="fill" cx="3.5" cy="8" r="1.25"/><circle class="fill" cx="8" cy="8" r="1.25"/><circle class="fill" cx="12.5" cy="8" r="1.25"/></svg></button>
+  </header>
+
+  <div class="deck-area" data-pages="#page-title">
+  <div class="dock">
+  <section class="column" data-title="Notifications">
+    <header class="column-header">
+      <button class="icon-btn" aria-label="Back" title="Back" disabled><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="icon-btn" aria-label="Forward" title="Forward" disabled><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <div class="menu-wrap column-name-wrap">
+        <button class="column-title" data-menu><span>Notifications</span><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5.5 5 5 5-5"/></svg></button>
+        <div class="menu">
+          <button class="menu-item">Rename…</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Follow Page’s Tab</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Dark Mode</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item">Hide Element…</button>
+          <button class="menu-item menu-sub">Hidden Elements</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Wide Column</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="true">Pin to Left</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Pin to Right</button>
+        </div>
+      </div>
+      <span class="spacer"></span>
+      <button class="icon-btn" aria-label="Back to top" title="Back to top"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10M8 14V5.5M4.5 9 8 5.5 11.5 9"/></svg></button>
+      <div class="menu-wrap">
+        <button class="icon-btn" data-menu aria-label="More" title="More"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><circle class="fill" cx="3.5" cy="8" r="1.25"/><circle class="fill" cx="8" cy="8" r="1.25"/><circle class="fill" cx="12.5" cy="8" r="1.25"/></svg></button>
+        <div class="menu end">
+          <button class="menu-item"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M12 1.8v2.9H9.1"/></svg>Reload<span class="menu-key">⌘R</span></button>
+          <button class="menu-item menu-sub"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="6.6" r="2.2"/><path d="M3.9 12.6c1-1.5 2.4-2.3 4.1-2.3s3.1.8 4.1 2.3"/></svg>Account: @you</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>Close Column</button>
+        </div>
+      </div>
+    </header>
+    <div class="column-body">
+    <article class="feed-item">
+      <div class="avatar">AR</div>
+      <div>
+        <div class="feed-meta"><b>Ana Ruiz</b><span>@anaruiz · 3m</span></div>
+        <p class="feed-text">Replying to you: agreed, the pivot is the key.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">TK</div>
+      <div>
+        <div class="feed-meta"><b>Tom Kerr</b><span>@tkerr · 20m</span></div>
+        <p class="feed-text">Liked your post about the half-space.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">MS</div>
+      <div>
+        <div class="feed-meta"><b>Mina Sato</b><span>@minasato · 1h</span></div>
+        <p class="feed-text">Reposted your thread on rest defence.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">JB</div>
+      <div>
+        <div class="feed-meta"><b>Jon Bell</b><span>@jbell · 3h</span></div>
+        <p class="feed-text">Replying to you: where is the clip from?</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    </div>
+  </section>
+  </div>
+
+  <div class="deck">
+  <section class="column" data-title="Home">
+    <header class="column-header">
+      <button class="icon-btn" aria-label="Back" title="Back"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="icon-btn" aria-label="Forward" title="Forward" disabled><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <div class="menu-wrap column-name-wrap">
+        <button class="column-title" data-menu><span>Following</span><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5.5 5 5 5-5"/></svg></button>
+        <div class="menu">
+          <button class="menu-item" role="menuitemradio" aria-checked="false">For you</button>
+          <button class="menu-item" role="menuitemradio" aria-checked="true">Following</button>
+          <button class="menu-item" role="menuitemradio" aria-checked="false">Tactics</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item">Rename…</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Follow Page’s Tab</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Dark Mode</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item">Hide Element…</button>
+          <button class="menu-item menu-sub">Hidden Elements</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Wide Column</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Pin to Left</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Pin to Right</button>
+        </div>
+      </div>
+      <span class="spacer"></span>
+      <button class="icon-btn" aria-label="Back to top" title="Back to top"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10M8 14V5.5M4.5 9 8 5.5 11.5 9"/></svg></button>
+      <div class="menu-wrap">
+        <button class="icon-btn" data-menu aria-label="More" title="More"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><circle class="fill" cx="3.5" cy="8" r="1.25"/><circle class="fill" cx="8" cy="8" r="1.25"/><circle class="fill" cx="12.5" cy="8" r="1.25"/></svg></button>
+        <div class="menu end">
+          <button class="menu-item"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M12 1.8v2.9H9.1"/></svg>Reload<span class="menu-key">⌘R</span></button>
+          <button class="menu-item menu-sub"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="6.6" r="2.2"/><path d="M3.9 12.6c1-1.5 2.4-2.3 4.1-2.3s3.1.8 4.1 2.3"/></svg>Account: @you</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>Close Column</button>
+        </div>
+      </div>
+    </header>
+    <div class="column-body">
+    <article class="feed-item">
+      <div class="avatar">AR</div>
+      <div>
+        <div class="feed-meta"><b>Ana Ruiz</b><span>@anaruiz · 4m</span></div>
+        <p class="feed-text">The left-sided centre-back keeps stepping into midfield. Three games in a row now.</p>
+        <div class="feed-media"></div>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">TK</div>
+      <div>
+        <div class="feed-meta"><b>Tom Kerr</b><span>@tkerr · 12m</span></div>
+        <p class="feed-text">New piece up on pressing traps from goal kicks. Long, with clips.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">MS</div>
+      <div>
+        <div class="feed-meta"><b>Mina Sato</b><span>@minasato · 25m</span></div>
+        <p class="feed-text">Watching the reserve side tonight. Same shape as the first team, different full-backs.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">JB</div>
+      <div>
+        <div class="feed-meta"><b>Jon Bell</b><span>@jbell · 41m</span></div>
+        <p class="feed-text">If the 6 drops between the centre-backs, who holds the space in front of them?</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">LP</div>
+      <div>
+        <div class="feed-meta"><b>Lea Park</b><span>@leapark · 1h</span></div>
+        <p class="feed-text">Thread on rest defence, part two.</p>
+        <div class="feed-media"></div>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">DO</div>
+      <div>
+        <div class="feed-meta"><b>Dan Ortiz</b><span>@dortiz · 2h</span></div>
+        <p class="feed-text">Underlap, cut-back, goal. Third time this month.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="column reader" data-title="Reader">
+    <header class="column-header">
+      <span class="grip" title="Drag to reorder"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></span>
+      <button class="icon-btn" aria-label="Back" title="Back"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="icon-btn" aria-label="Forward" title="Forward" disabled><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <b class="spacer">Reader</b>
+      <button class="icon-btn" aria-label="Copy link" title="Copy link"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 9.2a2.6 2.6 0 0 0 3.7 0l2.4-2.4a2.6 2.6 0 0 0-3.7-3.7l-1 1"/><path d="M9.2 6.8a2.6 2.6 0 0 0-3.7 0L3.1 9.2a2.6 2.6 0 0 0 3.7 3.7l1-1"/></svg></button>
+      <button class="icon-btn toggle on" aria-label="Reader" title="Reader"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="2"/><path d="M5.5 5h5M5.5 8h5M5.5 11h3"/></svg></button>
+      <button class="icon-btn" aria-label="Close reader" title="Close reader"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+    </header>
+    <div class="reader-tabs" role="tablist">
+      <div class="reader-tab selected" aria-selected="true"><button class="reader-tab-title" title="How the back three came back">How the back three came back</button><button class="reader-tab-close" aria-label="Close tab" title="Close tab"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
+      <div class="reader-tab" aria-selected="false"><button class="reader-tab-title" title="Ana Ruiz on X">Ana Ruiz on X</button><button class="reader-tab-close" aria-label="Close tab" title="Close tab"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
+      <div class="reader-tab" aria-selected="false"><button class="reader-tab-title" title="Inside a pressing drill">Inside a pressing drill</button><button class="reader-tab-close" aria-label="Close tab" title="Close tab"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
+    </div>
+    <div class="column-body">
+      <div class="reader-empty" hidden>Posts and headlines you click in other columns open here.</div>
+      <article class="article">
+        <div class="article-top"><span>news.example.com</span><a href="#">Original</a></div>
+        <h1>How the back three came back</h1>
+        <div class="article-top"><span>By Kim Lee</span><span>8 min read</span></div>
+        <hr>
+        <p>For a decade the back four was the default. Then a handful of sides started building with three, and the rest followed. The change is less about defending than about the first pass.</p>
+        <figure><div class="article-figure"></div><figcaption>The left centre-back carries the ball into midfield.</figcaption></figure>
+        <p>With three behind the ball, the wide centre-backs can step out. One full-back is free to push on, and the six no longer has to drop between the centre-backs to make the numbers work.</p>
+        <blockquote>The shape is only the start. What matters is who steps out and when.</blockquote>
+        <p>The cost shows when the ball is lost. A side that commits its wing-backs needs a <a href="#">rest defence</a> that holds without them.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="column" data-title="Tactics">
+    <header class="column-header">
+      <button class="icon-btn" aria-label="Back" title="Back" disabled><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="icon-btn" aria-label="Forward" title="Forward" disabled><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <div class="menu-wrap column-name-wrap">
+        <button class="column-title" data-menu><span>Tactics</span><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5.5 5 5 5-5"/></svg></button>
+        <div class="menu">
+          <button class="menu-item" role="menuitemradio" aria-checked="false">For you</button>
+          <button class="menu-item" role="menuitemradio" aria-checked="false">Following</button>
+          <button class="menu-item" role="menuitemradio" aria-checked="true">Tactics</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item">Rename…</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Follow Page’s Tab</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Dark Mode</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item">Hide Element…</button>
+          <button class="menu-item menu-sub">Hidden Elements</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Wide Column</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Pin to Left</button>
+          <button class="menu-item" role="menuitemcheckbox" aria-checked="false">Pin to Right</button>
+        </div>
+      </div>
+      <span class="spacer"></span>
+      <button class="icon-btn" aria-label="Back to top" title="Back to top"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10M8 14V5.5M4.5 9 8 5.5 11.5 9"/></svg></button>
+      <div class="menu-wrap">
+        <button class="icon-btn" data-menu aria-label="More" title="More"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><circle class="fill" cx="3.5" cy="8" r="1.25"/><circle class="fill" cx="8" cy="8" r="1.25"/><circle class="fill" cx="12.5" cy="8" r="1.25"/></svg></button>
+        <div class="menu end">
+          <button class="menu-item"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M12 1.8v2.9H9.1"/></svg>Reload<span class="menu-key">⌘R</span></button>
+          <button class="menu-item menu-sub"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="6.6" r="2.2"/><path d="M3.9 12.6c1-1.5 2.4-2.3 4.1-2.3s3.1.8 4.1 2.3"/></svg>Account: @you</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>Close Column</button>
+        </div>
+      </div>
+    </header>
+    <div class="column-body">
+    <article class="feed-item">
+      <div class="avatar">RW</div>
+      <div>
+        <div class="feed-meta"><b>Rae Wills</b><span>@raewills · 2m</span></div>
+        <p class="feed-text">The full-back tucked in on every build-up. Watch the winger hold the touchline.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">NC</div>
+      <div>
+        <div class="feed-meta"><b>Nia Cole</b><span>@niacole · 9m</span></div>
+        <p class="feed-text">A 3-2 rest defence, then a 2-3 once the ball goes wide. Neat.</p>
+        <div class="feed-media"></div>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">PH</div>
+      <div>
+        <div class="feed-meta"><b>Pat Hale</b><span>@pathale · 30m</span></div>
+        <p class="feed-text">Charted every goal kick from the weekend. Short every time but one.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">EV</div>
+      <div>
+        <div class="feed-meta"><b>Eli Voss</b><span>@elivoss · 58m</span></div>
+        <p class="feed-text">Back three again. The wing-backs are the story.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    <article class="feed-item">
+      <div class="avatar">SK</div>
+      <div>
+        <div class="feed-meta"><b>Sam Kim</b><span>@samkim · 1h</span></div>
+        <p class="feed-text">Notes from the press box, posted later tonight.</p>
+        <div class="feed-actions"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5S11 12 8 12c-.8 0-1.5-.1-2.2-.4L3 13l.8-2.4c-.8-.8-1.3-1.9-1.3-3.1z"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5V4.5h8.5M10.5 2.5l2 2-2 2M12 9.5v2H3.5M5.5 13.5l-2-2 2-2"/></svg><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6.2a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6C14 10 8 13.5 8 13.5z"/></svg></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="column" data-title="Headlines">
+    <header class="column-header">
+      <button class="icon-btn" aria-label="Back" title="Back"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="icon-btn" aria-label="Forward" title="Forward" disabled><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <input class="column-address" value="Headlines" placeholder="Search or enter address" aria-label="Address">
+      <button class="icon-btn" aria-label="Back to top" title="Back to top"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10M8 14V5.5M4.5 9 8 5.5 11.5 9"/></svg></button>
+      <button class="icon-btn toggle" aria-label="Reader" title="Reader"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="2"/><path d="M5.5 5h5M5.5 8h5M5.5 11h3"/></svg></button>
+      <div class="menu-wrap">
+        <button class="icon-btn" data-menu aria-label="More" title="More"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><circle class="fill" cx="3.5" cy="8" r="1.25"/><circle class="fill" cx="8" cy="8" r="1.25"/><circle class="fill" cx="12.5" cy="8" r="1.25"/></svg></button>
+        <div class="menu end">
+          <button class="menu-item"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M12 1.8v2.9H9.1"/></svg>Reload<span class="menu-key">⌘R</span></button>
+          <div class="menu-sep"></div>
+          <button class="menu-item"><svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>Close Column</button>
+        </div>
+      </div>
+    </header>
+    <div class="column-body">
+    <a class="headline" href="#">How the back three came back<small>news.example.com · 12 min</small></a>
+    <a class="headline" href="#">Inside a pressing drill, step by step<small>news.example.com · 40 min</small></a>
+    <a class="headline" href="#">The case for an inverted full-back<small>news.example.com · 1 h</small></a>
+    <a class="headline" href="#">Set pieces, charted across a season<small>news.example.com · 2 h</small></a>
+    <a class="headline" href="#">Why the six keeps dropping<small>news.example.com · 3 h</small></a>
+    <a class="headline" href="#">Goal kicks: short, long, or both<small>news.example.com · 5 h</small></a>
+    <a class="headline" href="#">A season of rest defence<small>news.example.com · 6 h</small></a>
+    </div>
+  </section>
+  </div>
+  </div>
+</div>
+
+</body>
+</html>

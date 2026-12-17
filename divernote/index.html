@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e1a1d">
+  <title>Divernote — UI Kit</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="ui.js"></script>
+  <script src="docs.js"></script>
+</head>
+<body>
+
+<header class="docs-top">
+  <button class="docs-menu" aria-label="Menu">☰</button>
+  <span class="brand"><span class="landing-diver" aria-hidden="true"></span>divernote</span><span class="version">UI Kit</span>
+  <span class="spacer"></span>
+  <a href="example.html">Example</a>
+  <a href="ui.css" download>ui.css</a>
+  <a href="ui.js" download>ui.js</a>
+</header>
+
+<div class="docs">
+<nav class="docs-side">
+  <input class="docs-search" type="search" placeholder="Search" aria-label="Search components">
+  <h6>Getting started</h6>
+  <a href="#install">Install</a>
+  <a href="#principles">Principles</a>
+  <h6>Foundations</h6>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#grid">Grid &amp; spacing</a>
+  <a href="#appearance">Appearance</a>
+  <a href="#runs">Text runs</a>
+  <h6>Lists</h6>
+  <a href="#timeline">Notes timeline</a>
+  <a href="#cursor">Cursor &amp; selection</a>
+  <a href="#note-row">Note row</a>
+  <a href="#task-row">Task row</a>
+  <a href="#project-row">Project row</a>
+  <a href="#issue-row">Issue row</a>
+  <a href="#device-row">Device row</a>
+  <a href="#marks">Memory &amp; automation</a>
+  <h6>Pages</h6>
+  <a href="#page-title">Page title</a>
+  <a href="#log">Issue log</a>
+  <a href="#empty">Empty state</a>
+  <a href="#keys">Keys</a>
+  <h6>Input</h6>
+  <a href="#composer">Composer</a>
+  <a href="#status-line">Status line</a>
+  <a href="#menu">Command menu</a>
+  <a href="#page-nav">Page links</a>
+  <h6>Phone sheets</h6>
+  <a href="#settings">Settings sheet</a>
+  <a href="#actions">Action sheet</a>
+  <a href="#edit-menu">Edit menu &amp; dictation</a>
+  <a href="#keybar">Keybar</a>
+  <h6>Landing</h6>
+  <a href="#diver">Diver</a>
+  <a href="#about">About</a>
+  <a href="#waitlist">Waitlist</a>
+  <h6>Theme</h6>
+  <a href="#theme">Theme file</a>
+</nav>
+
+<main class="docs-main">
+
+<div class="docs-intro">
+  <h1><span class="landing-diver" aria-hidden="true"></span>Divernote UI Kit</h1>
+  <p>The look of Divernote — notes, tasks, projects and coding-agent issues on one timeline — in one CSS file and one optional JS file. It is a terminal grid: monospace rows on a warm near-black, a <code>&gt;</code> for the cursor, grey for what is quiet and one sea-green accent. Class names match the app's own page, so markup built here reads like the app.</p>
+</div>
+
+<!-- ============ GETTING STARTED ============ -->
+<section class="doc" id="install">
+  <h2>Install</h2>
+  <p>Add the stylesheet. Add the script for list selection, the block-cursor input, spinners and the action sheet.</p>
+  <div class="ex-code docs-code-box"><pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;script src="ui.js"&gt;&lt;/script&gt;</code></pre></div>
+  <h3>Theme</h3>
+  <p>Divernote is dark only. Like the app's <code>/theme</code> file, four colours make the theme; override them on <code>:root</code> and everything follows.</p>
+  <div class="ex-code docs-code-box"><pre><code>:root { --bg: #1e1a1d; --fg: #ffffff; --dim: #808080; --accent: #8abeb7; }</code></pre></div>
+</section>
+
+<section class="doc" id="principles">
+  <h2>Principles</h2>
+  <p>A notes app that is a terminal on every device: the terminal itself, the iPhone app, the Mac menu bar and the browser all draw the same grid.</p>
+  <h3>Prefer</h3>
+  <p>Text lines, not cards. One column of monospace cells so things line up. A glyph or a word for every state, with colour only as a second signal. Grey for context, white for what is being read, the accent for what is live or can be acted on.</p>
+  <h3>Avoid</h3>
+  <p>Boxes around rows, icons beside text, badges, shadows on the grid, and more than one accent. Sheets that leave the grid (settings, actions, the edit menu) use the system font, as iOS does.</p>
+  <h3>Copy</h3>
+  <p>Lowercase page links (<code>‹ assistant</code>, <code>issues ↓</code>). Plain sentences in the log. Hints say the key and the result: “Press esc to clear the search and filter.”</p>
+</section>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section class="doc" id="colors">
+  <h2>Colors</h2>
+  <p>The theme is four colours. Everything else is a fixed grey or a state colour from the terminal renderer.</p>
+  <h3>Theme</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--bg"><div class="chip" style="background: var(--bg)"></div><div><code>--bg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--fg"><div class="chip" style="background: var(--fg)"></div><div><code>--fg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--dim"><div class="chip" style="background: var(--dim)"></div><div><code>--dim</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--accent"><div class="chip" style="background: var(--accent)"></div><div><code>--accent</code><div class="val"></div></div></div>
+  </div>
+  <h3>Bars &amp; sheets</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--bar"><div class="chip" style="background: var(--bar)"></div><div><code>--bar</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--bar-key"><div class="chip" style="background: var(--bar-key)"></div><div><code>--bar-key</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--separator"><div class="chip" style="background: var(--separator)"></div><div><code>--separator</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--rule"><div class="chip" style="background: var(--rule)"></div><div><code>--rule</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--sheet"><div class="chip" style="background: var(--sheet)"></div><div><code>--sheet</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--keybar"><div class="chip" style="background: var(--keybar)"></div><div><code>--keybar</code><div class="val"></div></div></div>
+  </div>
+  <h3>State</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--review"><div class="chip" style="background: var(--review)"></div><div><code>--review</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--blocked"><div class="chip" style="background: var(--blocked)"></div><div><code>--blocked</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--error"><div class="chip" style="background: var(--error)"></div><div><code>--error</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--destructive"><div class="chip" style="background: var(--destructive)"></div><div><code>--destructive</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--pi-dim"><div class="chip" style="background: var(--pi-dim)"></div><div><code>--pi-dim</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--muted"><div class="chip" style="background: var(--muted)"></div><div><code>--muted</code><div class="val"></div></div></div>
+  </div>
+</section>
+
+<section class="doc" id="typography">
+  <h2>Typography</h2>
+  <p>The grid is always the system monospace, so columns line up. Weight and dimming do the work of size: there is one size on the grid. Sheets and the keybar use the system font.</p>
+  <div>
+    <div class="type-row"><div class="meta"><code>.page-title</code>grid / 700</div><div class="page-title">Fix the export dialog on small screens</div></div>
+    <div class="type-row"><div class="meta"><code>body</code>grid / 400</div><div>Notes, tasks, issues and the log.</div></div>
+    <div class="type-row"><div class="meta"><code>.day-label</code>grid / --dim</div><div class="day-label">Today · 3 March 2027</div></div>
+    <div class="type-row"><div class="meta"><code>.dim</code>grid / 55%</div><div class="dim">Log · 4 messages</div></div>
+    <div class="type-row"><div class="meta"><code>.sheet-title</code>17 / 600 system</div><div class="sheet"><span class="sheet-title">Settings</span></div></div>
+    <div class="type-row"><div class="meta"><code>.settings-note</code>14 system</div><div class="sheet"><span class="settings-note">Paired with your node.</span></div></div>
+  </div>
+  <p class="classes"><code>--font-family</code> "SF Mono", ui-monospace, Menlo, monospace · <code>--system</code> -apple-system, system-ui</p>
+</section>
+
+<section class="doc" id="grid">
+  <h2>Grid &amp; spacing</h2>
+  <p>A phone fits about 56 columns: the text is <code>(100vw − 16px) / 56 / 0.6</code>, between 9 and 12px. On an iPad or a computer it is 15px. A cell is <code>0.6em</code>; rows are <code>1.32</code> lines. Space is counted in cells (<code>ch</code>) and blank lines, never in boxes.</p>
+  <div class="scale-row"><code>--margin</code><div class="bar" style="width: 8px"></div>8 (side margin)</div>
+  <div class="scale-row"><code>1ch</code><div class="bar" style="width: 9px"></div>between marker, glyph and text</div>
+  <div class="scale-row"><code>2ch</code><div class="bar" style="width: 18px"></div>between page links; before a row's end</div>
+  <div class="scale-row"><code>16ch</code><div class="bar" style="width: 144px"></div>project column on Issues</div>
+  <div class="scale-row"><code>--line</code><div class="bar" style="width: 20px"></div>one blank row between days and messages</div>
+  <h3>Shape</h3>
+  <div class="shape-row">
+    <div><div class="shape" style="border-radius: 0"></div>grid (none)</div>
+    <div><div class="shape" style="border-radius: 10px"></div>settings group 10</div>
+    <div><div class="shape" style="border-radius: 14px"></div>action sheet 14</div>
+    <div><div class="shape" style="border-radius: 999px; height: 40px"></div>edit menu pill</div>
+  </div>
+</section>
+
+<section class="doc" id="appearance">
+  <h2>Appearance</h2>
+  <p>The app's <code>/settings</code> sets these on <code>&lt;html&gt;</code>. Words take the chosen font; markers, glyphs and rules keep the monospace, so the grid holds.</p>
+  <div class="docs-controls">
+    <label>Font <select class="docs-select" data-appearance="font"><option value="default">System mono</option><option value="menlo">Menlo</option><option value="courier">Courier</option><option value="helvetica">Helvetica</option><option value="sf">SF</option><option value="georgia">Georgia</option></select></label>
+    <label>Text size <select class="docs-select" data-appearance="text-size"><option value="default">Default</option><option value="smaller">Smaller</option><option value="small">Small</option><option value="large">Large</option><option value="larger">Larger</option></select></label>
+    <label>Line spacing <select class="docs-select" data-appearance="line-spacing"><option value="default">Default</option><option value="compact">Compact</option><option value="relaxed">Relaxed</option><option value="loose">Loose</option></select></label>
+  </div>
+  <div class="ex" data-title="Live with the settings above">
+    <div class="screen">
+      <div class="day-label">Today · 3 March 2027</div>
+      <div class="row selected"><span class="row-glyph">☐</span><span class="row-title">Renew the passport</span></div>
+      <div class="row"><span class="row-glyph"></span><span class="row-title">The ferry leaves at 7:40 on weekdays</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>data-font</code><code>data-text-size</code><code>data-line-spacing</code><code>data-margins</code><code>ui.setAppearance(name, value)</code></p>
+</section>
+
+<section class="doc" id="runs">
+  <h2>Text runs</h2>
+  <p>The renderer paints a line as runs. These are the page's own class names: weight, dim, inverse, and colours named by their hex.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="line"><span class="bold">bold</span>  <span class="dim">dim</span>  <span class="inv">inverse</span>  <span class="fg-808080">fg-808080</span>  <span class="fg-8abeb7">fg-8abeb7</span></div>
+      <div class="line"><span class="fg-b5bd68">fg-b5bd68</span>  <span class="fg-ffff00">fg-ffff00</span>  <span class="fg-cc6666">fg-cc6666</span>  <span class="fg-666666">fg-666666</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.line</code><code>.plain</code><code>.bold</code><code>.dim</code><code>.inv</code><code>.fg-808080</code><code>.fg-8abeb7</code><code>.fg-b5bd68</code><code>.fg-ffff00</code><code>.fg-cc6666</code></p>
+</section>
+
+<!-- ============ LISTS ============ -->
+<section class="doc" id="timeline">
+  <h2>Notes timeline</h2>
+  <p>Notes are grouped under days. A day holds its projects, then its tasks, then its notes, separated by a blank line between days only. Click a row, or focus the list and use up and down; Enter ticks a task.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="scroller" data-list tabindex="0" aria-label="Notes">
+        <div class="day-label">Today · 3 March 2027</div>
+        <div class="row"><span class="row-glyph">◑</span><span class="row-title">Kitchen shelves</span></div>
+        <div class="row" data-task><span class="row-glyph">☐</span><span class="row-title">Renew the passport</span></div>
+        <div class="row done" data-task><span class="row-glyph">☑</span><span class="row-title">Return the library books</span></div>
+        <div class="row"><span class="row-glyph"></span><span class="row-title row-note">Reading list</span></div>
+        <div class="row"><span class="row-glyph"></span><span class="row-title">The ferry leaves at 7:40 on weekdays</span></div>
+        <div class="line spacer"></div>
+        <div class="day-label">4 March 2027</div>
+        <div class="row selected"><span class="row-glyph"></span><span class="row-title">Call the dentist about Friday</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.day-label</code><code>.row</code><code>.line.spacer</code><code>[data-list]</code></p>
+</section>
+
+<section class="doc" id="cursor">
+  <h2>Cursor &amp; selection</h2>
+  <p>The cursor is a <code>&gt;</code> in the first column. The selected row is drawn in ordinary text even when it is done or quiet. A row held to rearrange turns the accent. There is no highlight bar.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="row selected done" data-task><span class="row-glyph">☑</span><span class="row-title">Selected, though done</span></div>
+      <div class="row done" data-task><span class="row-glyph">☑</span><span class="row-title">Done</span></div>
+      <div class="row lifted" data-task><span class="row-glyph">☐</span><span class="row-title">Lifted to rearrange</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.row.selected</code><code>.row.done</code><code>.row.lifted</code></p>
+</section>
+
+<section class="doc" id="note-row">
+  <h2>Note row</h2>
+  <p>A plain note keeps an empty glyph, so its text starts one column before a task's. A note with a title shows the title in bold. A long note ends in <code>...</code>.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="row"><span class="row-glyph"></span><span class="row-title">Ask about the window seal before the warranty ends</span></div>
+      <div class="row"><span class="row-glyph"></span><span class="row-title row-note">Packing list</span></div>
+      <div class="row"><span class="row-glyph"></span><span class="row-title">The landlord said the boiler is serviced every autumn, and...</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.row-glyph:empty</code><code>.row-note</code></p>
+</section>
+
+<section class="doc" id="task-row">
+  <h2>Task row</h2>
+  <p>A checkbox line: <code>☐</code> open, <code>☑</code> done and dim. In a project, wrapped task text continues under the title.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="row" data-task><span class="row-glyph">☐</span><span class="row-title">Measure the alcove</span></div>
+      <div class="row done" data-task><span class="row-glyph">☑</span><span class="row-title">Order brackets</span></div>
+      <div class="row" data-task><span class="row-glyph">☐</span><span class="row-title">Pick a finish</span></div>
+      <div class="task-continuation">oak or painted; ask what the hallway uses</div>
+    </div>
+  </div>
+  <p class="classes"><code>.row[data-task]</code><code>.task-continuation</code><code>ui.toggleTask(row)</code></p>
+</section>
+
+<section class="doc" id="project-row">
+  <h2>Project row</h2>
+  <p>A project names itself after its work glyph: <code>●</code> an agent is working, <code>!</code> something is blocked, <code>○</code> nothing moving. On the timeline it shows its progress as a ring and a count. Completed projects are dim.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="row selected"><span class="row-glyph state-live">●</span><span class="row-title">garden-planner</span></div>
+      <div class="row"><span class="row-glyph state-blocked">!</span><span class="row-title">recipes-site</span></div>
+      <div class="row"><span class="row-glyph">○</span><span class="row-title">Misc</span></div>
+      <div class="row"><span class="row-glyph">◕</span><span class="row-title">Kitchen shelves 3/4</span></div>
+      <div class="row done"><span class="row-glyph">●</span><span class="row-title">Move flat 6/6</span></div>
+    </div>
+  </div>
+  <p class="classes">Rings: <code>○</code> <code>◔</code> <code>◑</code> <code>◕</code> <code>●</code></p>
+</section>
+
+<section class="doc" id="issue-row">
+  <h2>Issue row</h2>
+  <p>An issue is a task handed to a coding agent. State glyph, project in grey, title in white, and at the right what it is waiting on: a pull request, an age, an answer. Ordered by what needs you first.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="scroller" data-list tabindex="0" aria-label="Issues">
+        <div class="row selected"><span class="row-glyph state-done">◇</span><span class="row-project">garden-planner</span><span class="row-title">Show frost dates beside each bed</span><span class="row-end">#212</span></div>
+        <div class="row"><span class="row-glyph state-blocked">!</span><span class="row-project">recipes-site</span><span class="row-title">Search drops accents from ingredient names</span><span class="row-end">1h</span></div>
+        <div class="row"><span class="row-glyph state-done">◇</span><span class="row-project">recipes-site</span><span class="row-title">Which pages still load the old print styles?</span><span class="row-end">answered</span></div>
+        <div class="row"><span class="row-glyph state-live">●</span><span class="row-project">garden-planner</span><span class="row-title">Watering reminders repeat after a time change</span><span class="row-end">12m</span></div>
+        <div class="row"><span class="row-glyph state-quiet">○</span><span class="row-project">dotfiles</span><span class="row-title">Move the shell prompt into its own file</span><span class="row-end">0m</span></div>
+        <div class="row"><span class="row-glyph state-failed">✕</span><span class="row-project">dotfiles</span><span class="row-title">Install script fails on a fresh machine</span><span class="row-end">3h</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.row-project</code><code>.row-end</code> · <code>.state-done</code> ◇ review, ✓ closed · <code>.state-blocked</code> ! · <code>.state-live</code> ● working · <code>.state-quiet</code> ○ waiting, queue · <code>.state-failed</code></p>
+</section>
+
+<section class="doc" id="device-row">
+  <h2>Device row</h2>
+  <p>Status lists the computers that run agents. The glyph is the only painted part.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="row selected"><span class="row-glyph state-live">●</span><span class="row-title">laptop  cpu  24%  mem  58%  bat  91%  1 agent</span><span class="row-end">now</span></div>
+      <div class="row"><span class="row-glyph state-live">●</span><span class="row-title">server  cpu   6%  mem  31%            2 agents</span><span class="row-end">now</span></div>
+      <div class="row"><span class="row-glyph state-quiet">○</span><span class="row-title">desktop</span><span class="row-end">2d</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="marks">
+  <h2>Memory &amp; automation</h2>
+  <p>Notes the Assistant keeps: a memory <code>◆</code> and an automation <code>↻</code>, marked in the accent where a task's box sits. A paused automation is dim.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="row"><span class="row-glyph accent">◆</span><span class="row-title">Prefers short answers in the morning</span></div>
+      <div class="row"><span class="row-glyph accent">↻</span><span class="row-title">weekdays 8am · what changed overnight</span></div>
+      <div class="row"><span class="row-glyph dim">↻</span><span class="row-title">off · every hour · look for stuck issues</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGES ============ -->
+<section class="doc" id="page-title">
+  <h2>Page title</h2>
+  <p>An open project, note or issue starts with its name in bold, then one dim line of what it holds.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="page-title">○ garden-planner</div>
+      <div class="page-meta">Repo · 4 issues · 2 notes</div>
+    </div>
+  </div>
+  <p class="classes"><code>.page-title</code><code>.page-meta</code></p>
+</section>
+
+<section class="doc" id="log">
+  <h2>Issue log</h2>
+  <p>What the agent said and did, as plain paragraphs a blank line apart. Events are dim and start with a dot. Your own messages sit on the bar colour across the pane. Diff counts are the only colour.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="page-title">Watering reminders repeat after a time change</div>
+      <div class="page-meta">Log · 3 messages</div>
+      <div class="line spacer"></div>
+      <div class="log-event">· Divernote started the agent</div>
+      <div class="log-text">Reproducing with the clock set to the night the hour changes.</div>
+      <div class="log-block">Check the autumn change too, not only spring.</div>
+      <div class="log-text">Both changes repeat the reminder. The schedule compared local times; it now compares instants.</div>
+      <div class="log-event">· 2 files changed <span class="diff-add">+14</span> <span class="diff-remove">-5</span></div>
+      <div class="log-working"><span class="spinner">⠋</span> Working...</div>
+    </div>
+  </div>
+  <p class="classes"><code>.log-text</code><code>.log-event</code><code>.log-block</code><code>.log-time</code><code>.log-working .spinner</code><code>.diff-add</code><code>.diff-remove</code></p>
+</section>
+
+<section class="doc" id="empty">
+  <h2>Empty state</h2>
+  <p>Two lines in the middle of the screen: what is true, in bold, then what to do, dim.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="empty">
+        <div class="empty-title">Nothing here yet.</div>
+        <div class="empty-hint">Type a note and press enter, or /project &lt;name&gt;.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ex" data-title="Filtered">
+    <div class="screen">
+      <div class="empty">
+        <div class="empty-title">Nothing matches the current view.</div>
+        <div class="empty-hint">Press esc to clear the search and filter.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="keys">
+  <h2>Keys</h2>
+  <p>The help page: keys in the accent, what they do dim.</p>
+  <div class="ex">
+    <div class="screen">
+      <dl class="keys-help">
+        <div class="keys-help-title">Keys</div>
+        <dt>up down</dt><dd>move</dd>
+        <dt>enter</dt><dd>toggle a task; open notes and projects</dd>
+        <dt>right</dt><dd>open a project or an issue</dd>
+        <dt>left esc</dt><dd>back one level</dd>
+        <dt>+ task</dt><dd>a checkbox note</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="classes"><code>.keys-help</code> · single keys: <span class="keys-chip">esc</span> <code>.keys-chip</code></p>
+</section>
+
+<!-- ============ INPUT ============ -->
+<section class="doc" id="composer">
+  <h2>Composer</h2>
+  <p>The input at the bottom of every page, between two rules. The top rule carries a short status (<code>─ enter merge ──</code>). The cursor is a white block, drawn by the page; the real field is invisible over it. Type and press Enter.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="composer">
+        <div class="composer-rule"><span class="composer-label">enter merge</span></div>
+        <label class="composer-input" data-placeholder="">
+          <input class="composer-field" aria-label="Type a note" autocomplete="off" spellcheck="false">
+          <span class="composer-mirror" aria-hidden="true"></span>
+        </label>
+        <div class="composer-rule"></div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.composer-rule</code><code>.composer-label</code><code>.composer-input</code><code>.composer-field</code><code>.composer-mirror</code><code>.cursor</code> · fires <code>submit</code> with the text</p>
+</section>
+
+<section class="doc" id="status-line">
+  <h2>Status line</h2>
+  <p>On an issue, a line above the input names the device and agent; a line below it gives cost and context at the left, model and effort at the right. Context turns yellow past 70% and red past 90%.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="status-line"><span class="status-left"></span><span class="status-right">laptop · claude</span></div>
+      <div class="composer">
+        <div class="composer-rule"></div>
+        <div class="composer-input"><span class="cursor"> </span></div>
+        <div class="composer-rule"></div>
+      </div>
+      <div class="status-line"><span class="status-left">$1.840 · <span class="ctx-warn">72.0%/200k</span> (auto)</span><span class="status-right">opus · high</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.status-line</code><code>.status-left</code><code>.status-right</code><code>.ctx-warn</code><code>.ctx-full</code></p>
+</section>
+
+<section class="doc" id="menu">
+  <h2>Command menu</h2>
+  <p>Typing <code>/</code> lists commands under the input, at most five. The selected one is white; the rest are dim, with what they do at the right.</p>
+  <div class="ex">
+    <div class="screen">
+      <div class="composer">
+        <div class="composer-rule"></div>
+        <div class="composer-input">/<span class="cursor"> </span></div>
+        <div class="composer-rule"></div>
+      </div>
+      <div class="menu">
+        <div class="row selected"><span class="row-title">/project</span><span class="row-end">Create a project</span></div>
+        <div class="row"><span class="row-title">/note</span><span class="row-end">Create and open a titled note</span></div>
+        <div class="row"><span class="row-title">/rename</span><span class="row-end">Rename selected or open project</span></div>
+        <div class="row"><span class="row-title">/move</span><span class="row-end">Move the selected note into a project</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="page-nav">
+  <h2>Page links</h2>
+  <p>The last row names the pages either side: the page behind at the left, the pages above, below and ahead at the right. Swiping far enough turns the link the accent. Extensions add their links in the accent.</p>
+  <div class="ex">
+    <nav class="page-nav" aria-label="Pages">
+      <button class="page-go page-go-back" type="button">‹ assistant</button>
+      <button class="page-go page-go-up" type="button">↑ notes</button>
+      <button class="page-go page-go-next" type="button">repos ↓</button>
+    </nav>
+  </div>
+  <div class="ex" data-title="On an issue, with an extension link">
+    <nav class="page-nav" aria-label="Pages">
+      <button class="page-go page-go-back" type="button">‹ issues</button>
+      <span class="page-exts"><span class="page-ext">preview</span></span>
+      <button class="page-go page-go-forward ready" type="button">changes ›</button>
+    </nav>
+  </div>
+  <p class="classes"><code>.page-nav</code><code>.page-go</code><code>.page-go.ready</code><code>.page-exts</code><code>.page-ext</code></p>
+</section>
+
+<!-- ============ PHONE SHEETS ============ -->
+<section class="doc" id="settings">
+  <h2>Settings sheet</h2>
+  <p>The web app's settings leave the grid for an iOS-style sheet: a bar with Done, then grouped rows. Actions are in the accent; destructive ones in red.</p>
+  <div class="ex" data-bg="flush">
+    <section class="sheet" aria-label="Settings">
+      <header class="sheet-bar">
+        <h1 class="sheet-title">Settings</h1>
+        <button class="sheet-done">Done</button>
+      </header>
+      <div class="settings-body">
+        <h2 class="settings-heading">Node</h2>
+        <div class="settings-group">
+          <p class="settings-row settings-origin">https://node.example.net</p>
+          <p class="settings-row settings-note">Paired with your node. Notes travel through the encrypted session channel.</p>
+          <button class="settings-row settings-action destructive">Disconnect this browser</button>
+        </div>
+        <h2 class="settings-heading">Devices</h2>
+        <div class="settings-group">
+          <div class="settings-row settings-device">
+            <div class="settings-device-line"><span class="settings-word">laptop</span><span class="settings-device-status">online</span></div>
+          </div>
+          <div class="settings-row settings-device">
+            <div class="settings-device-line"><span class="settings-word">server</span><span class="settings-device-status">seen 4m ago</span></div>
+          </div>
+        </div>
+        <p class="settings-footer">Start a message with a device's word to run it there, as in “server fix the footer”.</p>
+      </div>
+    </section>
+  </div>
+  <p class="classes"><code>.sheet</code><code>.sheet-bar</code><code>.sheet-done</code><code>.settings-heading</code><code>.settings-group</code><code>.settings-row</code><code>.settings-note</code><code>.settings-action</code><code>.settings-input</code><code>.settings-footer</code></p>
+</section>
+
+<section class="doc" id="actions">
+  <h2>Action sheet</h2>
+  <p>Press and hold an issue for its actions. A group of choices and a separate Cancel, rising from the bottom.</p>
+  <div class="ex" data-bg="sheet-bg">
+    <div class="actions inline">
+      <div class="actions-panel" role="menu">
+        <div class="actions-list">
+          <button class="action">Merge</button>
+          <button class="action">Open pull request</button>
+          <button class="action destructive">Close issue</button>
+        </div>
+        <button class="action actions-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div class="ex" data-title="Opened by a button" data-collapsed>
+    <button class="settings-action" data-actions="#demo-actions">Show actions</button>
+    <div class="actions" id="demo-actions" hidden>
+      <div class="actions-panel" role="menu">
+        <div class="actions-list">
+          <button class="action">Merge</button>
+          <button class="action destructive">Close issue</button>
+        </div>
+        <button class="action actions-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.actions</code><code>.actions.inline</code><code>.actions-list</code><code>.action</code><code>.action.destructive</code><code>.actions-cancel</code><code>[data-actions]</code></p>
+</section>
+
+<section class="doc" id="edit-menu">
+  <h2>Edit menu &amp; dictation</h2>
+  <p>Holding the input opens a pill in place of iOS's own edit menu. While dictating, a pill with a pulsing dot takes its place.</p>
+  <div class="ex">
+    <div class="edit-menu" role="menu" aria-label="Edit">
+      <button class="edit-item">Paste</button><button class="edit-item">Photo</button><button class="edit-item">Dictate</button>
+    </div>
+  </div>
+  <div class="ex">
+    <div class="dictation" role="status">Listening</div>
+  </div>
+  <p class="classes"><code>.edit-menu</code><code>.edit-item</code><code>.dictation</code></p>
+</section>
+
+<section class="doc" id="keybar">
+  <h2>Keybar</h2>
+  <p>The keys a phone keyboard lacks, in a black bar that sits on top of it. A key that is on turns white.</p>
+  <div class="ex" data-bg="flush">
+    <nav class="keybar" aria-label="Terminal keys">
+      <div class="keybar-keys">
+        <button class="bar-key">esc</button>
+        <button class="bar-key on">ctrl</button>
+        <button class="bar-key">tab</button>
+        <button class="bar-key">/</button>
+        <button class="bar-key arrow">◀</button>
+        <button class="bar-key arrow">▲</button>
+        <button class="bar-key arrow">▼</button>
+        <button class="bar-key arrow">▶</button>
+        <button class="bar-key two-line"><span class="key-line">alt</span><span class="key-line">enter</span></button>
+      </div>
+    </nav>
+  </div>
+  <p class="classes"><code>.keybar</code><code>.keybar-keys</code><code>.bar-key</code><code>.bar-key.on</code><code>.bar-key.two-line</code><code>.bar-key.arrow</code></p>
+</section>
+
+<!-- ============ LANDING ============ -->
+<section class="doc" id="diver">
+  <h2>Diver</h2>
+  <p>The one picture in the app: the diver mark, painted in the accent, floating slowly.</p>
+  <div class="ex">
+    <div class="docs-hero"><h1 class="landing-diver" aria-label="divernote"></h1></div>
+  </div>
+  <p class="classes"><code>.landing-diver</code> · <code>assets/diver-mark.png</code> as a mask</p>
+</section>
+
+<section class="doc" id="about">
+  <h2>About</h2>
+  <p>Headings dim like a day label, then a line or two indented two cells.</p>
+  <div class="ex">
+    <section class="screen" aria-label="About">
+      <h2 class="about-heading">Writing</h2>
+      <p class="about-text">Type and press Return to save. Start with + for a task, or # for a project. Write a date like “tomorrow” and it goes under that day.</p>
+      <h2 class="about-heading">Source</h2>
+      <p class="about-text">All of the code is public. <a class="about-link" href="#about">github.com/example/notes</a></p>
+    </section>
+  </div>
+  <p class="classes"><code>.about-heading</code><code>.about-text</code><code>.about-link</code></p>
+</section>
+
+<section class="doc" id="waitlist">
+  <h2>Waitlist</h2>
+  <p>The landing page's form, drawn as the terminal's own input: the label sits in the top rule and becomes the status.</p>
+  <div class="ex">
+    <form class="screen" novalidate aria-label="Join the waitlist">
+      <div class="landing-rule"><span class="landing-status" role="status">your email</span></div>
+      <label class="landing-composer" data-placeholder="Enter your email to join the waitlist...">
+        <input class="landing-email" aria-label="Email for the waitlist" type="email" autocomplete="off" spellcheck="false">
+        <span class="landing-mirror" aria-hidden="true"></span>
+      </label>
+      <nav class="landing-row" aria-label="Pages">
+        <button class="landing-go" type="button">‹ learn more</button>
+        <button class="landing-go" type="button">notes ›</button>
+      </nav>
+    </form>
+  </div>
+  <div class="ex" data-title="Done">
+    <div class="screen">
+      <div class="landing-rule"><span class="landing-status landing-status-done" role="status">you're on the list</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.landing-rule</code><code>.landing-status</code><code>.landing-status-error</code><code>.landing-status-done</code><code>.landing-composer</code><code>.landing-row</code><code>.landing-go</code></p>
+</section>
+
+<!-- ============ THEME ============ -->
+<section class="doc" id="theme">
+  <h2>Theme file</h2>
+  <p><code>/theme</code> opens the colours as JSON, coloured as it is edited, with a preview under it.</p>
+  <div class="ex" data-bg="flush">
+    <div>
+<pre class="theme-code"><span class="theme-punct">{</span>
+  <span class="theme-key">"text"</span><span class="theme-punct">: </span><span class="theme-string">"#ffffff"</span><span class="theme-punct">,</span>
+  <span class="theme-key">"dim"</span><span class="theme-punct">: </span><span class="theme-string">"#808080"</span><span class="theme-punct">,</span>
+  <span class="theme-key">"accent"</span><span class="theme-punct">: </span><span class="theme-string">"#8abeb7"</span>
+<span class="theme-punct">}</span></pre>
+      <div class="theme-preview">
+        <div class="theme-preview-line">I fixed it and committed it on this branch.</div>
+        <div class="theme-preview-line theme-preview-dim">— Closed issue. ——————————</div>
+        <div class="theme-preview-line theme-preview-accent">› /theme</div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.theme-code</code><code>.theme-key</code><code>.theme-string</code><code>.theme-number</code><code>.theme-punct</code><code>.theme-bad</code><code>.theme-error</code><code>.theme-preview</code></p>
+</section>
+
+</main>
+</div>
+</body>
+</html>

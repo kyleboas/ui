@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1a1d">
+  <title>divernote</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+
+<main class="app">
+  <div class="screen" aria-label="divernote">
+    <div class="scroller" data-list tabindex="0" aria-label="Notes" id="notes">
+      <div class="line spacer"></div>
+      <div class="day-label">1 March 2027</div>
+      <div class="row done" data-task><span class="row-glyph">☑</span><span class="row-title">Book the van for Saturday</span></div>
+      <div class="row"><span class="row-glyph"></span><span class="row-title">Neighbour's wifi password is on the fridge</span></div>
+      <div class="line spacer"></div>
+      <div class="day-label">2 March 2027</div>
+      <div class="row"><span class="row-glyph state-live">●</span><span class="row-title">garden-planner</span></div>
+      <div class="row"><span class="row-glyph"></span><span class="row-title row-note">Reading list</span></div>
+      <div class="row"><span class="row-glyph"></span><span class="row-title">Ask the hardware shop if they cut wood to size</span></div>
+      <div class="line spacer"></div>
+      <div class="day-label">Today · 3 March 2027</div>
+      <div class="row"><span class="row-glyph">◑</span><span class="row-title">Kitchen shelves 2/4</span></div>
+      <div class="row" data-task><span class="row-glyph">☐</span><span class="row-title">Renew the passport</span></div>
+      <div class="row done" data-task><span class="row-glyph">☑</span><span class="row-title">Return the library books</span></div>
+      <div class="row" data-task><span class="row-glyph">☐</span><span class="row-title">Measure the alcove before ordering brackets</span></div>
+      <div class="row"><span class="row-glyph"></span><span class="row-title">The ferry leaves at 7:40 on weekdays, 9:10 on Sundays</span></div>
+      <div class="row selected" id="today-last"><span class="row-glyph"></span><span class="row-title">Try the bakery on the corner before it closes for the week</span></div>
+      <div class="line spacer"></div>
+      <div class="day-label">4 March 2027</div>
+      <div class="row" data-task><span class="row-glyph">☐</span><span class="row-title">Call the dentist about Friday</span></div>
+    </div>
+    <div class="pinned">
+      <div class="line spacer"></div>
+      <div class="composer">
+        <div class="composer-rule" id="rule"></div>
+        <label class="composer-input">
+          <input class="composer-field" id="field" aria-label="Type a note" autocomplete="off" spellcheck="false" enterkeyhint="send">
+          <span class="composer-mirror" aria-hidden="true"></span>
+        </label>
+        <div class="composer-rule"></div>
+      </div>
+    </div>
+  </div>
+  <nav class="page-nav" aria-label="Pages">
+    <button class="page-go page-go-back" type="button">‹ assistant</button>
+    <button class="page-go page-go-next" type="button">issues ↓</button>
+  </nav>
+</main>
+
+<script>
+  // A new note goes under today, after its last row; "+ " makes it a task.
+  document.addEventListener("submit", (e) => {
+    if (!e.target.classList || !e.target.classList.contains("composer-input")) return;
+    const text = e.detail;
+    const task = text.startsWith("+ ");
+    const row = document.createElement("div");
+    row.className = "row page-fade";
+    if (task) row.setAttribute("data-task", "");
+    const glyph = Object.assign(document.createElement("span"), { className: "row-glyph", textContent: task ? "☐" : "" });
+    const title = Object.assign(document.createElement("span"), { className: "row-title", textContent: task ? text.slice(2) : text });
+    row.append(glyph, title);
+    const list = document.getElementById("notes");
+    const today = [...list.querySelectorAll(".day-label")].find((d) => d.textContent.startsWith("Today"));
+    let last = today;
+    while (last.nextElementSibling && last.nextElementSibling.classList.contains("row")) last = last.nextElementSibling;
+    last.after(row);
+    list.querySelectorAll(".row.selected").forEach((r) => r.classList.remove("selected"));
+    row.classList.add("selected");
+    row.scrollIntoView({ block: "nearest" });
+    const rule = document.getElementById("rule");
+    rule.innerHTML = '<span class="composer-label">saved</span>';
+    setTimeout(() => { rule.innerHTML = ""; }, 1600);
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    const list = document.getElementById("notes");
+    list.scrollTop = list.scrollHeight;
+  });
+</script>
+</body>
+</html>

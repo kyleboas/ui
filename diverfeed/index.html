@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>diverfeed — UI Kit</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script>try { var t = localStorage.getItem("diverfeed-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="ui.js"></script>
+  <script src="docs.js"></script>
+</head>
+<body class="docs-page">
+
+<header class="docs-top">
+  <button class="docs-menu" aria-label="Menu">☰</button>
+  <span class="brand"><img src="assets/icon.png" alt="">diverfeed</span><span class="version">UI Kit</span>
+  <span class="spacer"></span>
+  <a href="example.html">Example</a>
+  <a href="ui.css" download>ui.css</a>
+  <a href="ui.js" download>ui.js</a>
+  <label class="sr-only" for="docs-theme">Theme</label>
+  <select id="docs-theme" class="docs-theme" data-theme-select>
+    <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+  </select>
+</header>
+
+<div class="docs">
+<nav class="docs-side">
+  <input class="docs-search" type="search" placeholder="Search" aria-label="Search components">
+  <h6>Getting started</h6>
+  <a href="#install">Install</a>
+  <a href="#principles">Principles</a>
+  <h6>Foundations</h6>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#styles">Row styles</a>
+  <a href="#layout">Layout</a>
+  <h6>Rows</h6>
+  <a href="#row-types">Row types</a>
+  <a href="#cursor">Cursor</a>
+  <a href="#feeds">Feed list</a>
+  <a href="#items">Item rows</a>
+  <a href="#settings">Settings rows</a>
+  <h6>Navigation</h6>
+  <a href="#foot">Foot</a>
+  <a href="#dots">Dots</a>
+  <a href="#swipe">Swipe feedback</a>
+  <a href="#pull">Pull to reload</a>
+  <a href="#animation">Page animation</a>
+  <h6>Reading</h6>
+  <a href="#post">Open post</a>
+  <a href="#post-notes">Notes and actions</a>
+  <h6>Under the page</h6>
+  <a href="#menu">Actions menu</a>
+  <a href="#input">Input line</a>
+  <a href="#status">Status</a>
+  <h6>Screens</h6>
+  <a href="#pairing">Pairing</a>
+  <a href="#keys">Keys and swipes</a>
+</nav>
+
+<main class="docs-main">
+
+<div class="docs-intro">
+  <h1>diverfeed UI Kit</h1>
+  <p>The look of diverfeed, the feed reader for the Tactics Journal post dash, in one CSS file and one optional JS file. Screens are rows: the words in Verdana, the cursor and icons in a monospaced font so they line up. Class names match the web page, which sits on Divernote's page stylesheet.</p>
+</div>
+
+<!-- ============ GETTING STARTED ============ -->
+<section class="doc" id="install">
+  <h2>Install</h2>
+  <p>Add the stylesheet. Add the script for the cursor, pages, the actions menu and the theme override.</p>
+  <div class="ex-code code-block"><pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;script src="ui.js"&gt;&lt;/script&gt;</code></pre></div>
+  <h3>Theming</h3>
+  <p>Dark by default and light when the system is, as the app does. Previews can force one with <code>&lt;html data-theme="light"&gt;</code> or <code>ui.setTheme("system" | "light" | "dark")</code>, which is remembered. To avoid a flash, put this in the <code>&lt;head&gt;</code>:</p>
+  <div class="ex-code code-block"><pre><code>&lt;script&gt;try { var t = localStorage.getItem("diverfeed-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}&lt;/script&gt;</code></pre></div>
+</section>
+
+<section class="doc" id="principles">
+  <h2>Principles</h2>
+  <p>A reader, not a dashboard. Writing, scheduling and publishing stay on the post dash, so nothing here edits.</p>
+  <h3>Prefer</h3>
+  <p>Rows of plain text, a <code>&gt;</code> cursor instead of a highlight, grey for what is read or secondary, one accent colour for starred and for what a gesture will do, and lowercase words for links in the foot.</p>
+  <h3>Avoid</h3>
+  <p>Buttons with borders or fills, cards, shadows, badges, icons beyond the grid's characters (● ○ ★ ›), and anything a terminal could not also draw.</p>
+  <h3>Copy</h3>
+  <p>Short plain sentences. Menu items in sentence case (Mark read, Open link); foot links lowercase with an arrow toward their page (<code>‹ folders</code>, <code>open ›</code>).</p>
+</section>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section class="doc" id="colors">
+  <h2>Colors</h2>
+  <p>Six variables. Dark is Divernote's page; light is the post dash's. Switch the theme in the top bar to see both values.</p>
+  <div class="swatch-grid" style="margin-top: 16px">
+    <div class="token-chip" data-token="--bg"><div class="chip" style="background: var(--bg)"></div><div><code>--bg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--fg"><div class="chip" style="background: var(--fg)"></div><div><code>--fg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--dim"><div class="chip" style="background: var(--dim)"></div><div><code>--dim</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--accent"><div class="chip" style="background: var(--accent)"></div><div><code>--accent</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--bar"><div class="chip" style="background: var(--bar)"></div><div><code>--bar</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--bar-key"><div class="chip" style="background: var(--bar-key)"></div><div><code>--bar-key</code><div class="val"></div></div></div>
+  </div>
+  <p class="docs-note" style="margin-top: 16px">Dark: <code>#1e1a1d</code> <code>#ffffff</code> <code>#808080</code> <code>#8abeb7</code> <code>#2d2d30</code> <code>#3a3a3e</code>. Light: <code>#fbfaf8</code> <code>#1c1a1c</code> <code>#7a7675</code> <code>#2e7a72</code> <code>#efedea</code> <code>#cfccc8</code>.</p>
+</section>
+
+<section class="doc" id="typography">
+  <h2>Typography</h2>
+  <p>Verdana (<code>--words</code>) for every word, at -0.2px tracking. The grid's monospaced font (<code>--font-family</code>) for the cursor, icons, menu keys and code. Rows are <code>--font-size</code>: about 56 columns on a phone (12 to 13px), 15px on an iPad or a computer, line height 1.32. An open post reads at 15px, line height 1.55.</p>
+  <div style="margin-top: 20px" class="app">
+    <div class="type-row"><div class="meta"><code>.post-title</code>21 / bold</div><div class="post" style="padding: 0"><div class="post-title" style="margin: 0">How a back three frees the wing-backs</div></div></div>
+    <div class="type-row"><div class="meta"><code>.entry h2</code>18 / bold</div><div class="post" style="padding: 0"><div class="entry"><h2 style="margin: 0">The first line of pressure</h2></div></div></div>
+    <div class="type-row"><div class="meta"><code>.post .entry p</code>15 / 1.55</div><div class="post" style="padding: 0"><div class="entry"><p style="margin: 0">The outside centre-back steps out, and the wing-back holds the touchline.</p></div></div></div>
+    <div class="type-row"><div class="meta"><code>.post-meta</code>14 dim</div><div class="post" style="padding: 0"><p class="post-meta" style="margin: 0">Half-Space Review · Sam Ortega</p></div></div>
+    <div class="type-row"><div class="meta"><code>.row</code><code>--font-size</code></div><div class="scroller"><div class="row words bold" style="--indent: 0">Rows, headings and the foot</div></div></div>
+    <div class="type-row"><div class="meta"><code>--font-family</code>cursor, icons</div><div class="screen" style="padding: 0">&gt; ● ○ ★ ▌</div></div>
+  </div>
+</section>
+
+<section class="doc" id="styles">
+  <h2>Row styles</h2>
+  <p>A row or a run takes one of five styles, the same names the terminal uses. Dim is an opacity, so it works over any colour.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen">
+        <div class="scroller">
+          <div class="row words plain">plain: the default</div>
+          <div class="row words dim">dim: headings, sources, times, hints</div>
+          <div class="row words bold">bold: the open feed, a pairing code</div>
+          <div class="row words accent">accent: starred, pairing words, a pending action</div>
+          <div class="row words"><span class="inv">inv</span>: reversed, rarely</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.plain</code><code>.dim</code><code>.bold</code><code>.accent</code><code>.inv</code></p>
+</section>
+
+<section class="doc" id="layout">
+  <h2>Layout</h2>
+  <p>The whole page is the app: <code>body.page</code> fixes it to the screen and <code>.app</code> is a column of the screen, what sits under it, and the foot. The screen's rows never scroll by themselves; they follow the cursor. Outside <code>body.page</code>, <code>.app</code> is as tall as its rows.</p>
+  <div class="ex" data-title="App shell" data-collapsed>
+    <div class="app">
+      <div class="screen">
+        <div class="scroller">
+          <div class="row words dim" style="--indent: 1">Today · 16 December 2026</div>
+          <div class="row words">…rows…</div>
+        </div>
+      </div>
+      <div class="under"></div>
+      <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button">‹ folders</button><button class="page-go page-go-forward" type="button">open ›</button></nav>
+    </div>
+  </div>
+  <p class="classes"><code>body.page</code><code>.app</code><code>.screen</code><code>.scroller</code><code>.under</code><code>.page-nav</code><code>--margin</code></p>
+</section>
+
+<!-- ============ ROWS ============ -->
+<section class="doc" id="row-types">
+  <h2>Row types</h2>
+  <p>A blank row, the smaller gap between posts, words, and a row that can be chosen. Words indent by <code>--indent</code> columns: 1 for a heading, 2 for text, 4 for something set apart.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen">
+        <div class="scroller">
+          <div class="row words dim" style="--indent: 1">A heading</div>
+          <div class="row"></div>
+          <div class="row words">Words wrap as the browser likes. The terminal wraps the same text to its columns.</div>
+          <div class="row gap"></div>
+          <div class="row words bold" style="--indent: 4">Set apart</div>
+          <div class="row"></div>
+          <div class="row choice"><span class="cursor"></span><span class="label plain">A row that can be chosen</span><span class="side dim">side</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.row</code><code>.row.gap</code><code>.row.words</code><code>--indent</code><code>.row.choice</code><code>.label</code><code>.side</code></p>
+</section>
+
+<section class="doc" id="cursor">
+  <h2>Cursor</h2>
+  <p>The chosen row has <code>&gt;</code> in its cursor column; there is no highlight. A tap on another row moves the cursor there; a tap on the cursor's row opens it. With <code>ui.js</code>, put rows in a <code>[data-rows]</code> list and give them <code>.tap</code>. Try it.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen">
+        <div class="scroller" data-rows>
+          <div class="row choice tap"><span class="cursor">&gt;</span><span class="label plain">Hide read</span><span class="side dim">off</span></div>
+          <div class="row choice tap"><span class="cursor"></span><span class="label plain">Page animation</span><span class="side dim">slide</span></div>
+          <div class="row choice tap"><span class="cursor"></span><span class="label plain">+ Pair a device</span><span class="side dim"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.cursor</code><code>[data-rows]</code><code>.row.tap</code><code>ui.moveCursor(row)</code></p>
+</section>
+
+<section class="doc" id="feeds">
+  <h2>Feed list</h2>
+  <p>The folders page: New and Starred under Writing, then each feed under Sources, with its groups indented by <code>--depth</code>. The open feed is bold; unread counts sit to the side.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen">
+        <div class="scroller" data-rows>
+          <div class="row words dim" style="--indent: 1">Writing</div>
+          <div class="row choice tap"><span class="cursor">&gt;</span><span class="icon plain">●</span><span class="label bold">New</span><span class="side dim">12</span></div>
+          <div class="row choice tap"><span class="cursor"></span><span class="icon accent">★</span><span class="label plain">Starred</span><span class="side dim"></span></div>
+          <div class="row"></div>
+          <div class="row words dim" style="--indent: 1">Sources</div>
+          <div class="row choice tap"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Analysis Weekly</span><span class="side dim">4</span></div>
+          <div class="row choice tap"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Half-Space Review</span><span class="side dim">5</span></div>
+          <div class="row choice tap" style="--depth: 1"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Half-Space Video</span><span class="side dim">2</span></div>
+          <div class="row choice tap"><span class="cursor"></span><span class="icon plain">○</span><span class="label plain">Pressing Notes</span><span class="side dim">3</span></div>
+        </div>
+      </div>
+      <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button">‹ settings</button><button class="page-go page-go-forward" type="button">new ›</button></nav>
+    </div>
+  </div>
+  <p class="classes"><code>.icon</code><code>--depth</code><code>.label.bold</code> (open feed)<code>.side</code> (unread count)</p>
+</section>
+
+<section class="doc" id="items">
+  <h2>Item rows</h2>
+  <p>A post's whole title wraps beside its circle, with its source and time in grey on the line below. Under a dim day heading, posts are separated by a gap. ● is unread, ○ read (the title turns grey), ★ starred in the accent.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen">
+        <div class="scroller" data-rows>
+          <div class="row words dim" style="--indent: 1">Today · 16 December 2026</div>
+          <div class="row choice headline tap"><span class="cursor">&gt;</span><span class="icon plain">●</span><span class="label plain">How a back three frees the wing-backs to press higher<span class="side dim">Half-Space Review  09:42</span></span></div>
+          <div class="row gap"></div>
+          <div class="row choice headline tap"><span class="cursor"></span><span class="icon accent">★</span><span class="label plain">Set pieces: why the six-yard box keeps getting busier<span class="side dim">Set Piece Lab  07:30</span></span></div>
+          <div class="row"></div>
+          <div class="row words dim" style="--indent: 1">Yesterday · 15 December 2026</div>
+          <div class="row choice headline read tap"><span class="cursor"></span><span class="icon dim">○</span><span class="label plain">Inverted full-backs, two seasons on<span class="side dim">Analysis Weekly  21:04</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.row.choice.headline</code><code>.read</code><code>.label .side</code><code>.icon.plain</code> ●<code>.icon.dim</code> ○<code>.icon.accent</code> ★</p>
+</section>
+
+<section class="doc" id="settings">
+  <h2>Settings rows</h2>
+  <p>Settings is the page left of the folders. Rows are at most 48 columns wide with their value to the side. A device waiting to be removed turns accent and asks for enter again.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen">
+        <div class="scroller" data-rows>
+          <div class="row words dim" style="--indent: 1">diverfeed</div>
+          <div class="row choice tap" style="max-width: 48ch"><span class="cursor">&gt;</span><span class="label plain">Hide read</span><span class="side dim">off</span></div>
+          <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">Page animation</span><span class="side dim">slide</span></div>
+          <div class="row"></div>
+          <div class="row words dim" style="--indent: 1">Devices</div>
+          <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">Safari on Mac · web</span><span class="side dim">this device</span></div>
+          <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label accent">iPhone · iPhone</span><span class="side accent">enter removes</span></div>
+          <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">+ Pair a device</span><span class="side dim"></span></div>
+          <div class="row"></div>
+          <div class="row choice tap" style="max-width: 48ch"><span class="cursor"></span><span class="label plain">Sign out of this device</span><span class="side dim"></span></div>
+        </div>
+      </div>
+      <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-forward" type="button">folders ›</button></nav>
+    </div>
+  </div>
+  <p class="classes"><code>max-width: 48ch</code><code>.label.accent</code><code>.side.accent</code></p>
+</section>
+
+<!-- ============ NAVIGATION ============ -->
+<section class="doc" id="foot">
+  <h2>Foot</h2>
+  <p>One line of lowercase links under every page: the page to the left, actions, and the page to the right at the far end. Links are dim; one that is on (a starred post's <code>starred</code>) is full colour.</p>
+  <div class="ex" data-title="A list">
+    <div class="app">
+      <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button">‹ folders</button><button class="page-go" type="button">mark all read</button><button class="page-go page-go-forward" type="button">open ›</button></nav>
+    </div>
+  </div>
+  <div class="ex" data-title="An open, starred post">
+    <div class="app">
+      <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button">‹ new</button><span class="dots" aria-hidden="true"><i class="read"></i><i class="read"></i><i class="at"></i><i></i><i></i></span><button class="page-go on" type="button">starred</button><button class="page-go" type="button">more</button></nav>
+    </div>
+  </div>
+  <p class="classes"><code>.page-nav</code><code>.page-go</code><code>.page-go-back</code><code>.page-go-forward</code><code>.page-go.on</code></p>
+</section>
+
+<section class="doc" id="dots">
+  <h2>Dots</h2>
+  <p>Up to five dots in an open post's foot show where it is in the list: the open one long, read ones grey, unread ones faint. They hide when they do not fit beside the links (<code>ui.fitDots()</code>).</p>
+  <div class="ex">
+    <div class="app">
+      <nav class="page-nav" aria-label="Pages"><span class="dots" aria-hidden="true"><i class="read"></i><i class="at"></i><i></i><i class="read"></i><i></i></span></nav>
+    </div>
+  </div>
+  <p class="classes"><code>.dots</code><code>i.at</code><code>i.read</code><code>i.ready</code></p>
+</section>
+
+<section class="doc" id="swipe">
+  <h2>Swipe feedback</h2>
+  <p>On a post nothing moves during a swipe; what letting go would do lights up in the accent. Swiping right lights <code>‹ new</code> (back to the list). Swiping left lights the dot of the next post.</p>
+  <div class="ex" data-title="Swiping right: back">
+    <div class="app">
+      <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back ready" type="button">‹ new</button><span class="dots" aria-hidden="true"><i class="read"></i><i class="at"></i><i></i><i></i></span><button class="page-go" type="button">star</button><button class="page-go" type="button">more</button></nav>
+    </div>
+  </div>
+  <div class="ex" data-title="Swiping left: next post">
+    <div class="app">
+      <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button">‹ new</button><span class="dots" aria-hidden="true"><i class="read"></i><i class="at"></i><i class="ready"></i><i></i></span><button class="page-go" type="button">star</button><button class="page-go" type="button">more</button></nav>
+    </div>
+  </div>
+  <p class="classes"><code>.page-go.ready</code><code>.dots i.ready</code></p>
+</section>
+
+<section class="doc" id="pull">
+  <h2>Pull to reload</h2>
+  <p>Pulled down from the list's first row, a line opens above it. It turns accent once letting go will reload.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen">
+        <div class="pull" aria-hidden="true" style="height: 32px">pull to reload</div>
+        <div class="pull ready" aria-hidden="true" style="height: 40px">let go to reload</div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.pull</code><code>.pull.ready</code></p>
+</section>
+
+<section class="doc" id="animation">
+  <h2>Page animation</h2>
+  <p>A setting: off, slide or fade. Turning right slides the new page in from the right, turning back from the left. Add the class to the scroller or the open post; reduced motion turns it off.</p>
+  <div class="ex">
+    <div class="app" data-animation="slide">
+      <section data-page="one">
+        <div class="screen"><div class="scroller"><div class="row words">Page one. Turn to the next.</div></div></div>
+        <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-forward" type="button" data-go="two">two ›</button></nav>
+      </section>
+      <section data-page="two" hidden>
+        <div class="screen"><div class="scroller"><div class="row words">Page two. Turn back.</div></div></div>
+        <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button" data-go="one" data-dir="-1">‹ one</button></nav>
+      </section>
+    </div>
+  </div>
+  <p class="classes"><code>.turn-in</code><code>.turn-back</code><code>.turn-fade</code><code>[data-page]</code><code>[data-go]</code><code>data-animation</code></p>
+</section>
+
+<!-- ============ READING ============ -->
+<section class="doc" id="post">
+  <h2>Open post</h2>
+  <p>The post takes the screen and scrolls natively, in Verdana at 15px on a 680px measure. The title opens the publisher's page; the address sits grey at the end.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen reading">
+        <div class="scroller"></div>
+        <article class="post">
+          <h1 class="post-title"><a href="#">How a back three frees the wing-backs to press higher</a></h1>
+          <p class="post-meta">Half-Space Review · Sam Ortega</p>
+          <p class="post-meta">Today 09:42</p>
+          <div class="entry">
+            <p>With three centre-backs behind them, the wing-backs no longer have to wait for the ball to reach the touchline before they step.</p>
+            <h2>The first line of pressure</h2>
+            <p>The outside centre-back covers the space a wing-back leaves, so the press can start a pass earlier.</p>
+            <blockquote><p>We wanted the wing-back on the full-back's first touch, not his second.</p></blockquote>
+            <ul><li>Wing-backs jump on the first pass</li><li>The outside centre-back slides across</li></ul>
+          </div>
+          <a class="post-source" href="#">https://example.com/half-space/back-three-wing-backs</a>
+        </article>
+      </div>
+      <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button">‹ new</button><span class="dots" aria-hidden="true"><i class="at"></i><i></i><i class="read"></i></span><button class="page-go" type="button">star</button><button class="page-go" type="button">more</button></nav>
+    </div>
+  </div>
+  <p class="classes"><code>.screen.reading</code><code>.post</code><code>.post-title</code><code>.post-meta</code><code>.entry</code><code>.post-source</code></p>
+</section>
+
+<section class="doc" id="post-notes">
+  <h2>Notes and actions</h2>
+  <p>Grey notes say what is shown and why. An action inside a note is an accent word with <code>›</code>.</p>
+  <div class="ex">
+    <div class="app">
+      <article class="post">
+        <p class="post-note">Automatically translated from Spanish. <button type="button" class="post-action">original ›</button></p>
+        <p class="post-note">The article could not be fetched. Fetch it, or open the link. <button type="button" class="post-action">fetch ›</button></p>
+        <p class="post-note">This publisher blocks automated reading, so this is the feed excerpt. The title opens the full article.</p>
+      </article>
+    </div>
+  </div>
+  <p class="classes"><code>.post-note</code><code>.post-action</code></p>
+</section>
+
+<!-- ============ UNDER THE PAGE ============ -->
+<section class="doc" id="menu">
+  <h2>Actions menu</h2>
+  <p>A post's actions open under the page, above a rule, with each one's key in the grid's font to the side. Double tap a post, tap <code>more</code>, hold a row (right-click on a computer) or press <code>.</code>. A tap behind it closes it. Try <code>more</code>.</p>
+  <div class="ex">
+    <div class="app">
+      <section data-page="post">
+        <div class="screen">
+          <div class="scroller">
+            <div class="row words bold">How a back three frees the wing-backs to press higher</div>
+            <div class="row words dim">Half-Space Review · Sam Ortega</div>
+          </div>
+        </div>
+        <div class="under">
+          <div class="menu" data-rows>
+            <div class="row choice tap"><span class="cursor">&gt;</span><span class="label plain">Star</span><span class="side dim">s</span></div>
+            <div class="row choice tap"><span class="cursor"></span><span class="label plain">Mark read</span><span class="side dim">m</span></div>
+            <div class="row choice tap"><span class="cursor"></span><span class="label plain">Next unread</span><span class="side dim">n</span></div>
+            <div class="row choice tap"><span class="cursor"></span><span class="label plain">Open link</span><span class="side dim">o</span></div>
+            <div class="row choice tap"><span class="cursor"></span><span class="label plain">Fetch article</span><span class="side dim">f</span></div>
+            <div class="row choice tap"><span class="cursor"></span><span class="label plain">Hide read</span><span class="side dim">u</span></div>
+            <div class="row choice tap"><span class="cursor"></span><span class="label plain">Reload</span><span class="side dim">r</span></div>
+          </div>
+        </div>
+        <nav class="page-nav" aria-label="Pages"><button class="page-go page-go-back" type="button">‹ new</button><button class="page-go" type="button">star</button><button class="page-go" type="button" data-menu-toggle>more</button></nav>
+      </section>
+    </div>
+  </div>
+  <p class="classes"><code>.under</code><code>.menu</code><code>.menu .side</code> (key)<code>.screen.behind</code><code>[data-menu-toggle]</code></p>
+</section>
+
+<section class="doc" id="input">
+  <h2>Input line</h2>
+  <p>What is being typed, such as a pairing code, shows under the page with an accent block for a caret.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="under"><span class="input-line">code from the new device: <span class="bold">K7F-2QX</span><span class="accent">▌</span></span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.input-line</code></p>
+</section>
+
+<section class="doc" id="status">
+  <h2>Status</h2>
+  <p>A short dim message, right-aligned under the page, until the next one.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="under"><span class="status dim">Marked 12 read.</span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.status</code></p>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section class="doc" id="pairing">
+  <h2>Pairing</h2>
+  <p>There is no password. A new device shows a code and three words; the owner approves the code on a paired device after checking the words match.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="screen">
+        <div class="scroller">
+          <div class="row words dim" style="--indent: 1">Pair this device</div>
+          <div class="row"></div>
+          <div class="row words">On dash.tacticsjournal.com, open settings and enter this code under diverfeed devices, or on a paired device, settings › + Pair a device:</div>
+          <div class="row"></div>
+          <div class="row words bold" style="--indent: 4">K7F-2QX</div>
+          <div class="row"></div>
+          <div class="row words">Approve it only if both screens show these words:</div>
+          <div class="row"></div>
+          <div class="row words accent" style="--indent: 4">harbour lantern meadow</div>
+          <div class="row"></div>
+          <div class="row words dim">waiting for approval…</div>
+        </div>
+      </div>
+      <nav class="page-nav" aria-label="Pages"></nav>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="keys">
+  <h2>Keys and swipes</h2>
+  <p>The same on every client. Key hints in the app are the menu's side column and dim lines such as <code>enter approves · esc cancels</code>. <code>ui.js</code> wires the basic ones on an <code>.app[data-keys]</code>.</p>
+  <table class="keys-table">
+    <tr><td>← →</td><td>turn pages; on a post, → opens the next one</td></tr>
+    <tr><td>↑ ↓ j k</td><td>move between rows</td></tr>
+    <tr><td>enter</td><td>open; on a post, the actions</td></tr>
+    <tr><td>.</td><td>actions for a post or a row</td></tr>
+    <tr><td>n</td><td>next unread post</td></tr>
+    <tr><td>s m a u</td><td>star, mark read, mark all read, hide read</td></tr>
+    <tr><td>r o f t</td><td>reload, open link, fetch article, translation or original</td></tr>
+    <tr><td>, q</td><td>settings, quit</td></tr>
+    <tr><td>swipe</td><td>left on a post for the next, right for the list; up and down step rows</td></tr>
+    <tr><td>hold</td><td>a row's actions (right-click on a computer); double tap a post</td></tr>
+  </table>
+</section>
+
+</main>
+</div>
+</body>
+</html>
