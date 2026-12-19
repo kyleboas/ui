@@ -195,12 +195,11 @@ body.game::before { content: ''; position: fixed; inset: 0; pointer-events: none
 .app.app-narrow > * { width: 100%; }
 .spread { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
 
-/* ---------- game top bar: brand on the left, a small note on the right ---------- */
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
-.topbar .brand { gap: 10px; font-size: 15px; letter-spacing: -.01em; }
-.brand-mark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 15px; line-height: 1;
-  background: linear-gradient(150deg, #3b9dff, var(--blue)); color: #fff; box-shadow: 0 4px 14px rgba(10, 132, 255, .35); }
-.meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* ---------- game top bar: the name (and a short note) on the left, the seats on the right; wraps when narrow ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; width: 100%; }
+.topbar .brand { gap: 8px; min-width: 0; font-size: 15px; letter-spacing: -.01em; align-items: baseline; white-space: nowrap; }
+.topbar .seats { flex: 1 1 auto; justify-content: flex-end; flex-wrap: nowrap; min-width: 0; }
+.meta { color: var(--muted); font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 
 /* ---------- seats: who plays which side (built by table.js) ---------- */
 .seats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -210,10 +209,8 @@ body.game::before { content: ''; position: fixed; inset: 0; pointer-events: none
 .seat.is-turn { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(10, 132, 255, .18); }
 .seat .who { color: var(--muted); } .seat .who b { color: var(--text); font-weight: 600; }
 .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--tone, var(--muted)); box-shadow: 0 0 0 1.5px var(--rim, transparent); }
-/* phone-width frames: both seats on one line (an open seat is just its dot and Play button), and boards
-   leave a little more room, since the hint wraps */
+/* phone-width frames: both seats on one line (an open seat is just its dot and Play button) */
 @media (max-width: 520px) {
-  .app { --chrome-add: 36px; }
   .seats { flex-wrap: nowrap; gap: 6px; }
   .seat { gap: 6px; padding: 4px 4px 4px 10px; min-height: 32px; font-size: 13px; min-width: 0; }
   .seat:not(:has(button)) { padding-right: 12px; }
@@ -269,7 +266,7 @@ button.option { width: 100%; justify-content: flex-start; cursor: pointer; } but
    .board sizes itself to fit the frame. Set --cols and --rows (and --chrome: room for the rest of the page). */
 .board { --cols: 8; --rows: 8; display: grid; position: relative; user-select: none; -webkit-user-select: none;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-  aspect-ratio: var(--cols) / var(--rows); width: min(94vw, calc((100vh - var(--chrome, 150px) - var(--chrome-add, 0px)) * var(--cols) / var(--rows)), 760px); }
+  aspect-ratio: var(--cols) / var(--rows); width: min(94vw, calc((100vh - var(--chrome, 150px)) * var(--cols) / var(--rows)), 760px); }
 /* checker: alternating squares (chess, checkers). Cells get .sq-light or .sq-dark. */
 .board-checker { border-radius: 10px; overflow: hidden; box-shadow: var(--shadow), 0 0 0 1px var(--line-soft); }
 /* tiles: separate rounded tiles (tic-tac-toe, reversi) */
@@ -289,7 +286,7 @@ button.option { width: 100%; justify-content: flex-start; cursor: pointer; } but
 /* dots: dots, lines between them and boxes (dots and boxes). --n boxes a side; children in row order:
    .dp (dot), .edge.edge-h / .edge.edge-v (a line), .box */
 .board-dots { --n: 5; grid-template-columns: repeat(var(--n), 1fr 6fr) 1fr; grid-template-rows: repeat(var(--n), 1fr 6fr) 1fr; aspect-ratio: 1;
-  width: min(94vw, calc(100vh - var(--chrome, 150px) - var(--chrome-add, 0px)), 640px); }
+  width: min(94vw, calc(100vh - var(--chrome, 150px)), 640px); }
 .dp { border-radius: 50%; background: var(--text); margin: -15%; position: relative; z-index: 2; }
 .edge { position: relative; border: 0; border-radius: 0; padding: 0; background: none; min-width: 0; min-height: 0; }
 .edge::after { content: ''; position: absolute; border-radius: 6px; background: var(--tone, var(--line)); transition: background .2s; }
@@ -314,7 +311,7 @@ button.option { width: 100%; justify-content: flex-start; cursor: pointer; } but
 .pit.is-last, .store.is-last { box-shadow: inset 0 3px 10px rgba(0, 0, 0, .6), 0 0 0 2px var(--yellow); }
 .pit.is-mine .num { color: var(--blue); }
 /* svg: boards drawn with lines and points (nine men's morris, the hangman drawing) */
-.board-svg { display: block; height: auto; width: min(92vw, max(140px, calc(100vh - var(--chrome, 150px) - var(--chrome-add, 0px))), 640px); border-radius: var(--radius-lg);
+.board-svg { display: block; height: auto; width: min(92vw, max(140px, calc(100vh - var(--chrome, 150px))), 640px); border-radius: var(--radius-lg);
   background: var(--panel); border: 1px solid var(--line-soft); box-shadow: var(--shadow); }
 .board-svg.is-plain { background: none; border: 0; box-shadow: none; }
 .svg-line { stroke: var(--grid); stroke-width: .7; fill: none; stroke-linecap: round; }

@@ -324,16 +324,19 @@
 <!-- ============ GAMES ============ -->
 <section class="doc" id="game-page">
   <h2>Game page</h2>
-  <p>A game fills the stage: <code>body.game</code> centres <code>.app</code> under a faint blue glow. The top bar has the game's mark and a short note.</p>
+  <p>A game fills the stage: <code>body.game</code> centres <code>.app</code> under a faint blue glow. One row on top: the game's name with a short note (score, move), and the seats on the right. It wraps to two rows when narrow.</p>
   <div class="ex">
     <main class="app">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark">♞</span>Chess</div>
-        <div class="meta">Move 12</div>
+        <div class="brand">Chess<span class="meta">Move 12</span></div>
+        <div class="seats">
+          <div class="seat is-turn"><span class="dot tone-light"></span><span class="who">White <b>Kyle</b></span></div>
+          <div class="seat"><span class="dot tone-dark"></span><span class="who">Black <b>Sam</b></span></div>
+        </div>
       </header>
     </main>
   </div>
-  <p class="classes"><code>body.game</code><code>.app</code><code>.app-narrow</code><code>.topbar</code><code>.brand-mark</code><code>.meta</code><code>.spread</code><code>.in</code></p>
+  <p class="classes"><code>body.game</code><code>.app</code><code>.app-narrow</code><code>.topbar</code><code>.meta</code><code>.spread</code><code>.in</code></p>
 </section>
 <section class="doc" id="seats">
   <h2>Seats &amp; status</h2>
