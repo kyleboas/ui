@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>Syncd — UI Kit</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="ui.js"></script>
+  <script src="docs.js"></script>
+</head>
+<body>
+
+<header class="docs-top">
+  <button class="docs-menu" aria-label="Menu">☰</button>
+  <span class="brand"><img class="logo" src="assets/logo.png" alt="">Syncd</span><span class="version">UI Kit</span>
+  <span class="spacer"></span>
+  <a href="example.html">Example</a>
+  <a href="ui.css" download>ui.css</a>
+  <a href="ui.js" download>ui.js</a>
+</header>
+
+<div class="docs">
+<nav class="docs-side">
+  <input class="docs-search" type="search" placeholder="Search" aria-label="Search components">
+  <h6>Getting started</h6>
+  <a href="#install">Install</a>
+  <a href="#principles">Principles</a>
+  <h6>Foundations</h6>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#tones">Tones</a>
+  <h6>Room</h6>
+  <a href="#buttons">Buttons</a>
+  <a href="#fields">Fields</a>
+  <a href="#card">Card</a>
+  <a href="#sheet">Sheet</a>
+  <a href="#settings">Segmented &amp; stepper</a>
+  <a href="#roombar">Room bar</a>
+  <a href="#toast">Toast</a>
+  <a href="#stage">Stage &amp; overlay</a>
+  <a href="#poll">Poll</a>
+  <a href="#scores">Scores</a>
+  <a href="#people">People</a>
+  <a href="#chat">Chat &amp; composer</a>
+  <h6>Games</h6>
+  <a href="#game-page">Game page</a>
+  <a href="#seats">Seats &amp; status</a>
+  <a href="#pills">Pills</a>
+  <a href="#progress">Progress</a>
+  <a href="#options">Answer options</a>
+  <a href="#board">Boards</a>
+  <a href="#cells">Cells &amp; pieces</a>
+  <a href="#letters">Letters &amp; chips</a>
+</nav>
+
+<main class="docs-main">
+
+<div class="docs-intro">
+  <h1><img class="logo" src="assets/logo.png" alt="">Syncd UI Kit</h1>
+  <p>The look of Syncd (syncd.chat), the room where friends watch videos and play games together in sync, in one CSS file and one optional JS file. Near-black, one blue, grey pill buttons and soft panels. Class names follow the room's own page (its element ids become classes). The second half is the games kit: every Syncd game is built from these pieces only, so a game feels like part of the room.</p>
+</div>
+
+<!-- ============ GETTING STARTED ============ -->
+<section class="doc" id="install">
+  <h2>Install</h2>
+  <p>Add the stylesheet. Add the script for toasts, segmented controls, steppers and sheets.</p>
+  <div class="ex-code docs-code-box"><pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;script src="ui.js"&gt;&lt;/script&gt;</code></pre></div>
+  <h3>In a game</h3>
+  <p>A game is a GitHub Pages site that plays in the room's stage. Copy <code>ui.css</code> into the game's repo, give the body <code>class="game"</code> and put everything in <code>.app</code>.</p>
+  <div class="ex-code docs-code-box"><pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;body class="game"&gt;
+  &lt;main class="app"&gt;…&lt;/main&gt;
+&lt;/body&gt;</code></pre></div>
+</section>
+<section class="doc" id="principles">
+  <h2>Principles</h2>
+  <p>A room for watching together. The video, or the game, is the thing; everything around it stays quiet.</p>
+  <h3>Prefer</h3>
+  <p>Near-black panels on a near-black page. One blue for what you can do and what is yours. Grey pills for every other button. Green for in sync and for right answers, orange for scores and warnings, red only for errors and wrong answers.</p>
+  <h3>Avoid</h3>
+  <p>Borders where a panel colour will do, a second accent, light themes, and motion that bounces. Presses sink a little and lifts are one pixel.</p>
+  <h3>Games</h3>
+  <p>Games use only the classes on this page. The only styles a game sets itself are layout numbers: <code>--cols</code>, <code>--rows</code>, <code>--n</code>, <code>--chrome</code>, <code>--seconds</code> and <code>--pct</code>.</p>
+</section>
+<!-- ============ FOUNDATIONS ============ -->
+<section class="doc" id="colors">
+  <h2>Colors</h2>
+  <p>The room's five greys and four state colours. Games add a few for raised tiles and board squares.</p>
+  <h3>Room</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--bg"><div class="chip" style="background: var(--bg)"></div><div><code>--bg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--panel"><div class="chip" style="background: var(--panel)"></div><div><code>--panel</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--line"><div class="chip" style="background: var(--line)"></div><div><code>--line</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--text"><div class="chip" style="background: var(--text)"></div><div><code>--text</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--muted"><div class="chip" style="background: var(--muted)"></div><div><code>--muted</code><div class="val"></div></div></div>
+  </div>
+  <h3>State</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--blue"><div class="chip" style="background: var(--blue)"></div><div><code>--blue</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--green"><div class="chip" style="background: var(--green)"></div><div><code>--green</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--orange"><div class="chip" style="background: var(--orange)"></div><div><code>--orange</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--red"><div class="chip" style="background: var(--red)"></div><div><code>--red</code><div class="val"></div></div></div>
+  </div>
+  <h3>Controls</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--button"><div class="chip" style="background: var(--button)"></div><div><code>--button</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--button-hover"><div class="chip" style="background: var(--button-hover)"></div><div><code>--button-hover</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--field"><div class="chip" style="background: var(--field)"></div><div><code>--field</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--link"><div class="chip" style="background: var(--link)"></div><div><code>--link</code><div class="val"></div></div></div>
+  </div>
+  <h3>Games</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--raised"><div class="chip" style="background: var(--raised)"></div><div><code>--raised</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--hover"><div class="chip" style="background: var(--hover)"></div><div><code>--hover</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--yellow"><div class="chip" style="background: var(--yellow)"></div><div><code>--yellow</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--purple"><div class="chip" style="background: var(--purple)"></div><div><code>--purple</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--sq-light"><div class="chip" style="background: var(--sq-light)"></div><div><code>--sq-light</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--sq-dark"><div class="chip" style="background: var(--sq-dark)"></div><div><code>--sq-dark</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--grid"><div class="chip" style="background: var(--grid)"></div><div><code>--grid</code><div class="val"></div></div></div>
+  </div>
+</section>
+<section class="doc" id="typography">
+  <h2>Typography</h2>
+  <p>The system font at 15px. Headings are few and small; games get a big title and a big number.</p>
+  <div>
+    <div class="type-row"><div class="meta"><code>h1</code>28 / 700</div><h1>Movie night</h1></div>
+    <div class="type-row"><div class="meta"><code>h2</code>14 / 600 / muted</div><h2>People</h2></div>
+    <div class="type-row"><div class="meta"><code>body</code>15 / 400</div><div>Everyone sees the same moment.</div></div>
+    <div class="type-row"><div class="meta"><code>.muted</code></div><div class="muted">Paste a YouTube link to start.</div></div>
+    <div class="type-row"><div class="meta"><code>.kicker</code>games</div><div class="kicker">Question 3 of 8</div></div>
+    <div class="type-row"><div class="meta"><code>.title</code>games</div><div class="title">Which planet is known as the Red Planet?</div></div>
+    <div class="type-row"><div class="meta"><code>.stat</code>games</div><div class="stat">60 pts</div></div>
+    <div class="type-row"><div class="meta"><code>.hint</code>games</div><div class="hint">Tap a line. Finish a box to go again.</div></div>
+  </div>
+</section>
+<section class="doc" id="tones">
+  <h2>Tones</h2>
+  <p>A tone is a side's colour. Put <code>.tone-*</code> on a piece, dot, edge or box and it sets <code>--tone</code>, <code>--on-tone</code> and <code>--rim</code>.</p>
+  <div class="ex">
+    <div class="row" style="justify-content: flex-start">
+      <span class="dot tone-light"></span><span class="dot tone-dark"></span><span class="dot tone-red"></span>
+      <span class="dot tone-blue"></span><span class="dot tone-yellow"></span><span class="dot tone-green"></span>
+    </div>
+  </div>
+  <p class="classes"><code>.tone-light</code><code>.tone-dark</code><code>.tone-red</code><code>.tone-blue</code><code>.tone-yellow</code><code>.tone-green</code></p>
+</section>
+<!-- ============ ROOM ============ -->
+<section class="doc" id="buttons">
+  <h2>Buttons</h2>
+  <p>Every <code>&lt;button&gt;</code> is a grey pill. Blue is the one thing to do next.</p>
+  <div class="ex">
+    <div class="row" style="justify-content: flex-start">
+      <button class="primary">Start a room</button>
+      <button>Copy link</button>
+      <button class="ghost">Cancel</button>
+      <button class="small">Leave</button>
+      <button class="primary big">Play again</button>
+      <button class="square">♛</button>
+      <button disabled>Voted</button>
+    </div>
+  </div>
+  <p class="classes"><code>button</code><code>.primary</code><code>.ghost</code><code>.big</code><code>.small</code><code>.square</code><code>.round</code></p>
+</section>
+<section class="doc" id="fields">
+  <h2>Fields</h2>
+  <p>Text fields and selects sit on the page colour with a hairline that turns blue on focus.</p>
+  <div class="ex">
+    <div class="row docs-w">
+      <input placeholder="Room code">
+      <button class="primary">Join</button>
+    </div>
+  </div>
+</section>
+<section class="doc" id="card">
+  <h2>Card</h2>
+  <p>A panel for a form or a menu. <code>.is-wide</code> fills the width with a soft gradient and shadow: the card games use.</p>
+  <div class="ex" data-bg="surface">
+    <div class="card">
+      <h1>Join room</h1>
+      <label>Your name<input placeholder="Name"></label>
+      <button class="primary">Join</button>
+      <p class="agree">By joining you agree to the <a href="#">terms</a>.</p>
+    </div>
+  </div>
+  <div class="ex">
+    <div class="card is-wide is-center">
+      <div class="kicker">Round 1 complete</div>
+      <div class="stat">60 pts</div>
+      <button class="primary big">Play another round</button>
+    </div>
+  </div>
+  <p class="classes"><code>.card</code><code>.is-wide</code><code>.is-center</code><code>.intro</code><code>.agree</code></p>
+</section>
+<section class="doc" id="sheet">
+  <h2>Sheet</h2>
+  <p>A card over a dimmed page: the games menu, room settings, chess promotion. <code>ui.js</code> closes it on a tap outside.</p>
+  <div class="ex" data-bg="tall">
+    <div class="sheet">
+      <div class="card">
+        <h2>Games</h2>
+        <button>Chess</button>
+        <button>Quick Trivia</button>
+        <button class="ghost" data-close>Close</button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.sheet</code><code>[data-open]</code><code>[data-close]</code></p>
+</section>
+<section class="doc" id="settings">
+  <h2>Segmented &amp; stepper</h2>
+  <p>The room settings: a segmented choice and a number stepper, each on a <code>.set</code> row.</p>
+  <div class="ex" data-bg="surface">
+    <div class="card">
+      <div class="set"><span>Who can add videos</span>
+        <div class="seg"><button class="on">Everyone</button><button>Only me</button></div></div>
+      <div class="set"><span>Votes to skip</span>
+        <div class="step" data-min="1" data-max="9"><button>−</button><b>3</b><button>+</button></div></div>
+    </div>
+  </div>
+  <p class="classes"><code>.set</code><code>.seg</code><code>.on</code><code>.step</code></p>
+</section>
+<section class="doc" id="roombar">
+  <h2>Room bar</h2>
+  <p>Logo, room name and link, then icon buttons. A badge counts what is up next.</p>
+  <div class="ex" data-bg="flush">
+    <header class="roombar">
+      <span class="brand"><img class="logo" src="assets/logo.png" alt=""></span>
+      <div class="rname"><b>Movie night</b><span>syncd.chat/r/K7Q2</span></div>
+      <button class="icon" aria-label="Copy link" data-toast="Link copied"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+      <button class="icon" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></button>
+      <button class="icon" aria-label="TV"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span class="badge">2</span></button>
+    </header>
+  </div>
+  <div class="ex">
+    <form class="addbar docs-w" onsubmit="return false">
+      <input placeholder="Paste a YouTube link">
+      <button class="primary">Add</button>
+    </form>
+  </div>
+  <p class="classes"><code>.roombar</code><code>.brand</code><code>.logo</code><code>.rname</code><code>button.icon</code><code>.badge</code><code>.addbar</code></p>
+</section>
+<section class="doc" id="toast">
+  <h2>Toast</h2>
+  <p>A note at the top with a green check. <code>ui.toast("Link copied")</code>, or <code>data-toast</code> on a button.</p>
+  <div class="ex">
+    <button data-toast="Link copied">Copy link</button>
+  </div>
+  <p class="classes"><code>.toast</code><code>.show</code></p>
+</section>
+<section class="doc" id="stage">
+  <h2>Stage &amp; overlay</h2>
+  <p>The black, rounded stage holds the video or the game frame. An overlay covers it to ask or explain.</p>
+  <div class="ex">
+    <div class="stage docs-w-lg">
+      <div class="overlay">
+        <p>Paste a YouTube link to start watching together.</p>
+        <button class="primary">Pick a game</button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.stage</code><code>.overlay</code><code>.dim</code></p>
+</section>
+<section class="doc" id="poll">
+  <h2>Poll</h2>
+  <p>A quick vote under the stage. Your choice turns blue.</p>
+  <div class="ex">
+    <div class="poll docs-w">
+      <div class="ph"><span>Poll · Sam</span><span class="left">0:12</span></div>
+      <div class="pq">Next video?</div>
+      <div class="po">
+        <button class="mine" disabled>Trailer <span>2</span></button>
+        <button disabled>Music <span>1</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.poll</code><code>.ph</code><code>.pq</code><code>.po</code><code>.left</code><code>.mine</code></p>
+</section>
+<section class="doc" id="scores">
+  <h2>Scores</h2>
+  <p>The room's leaderboard, filled by games through <code>Syncd.award</code>.</p>
+  <div class="ex">
+    <ul class="scores">
+      <li class="me"><i>1</i>Kyle <b>40</b></li>
+      <li><i>2</i>Sam <b>30</b></li>
+      <li><i>3</i>Alex <b>10</b></li>
+    </ul>
+  </div>
+  <p class="classes"><code>.scores</code><code>.me</code></p>
+</section>
+<section class="doc" id="people">
+  <h2>People</h2>
+  <p>Who is here, and whether their player is in sync.</p>
+  <div class="ex">
+    <ul class="people docs-w">
+      <li><span>Kyle</span><span class="st ok">in sync</span></li>
+      <li><span>Sam</span><span class="st warn">buffering</span></li>
+    </ul>
+  </div>
+  <p class="classes"><code>.people</code><code>.st</code><code>.ok</code><code>.warn</code></p>
+</section>
+<section class="doc" id="chat">
+  <h2>Chat &amp; composer</h2>
+  <p>Time, name, message. Your own lines are tinted blue; mentions are green.</p>
+  <div class="ex">
+    <div class="docs-w">
+      <ul class="chat">
+        <li class="day">Today</li>
+        <li class="msg"><span class="ct">8:01</span><span class="cb"><b>Sam</b> this part is so good</span></li>
+        <li class="msg me"><span class="ct">8:02</span><span class="cb"><b>Kyle</b> <span class="mention">@Sam</span> wait for it</span></li>
+        <li class="sys"><span class="ct">8:03</span><span class="cb">Alex joined</span></li>
+      </ul>
+      <form class="composer" onsubmit="return false">
+        <input placeholder="Message">
+        <button class="round primary" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+      </form>
+    </div>
+  </div>
+  <p class="classes"><code>.chat</code><code>.msg</code><code>.me</code><code>.sys</code><code>.day</code><code>.ct</code><code>.cb</code><code>.mention</code><code>.composer</code></p>
+</section>
+<!-- ============ GAMES ============ -->
+<section class="doc" id="game-page">
+  <h2>Game page</h2>
+  <p>A game fills the stage: <code>body.game</code> centres <code>.app</code> under a faint blue glow. The top bar has the game's mark and a short note.</p>
+  <div class="ex">
+    <main class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">♞</span>Chess</div>
+        <div class="meta">Move 12</div>
+      </header>
+    </main>
+  </div>
+  <p class="classes"><code>body.game</code><code>.app</code><code>.app-narrow</code><code>.topbar</code><code>.brand-mark</code><code>.meta</code><code>.spread</code><code>.in</code></p>
+</section>
+<section class="doc" id="seats">
+  <h2>Seats &amp; status</h2>
+  <p>Who plays which side, built by <code>table.js</code>. The seat whose turn it is glows blue. The status line says what happens next.</p>
+  <div class="ex">
+    <div class="app">
+      <div class="seats">
+        <div class="seat is-turn"><span class="dot tone-light"></span><span class="who">White <b>Kyle</b></span></div>
+        <div class="seat"><span class="dot tone-dark"></span><span class="who">Black</span><button class="primary small">Play Black</button></div>
+      </div>
+      <div class="status">White to move</div>
+      <div class="status is-done">Kyle wins!</div>
+    </div>
+  </div>
+  <p class="classes"><code>.seats</code><code>.seat</code><code>.is-turn</code><code>.dot</code><code>.who</code><code>.status</code><code>.is-done</code><code>.is-alert</code></p>
+</section>
+<section class="doc" id="pills">
+  <h2>Pills</h2>
+  <p>Small labelled values: score, guesses left, live.</p>
+  <div class="ex">
+    <div class="row" style="justify-content: flex-start">
+      <span class="pill"><span class="live"></span>Live</span>
+      <span class="pill">Score <b>30</b></span>
+      <span class="pill">Guesses left <b>4</b></span>
+    </div>
+  </div>
+  <p class="classes"><code>.pill</code><code>.live</code></p>
+</section>
+<section class="doc" id="progress">
+  <h2>Progress</h2>
+  <p>Steps for questions in a round, and a timer bar that drains across the top of a card.</p>
+  <div class="ex">
+    <div class="card is-wide">
+      <div class="timer" style="--seconds: 15s"></div>
+      <div class="steps"><span class="is-done"></span><span class="is-done"></span><span class="is-now"></span><span></span><span></span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.steps</code><code>.is-done</code><code>.is-now</code><code>.timer</code><code>--seconds</code></p>
+</section>
+<section class="doc" id="options">
+  <h2>Answer options</h2>
+  <p>Trivia answers. After the vote, bars fill to each answer's share and the right one turns green.</p>
+  <div class="ex">
+    <ul class="options">
+      <li><button class="option"><span class="key">A</span><span class="label">Venus</span></button></li>
+      <li><button class="option"><span class="key">B</span><span class="label">Mars</span></button></li>
+    </ul>
+    <ul class="options" style="margin-top: 12px">
+      <li class="option is-faded"><span class="fill" style="--pct: 10%"></span><span class="key">A</span><span class="label">Venus</span><span class="count">1</span></li>
+      <li class="option is-right"><span class="fill" style="--pct: 70%"></span><span class="key">B</span><span class="label">Mars</span><span class="count">7</span></li>
+      <li class="option is-wrong"><span class="fill" style="--pct: 20%"></span><span class="key">C</span><span class="label">Jupiter</span><span class="count">2</span></li>
+    </ul>
+  </div>
+  <p class="classes"><code>.options</code><code>.option</code><code>.key</code><code>.label</code><code>.count</code><code>.fill</code><code>--pct</code><code>.is-right</code><code>.is-wrong</code><code>.is-faded</code></p>
+</section>
+<section class="doc" id="board">
+  <h2>Boards</h2>
+  <p><code>.board</code> sizes itself to fit the frame from <code>--cols</code>, <code>--rows</code> and <code>--chrome</code> (the height the rest of the page needs). The examples here set a fixed width.</p>
+  <h3>Checker</h3>
+  <div class="ex" data-title="Checkers: .is-selected, .is-danger">
+    <div class="board board-checker" style="--cols: 4; --rows: 4; width: 240px">
+      <button class="cell sq-light"></button>
+      <button class="cell sq-dark"><span class="piece tone-dark"></span></button>
+      <button class="cell sq-light"></button>
+      <button class="cell sq-dark"><span class="piece tone-dark"></span></button>
+      <button class="cell sq-dark"><span class="piece tone-dark"></span></button>
+      <button class="cell sq-light"></button>
+      <button class="cell sq-dark is-danger"><span class="piece tone-dark"></span></button>
+      <button class="cell sq-light"></button>
+      <button class="cell sq-light"></button>
+      <button class="cell sq-dark is-selected"><span class="piece tone-red"></span></button>
+      <button class="cell sq-light"></button>
+      <button class="cell sq-dark"></button>
+      <button class="cell sq-dark"><span class="piece tone-red"></span></button>
+      <button class="cell sq-light"></button>
+      <button class="cell sq-dark"><span class="piece tone-red"></span></button>
+      <button class="cell sq-light"></button>
+    </div>
+  </div>
+  <div class="ex" data-title="Chess: .glyph.is-piece, .is-target, .is-last">
+    <div class="board board-checker" style="--cols: 4; --rows: 2; width: 240px">
+      <button class="cell sq-light"><span class="glyph is-piece tone-dark">♜</span></button>
+      <button class="cell sq-dark"><span class="glyph is-piece tone-dark">♞</span></button>
+      <button class="cell sq-light"><span class="glyph is-piece tone-dark">♝</span></button>
+      <button class="cell sq-dark"><span class="glyph is-piece tone-dark">♛</span></button>
+      <button class="cell sq-dark"><span class="glyph is-piece tone-dark">♟</span></button>
+      <button class="cell sq-light"><span class="glyph is-piece tone-dark">♟</span></button>
+      <button class="cell sq-dark is-target"></button>
+      <button class="cell sq-light is-last"><span class="glyph is-piece tone-dark">♟</span></button>
+    </div>
+  </div>
+  <h3>Tiles</h3>
+  <div class="ex" data-title="Tic-tac-toe: .is-roomy, .glyph.is-bold, .is-win">
+    <div class="board board-tiles is-roomy" style="--cols: 3; --rows: 3; width: 220px">
+      <button class="cell is-win"><span class="glyph is-bold tone-blue">✕</span></button>
+      <button class="cell"><span class="glyph is-bold tone-red">◯</span></button>
+      <button class="cell is-playable"></button>
+      <button class="cell is-playable"></button>
+      <button class="cell is-win"><span class="glyph is-bold tone-blue">✕</span></button>
+      <button class="cell"><span class="glyph is-bold tone-red">◯</span></button>
+      <button class="cell is-playable"></button>
+      <button class="cell is-playable"></button>
+      <button class="cell is-win"><span class="glyph is-bold tone-blue">✕</span></button>
+    </div>
+  </div>
+  <div class="ex" data-title="Reversi: .piece.is-flat, .is-target">
+    <div class="board board-tiles" style="--cols: 4; --rows: 4; width: 220px">
+      <button class="cell"></button>
+      <button class="cell"></button>
+      <button class="cell is-target is-playable"></button>
+      <button class="cell"></button>
+      <button class="cell"></button>
+      <button class="cell"><span class="piece is-flat tone-light"></span></button>
+      <button class="cell"><span class="piece is-flat tone-dark"></span></button>
+      <button class="cell is-target is-playable"></button>
+      <button class="cell"></button>
+      <button class="cell"><span class="piece is-flat tone-dark"></span></button>
+      <button class="cell is-last"><span class="piece is-flat tone-light"></span></button>
+      <button class="cell"></button>
+      <button class="cell"></button>
+      <button class="cell"></button>
+      <button class="cell"></button>
+      <button class="cell"></button>
+    </div>
+  </div>
+  <h3>Lines</h3>
+  <div class="ex" data-title="Five in a row: stones on the crossings">
+    <div class="board board-lines" style="--cols: 5; --rows: 5; width: 220px">
+      <button class="cell edge-l edge-t"></button>
+      <button class="cell edge-t"></button>
+      <button class="cell edge-t"></button>
+      <button class="cell edge-t"></button>
+      <button class="cell edge-r edge-t"></button>
+      <button class="cell edge-l"></button>
+      <button class="cell "><span class="piece tone-dark"></span></button>
+      <button class="cell "><span class="piece tone-light"></span></button>
+      <button class="cell "></button>
+      <button class="cell edge-r"></button>
+      <button class="cell edge-l"></button>
+      <button class="cell "></button>
+      <button class="cell "><span class="piece tone-dark"></span></button>
+      <button class="cell "><span class="piece tone-light"></span></button>
+      <button class="cell edge-r"></button>
+      <button class="cell edge-l"></button>
+      <button class="cell "></button>
+      <button class="cell "></button>
+      <button class="cell is-last"><span class="piece tone-dark"></span></button>
+      <button class="cell edge-r"></button>
+      <button class="cell edge-l edge-b"></button>
+      <button class="cell edge-b"></button>
+      <button class="cell edge-b"></button>
+      <button class="cell edge-b"></button>
+      <button class="cell edge-r edge-b"></button>
+    </div>
+  </div>
+  <h3>Dots</h3>
+  <div class="ex" data-title="Dots and boxes: --n boxes a side">
+    <div class="board board-dots" style="--n: 2; width: 200px">
+      <span class="dp"></span>
+      <button class="edge edge-h tone-blue"></button>
+      <span class="dp"></span>
+      <button class="edge edge-h is-playable"></button>
+      <span class="dp"></span>
+      <button class="edge edge-v tone-blue"></button>
+      <span class="box tone-blue">A</span>
+      <button class="edge edge-v tone-blue"></button>
+      <span class="box"></span>
+      <button class="edge edge-v is-playable"></button>
+      <span class="dp"></span>
+      <button class="edge edge-h tone-blue"></button>
+      <span class="dp"></span>
+      <button class="edge edge-h is-playable"></button>
+      <span class="dp"></span>
+      <button class="edge edge-v is-playable"></button>
+      <span class="box"></span>
+      <button class="edge edge-v is-playable"></button>
+      <span class="box"></span>
+      <button class="edge edge-v is-playable"></button>
+      <span class="dp"></span>
+      <button class="edge edge-h is-playable"></button>
+      <span class="dp"></span>
+      <button class="edge edge-h tone-red is-last"></button>
+      <span class="dp"></span>
+    </div>
+  </div>
+  <h3>Tray</h3>
+  <div class="ex" data-title="Mancala: store, 6 pits, store, 6 pits">
+    <div class="board board-tray" style="width: 420px">
+      <div class="store"><span class="num">3</span><span class="sub">North</span></div>
+      <button class="pit"><span class="num">4</span></button>
+      <button class="pit"><span class="num">4</span></button>
+      <button class="pit"><span class="num">0</span></button>
+      <button class="pit"><span class="num">5</span></button>
+      <button class="pit"><span class="num">5</span></button>
+      <button class="pit"><span class="num">4</span></button>
+      <div class="store store-end"><span class="num">5</span><span class="sub">You</span></div>
+      <button class="pit is-mine is-playable"><span class="num">4</span></button>
+      <button class="pit is-mine is-last"><span class="num">0</span></button>
+      <button class="pit is-mine is-playable"><span class="num">5</span></button>
+      <button class="pit is-mine is-playable"><span class="num">5</span></button>
+      <button class="pit is-mine is-playable"><span class="num">4</span></button>
+      <button class="pit is-mine is-playable"><span class="num">4</span></button>
+    </div>
+  </div>
+  <h3>SVG</h3>
+  <div class="ex" data-title="Nine men's morris: lines, points and pieces">
+    <svg class="board-svg" viewBox="0 0 60 60" style="width: 220px">
+      <rect class="svg-line" x="6" y="6" width="48" height="48"/>
+      <rect class="svg-line" x="18" y="18" width="24" height="24"/>
+      <path class="svg-line" d="M30 6V18M30 42V54M6 30H18M42 30H54"/>
+      <circle class="svg-point" cx="54" cy="6" r="1.2"/>
+      <circle class="svg-point is-target" cx="30" cy="18" r="1.6"/>
+      <circle class="svg-piece tone-light is-selected" cx="6" cy="6" r="3.6"/>
+      <circle class="svg-piece tone-dark is-danger" cx="30" cy="6" r="3.6"/>
+      <circle class="svg-piece tone-dark is-last" cx="54" cy="54" r="3.6"/>
+      <circle class="svg-hit is-playable" cx="30" cy="18" r="5"/>
+    </svg>
+  </div>
+  <p class="classes"><code>.board</code><code>.board-checker</code><code>.board-tiles</code><code>.board-lines</code><code>.board-dots</code><code>.board-tray</code><code>.board-svg</code><code>.is-plain</code><code>--cols</code><code>--rows</code><code>--chrome</code><code>--n</code></p>
+</section>
+<section class="doc" id="cells">
+  <h2>Cells &amp; pieces</h2>
+  <p>A <code>.cell</code> is one square or crossing. A <code>.piece</code> is a disc, a <code>.glyph</code> is a chess piece, X or O.</p>
+
+  <p class="classes"><code>.cell</code><code>.sq-light</code><code>.sq-dark</code><code>.is-playable</code><code>.is-last</code><code>.is-selected</code><code>.is-danger</code><code>.is-win</code><code>.is-target</code><code>.piece</code><code>.is-flat</code><code>.glyph</code><code>.is-bold</code><code>.is-piece</code><code>.edge</code><code>.edge-h</code><code>.edge-v</code><code>.dp</code><code>.box</code><code>.pit</code><code>.store</code><code>.store-end</code><code>.num</code><code>.sub</code><code>.is-mine</code><code>.svg-line</code><code>.svg-point</code><code>.svg-piece</code><code>.svg-hit</code></p>
+</section>
+<section class="doc" id="letters">
+  <h2>Letters &amp; chips</h2>
+  <p>Word games: letter tiles that flip when found, and chips for letters already guessed.</p>
+  <div class="ex">
+    <div class="letters">
+      <span class="letter is-shown">S</span><span class="letter"></span><span class="letter is-shown">N</span>
+      <span class="letter"></span><span class="letter is-missed">D</span>
+    </div>
+    <div class="chips" style="margin-top: 12px">
+      <span class="chip is-good">S</span><span class="chip is-good">N</span><span class="chip is-bad">E</span>
+    </div>
+  </div>
+  <p class="classes"><code>.letters</code><code>.letter</code><code>.is-shown</code><code>.is-missed</code><code>.chips</code><code>.chip</code><code>.is-good</code><code>.is-bad</code></p>
+</section>
+
+</main>
+</div>
+</body>
+</html>
