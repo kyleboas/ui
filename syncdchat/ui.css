@@ -203,15 +203,17 @@ body.game::before { content: ''; position: fixed; inset: 0; pointer-events: none
 
 /* ---------- seats: who plays which side (built by table.js) ---------- */
 .seats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-.seat { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 980px; min-width: 0;
+.seat { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 980px; min-width: 0;
   background: var(--panel); border: 1px solid var(--line); font-size: 13px; white-space: nowrap; transition: border-color .2s, box-shadow .2s, background .2s; }
 .seat.is-turn { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(10, 132, 255, .18); }
-.seat .who { color: var(--muted); overflow: hidden; text-overflow: ellipsis; } .seat .who b { color: var(--text); font-weight: 600; }
+.seat .who { color: var(--text); font-weight: 600; max-width: 14ch; overflow: hidden; text-overflow: ellipsis; }
+.seat .who.is-empty { color: var(--muted); font-weight: 400; }
 .seat .dot { width: 10px; height: 10px; }
 button.seat.is-open { color: var(--text); font-weight: 500; cursor: pointer; }
 button.seat.is-open:hover { background: rgba(10, 132, 255, .14); border-color: var(--blue); }
-.seat button.leave { height: auto; padding: 0 0 0 2px; background: none; border: 0; color: var(--muted); font-size: 13px; }
-.seat button.leave:hover { color: var(--text); background: none; }
+.seat button.leave { width: 18px; height: 18px; margin-right: -5px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .08); border: 0; color: var(--muted); font-size: 14px; line-height: 1; }
+.seat button.leave:hover { color: var(--text); background: rgba(255, 255, 255, .16); }
 .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--tone, var(--muted)); box-shadow: 0 0 0 1.5px var(--rim, transparent); }
 /* phone-width frames: keep both seats on one line */
 @media (max-width: 520px) { .seats { flex-wrap: nowrap; } }
