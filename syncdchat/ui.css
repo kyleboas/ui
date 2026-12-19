@@ -47,9 +47,9 @@ h2:first-child { margin-top: 0; }
 :where(button):disabled { opacity: .6; cursor: default; }
 button.primary { background: var(--blue); color: #fff; } button.primary:hover { background: #2b95ff; }
 button.ghost { background: none; color: var(--muted); } button.ghost:hover { background: none; color: var(--text); }
-button.big { padding: 14px 26px; font-size: 17px; }
+button.big { padding: 11px 22px; font-size: 16px; font-weight: 500; }
 button.small { padding: 5px 12px; font-size: 13px; }
-button.square { position: relative; padding: 0; width: 56px; height: 56px; border-radius: var(--radius); font-size: 34px; container-type: size; }
+button.square { position: relative; padding: 0; width: 44px; height: 44px; border-radius: 12px; font-size: 22px; container-type: size; }
 button.round { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
 
 /* ---------- fields ---------- */
