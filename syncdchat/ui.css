@@ -269,6 +269,13 @@ button.option { width: 100%; justify-content: flex-start; cursor: pointer; } but
   aspect-ratio: var(--cols) / var(--rows); width: min(94vw, calc((100vh - var(--chrome, 150px)) * var(--cols) / var(--rows)), 760px); }
 /* checker: alternating squares (chess, checkers). Cells get .sq-light or .sq-dark. */
 .board-checker { border-radius: 10px; overflow: hidden; box-shadow: var(--shadow), 0 0 0 1px var(--line-soft); }
+/* .is-wood: the classic brown board with green move marks (the Lichess look), for chess */
+.board-checker.is-wood { --sq-light: #f0d9b5; --sq-dark: #b58863; border-radius: 4px; }
+.board-checker.is-wood > .cell.is-last::before { background: rgba(155, 199, 0, .41); }
+.board-checker.is-wood > .cell.is-selected::before { background: rgba(20, 85, 30, .5); box-shadow: none; }
+.board-checker.is-wood > .cell.is-playable:hover::before { background: rgba(20, 85, 30, .3); }
+.board-checker.is-wood > .cell.is-target::after { inset: 38%; background: rgba(20, 85, 30, .5); }
+.board-checker.is-wood > .cell.is-target:has(.glyph)::after { inset: 0; border-radius: 0; background: radial-gradient(transparent 0 79%, rgba(20, 85, 30, .3) 80%); box-shadow: none; }
 /* tiles: separate rounded tiles (tic-tac-toe, reversi) */
 .board-tiles { gap: clamp(3px, .8vmin, 8px); padding: clamp(3px, .8vmin, 8px); border-radius: var(--radius-lg); background: var(--panel); border: 1px solid var(--line-soft); box-shadow: var(--shadow); }
 .board-tiles > .cell { border-radius: clamp(4px, 1.2vmin, 12px); background: var(--raised); }
@@ -351,6 +358,9 @@ button.option { width: 100%; justify-content: flex-start; cursor: pointer; } but
 /* chess pieces: filled glyphs in the side's tone with an outline in the other */
 .glyph.is-piece { -webkit-text-stroke: max(.6px, 1.4cqmin) var(--rim); }
 .glyph.is-piece.tone-light { -webkit-text-stroke-color: #1c1c1e; } .glyph.is-piece.tone-dark { -webkit-text-stroke-color: rgba(255, 255, 255, .55); }
+/* pieces drawn as pictures (an <img> inside .glyph.is-art), e.g. the chess set */
+.glyph.is-art > img { width: 90%; height: 90%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 1.2cqmin 1.6cqmin rgba(0, 0, 0, .35)); }
 @keyframes ui-pop { from { transform: scale(.6); opacity: 0; } }
 
 /* ---------- letters (word games) ---------- */
