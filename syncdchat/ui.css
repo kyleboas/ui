@@ -202,21 +202,19 @@ body.game::before { content: ''; position: fixed; inset: 0; pointer-events: none
 .meta { color: var(--muted); font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 
 /* ---------- seats: who plays which side (built by table.js) ---------- */
-.seats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.seat { display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; min-height: 36px; border-radius: 980px;
-  background: var(--panel); border: 1px solid var(--line); font-size: 14px; transition: border-color .2s, box-shadow .2s; }
-.seat:not(:has(button)) { padding-right: 14px; }
+.seats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.seat { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 980px; min-width: 0;
+  background: var(--panel); border: 1px solid var(--line); font-size: 13px; white-space: nowrap; transition: border-color .2s, box-shadow .2s, background .2s; }
 .seat.is-turn { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(10, 132, 255, .18); }
-.seat .who { color: var(--muted); } .seat .who b { color: var(--text); font-weight: 600; }
+.seat .who { color: var(--muted); overflow: hidden; text-overflow: ellipsis; } .seat .who b { color: var(--text); font-weight: 600; }
+.seat .dot { width: 10px; height: 10px; }
+button.seat.is-open { color: var(--text); font-weight: 500; cursor: pointer; }
+button.seat.is-open:hover { background: rgba(10, 132, 255, .14); border-color: var(--blue); }
+.seat button.leave { height: auto; padding: 0 0 0 2px; background: none; border: 0; color: var(--muted); font-size: 13px; }
+.seat button.leave:hover { color: var(--text); background: none; }
 .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--tone, var(--muted)); box-shadow: 0 0 0 1.5px var(--rim, transparent); }
-/* phone-width frames: both seats on one line (an open seat is just its dot and Play button) */
-@media (max-width: 520px) {
-  .seats { flex-wrap: nowrap; gap: 6px; }
-  .seat { gap: 6px; padding: 4px 4px 4px 10px; min-height: 32px; font-size: 13px; min-width: 0; }
-  .seat:not(:has(button)) { padding-right: 12px; }
-  .seat:has(button) .who { display: none; }
-  .seat .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-}
+/* phone-width frames: keep both seats on one line */
+@media (max-width: 520px) { .seats { flex-wrap: nowrap; } }
 
 /* ---------- status line ---------- */
 .status { min-height: 1.45em; font-size: 15px; font-weight: 500; color: var(--text); text-align: center; }
