@@ -9,6 +9,7 @@ UI kits.
 - `divernote/` — Divernote's terminal look (kyleboas/divernote): monospace rows, cursor, composer, phone sheets. Dark only, like the app. Same layout: `index.html` docs, `example.html` a Notes timeline.
 - `diverfeed/` — the diverfeed reader (kyleboas/diverfeed): Verdana rows, monospaced cursor and icons, feed list, open post. Same layout: `index.html` docs, `example.html` the phone-style app.
 - `syncdchat/` — the Syncd watch room (syncd.chat): near-black, one blue, pill buttons, poll, chat. Dark only. Class names follow the room (its element ids become classes). The second half is the games kit every Syncd game is built from: seats, boards, pieces, answer options. Same layout: `index.html` docs, `example.html` a room playing trivia.
+- `flightspoke/` — the look of flightspoke (kyleboas/flightspoke), the airport hub-and-spoke routes map: black world map, blue spokes, orange hub, side panel that becomes a bottom sheet on phones. Dark only. Class names follow the site (its element ids become classes; `body` is `.fs`). The map is SVG with the site's canvas colours. Same layout: `index.html` docs, `example.html` KPHL with a route open.
 
 `index.html` at the root lists every kit; add a `<li>` there for each new kit folder. Published at https://ui.kyleboas.com by Cloudflare Pages, which deploys `main` as-is (no build step, output directory is the repo root).
 
