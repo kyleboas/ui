@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- The social card, 1200x630. card.html?kit=basic draws one kit, card.html alone draws the home page's.
+     og/render.sh photographs these into <kit>/og.png and og.png. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Social card</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--font); }
+    .words { position: absolute; left: 60px; top: 0; bottom: 0; width: 350px; display: flex; flex-direction: column; justify-content: center; }
+    .words img { width: 72px; height: 72px; object-fit: contain; align-self: flex-start; margin-bottom: 26px; }
+    h1 { font-size: var(--size, 56px); line-height: 1.06; letter-spacing: -.025em; font-weight: 700; margin: 0; white-space: nowrap; }
+    h1 span { display: block; color: var(--accent); }
+    p { font-size: 25px; line-height: 1.36; color: var(--dim); margin: 20px 0 0; }
+    .shot { position: absolute; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 1px var(--edge); }
+    .shot iframe { display: block; border: 0; transform-origin: 0 0; }
+    .grid { position: absolute; left: 450px; top: -46px; display: grid; grid-template-columns: repeat(2, 390px); gap: 22px; }
+    .grid .shot { position: relative; border-radius: 12px; }
+  </style>
+</head>
+<body>
+<div class="card"><div class="words"></div></div>
+<script>
+  // One entry per kit. w is the width the example page is laid out at.
+  var sans = 'system-ui, sans-serif', mono = '"SF Mono", ui-monospace, Menlo, monospace';
+  var light = 'rgb(0 0 0 / .1)', dark = 'rgb(255 255 255 / .14)';
+  var kits = {
+    basic: { name: 'Orbit', line: 'A clean, minimal kit for general use.', w: 1100, bg: '#f5f5f7', fg: '#1d1d1f', dim: '#6e6e73', accent: '#0071e3', edge: light, font: sans },
+    tacticsjournal: { name: 'Tactics Journal', line: 'The look of tacticsjournal.com.', logo: 'logo.png', w: 900, size: 46, bg: '#f5f5f7', fg: '#1d1d1f', dim: '#6e6e73', accent: '#004c64', edge: light, font: 'Helvetica, Arial, sans-serif' },
+    deck: { name: 'Deck', line: 'The multi-column reader for X and the web.', logo: 'logo.png', round: true, w: 1300, bg: '#ececec', fg: '#1d1d1f', dim: '#66666b', accent: '#007aff', edge: light, font: sans },
+    scope: { name: 'Scope', line: 'The dark, STARS-style radar scope.', logo: 'icon.svg', w: 1100, bg: '#1c1c1e', fg: '#f2f2f7', dim: '#98989f', accent: '#5ac8fa', edge: dark, font: sans },
+    divernote: { name: 'Divernote', line: 'Notes, tasks and issues in a terminal look.', logo: 'diver-mark.png', w: 820, size: 50, bg: '#2d2d30', fg: '#ffffff', dim: '#a0a0a0', accent: '#8abeb7', edge: dark, font: mono },
+    diverfeed: { name: 'diverfeed', line: 'A feed reader made of plain rows.', logo: 'icon.png', round: true, w: 820, size: 54, bg: '#efedea', fg: '#1c1a1c', dim: '#6d6968', accent: '#2e7a72', edge: light, font: 'Verdana, sans-serif' },
+    syncdchat: { name: 'Syncd', line: 'The watch room, and the pieces its games are built from.', logo: 'logo.png', invert: true, w: 1100, bg: '#1f1f22', fg: '#f5f5f7', dim: '#98989f', accent: '#0a84ff', edge: dark, font: sans },
+    flightspoke: { name: 'flightspoke', line: 'Every route from one airport, on a black map.', logo: 'icon.svg', w: 1100, bg: '#1c1c1e', fg: '#f2f2f7', dim: '#98989f', accent: '#4fb3ff', edge: dark, font: sans }
+  };
+  var home = { name: 'UI Kits', by: 'by Kyle Boas', line: 'One CSS file, one optional JS file, and live docs for each.', bg: '#ffffff', fg: '#1d1d1f', dim: '#6e6e73', accent: '#0071e3', edge: light, font: sans };
+
+  var id = new URLSearchParams(location.search).get('kit'), kit = id ? kits[id] : home;
+  var card = document.querySelector('.card'), words = document.querySelector('.words');
+  ['bg', 'fg', 'dim', 'accent', 'edge', 'font'].forEach(function (k) { card.style.setProperty('--' + k, kit[k]); });
+  if (kit.size) card.style.setProperty('--size', kit.size + 'px');
+
+  function add(parent, tag, text) { var el = document.createElement(tag); if (text) el.textContent = text; parent.appendChild(el); return el; }
+  function shot(parent, id, width, height) {
+    var box = add(parent, 'div'), frame = add(box, 'iframe'), scale = width / kits[id].w;
+    box.className = 'shot';
+    box.style.width = width + 'px'; box.style.height = height + 'px';
+    frame.style.width = kits[id].w + 'px'; frame.style.height = height / scale + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+    // Show what a page would only fade in on scroll.
+    frame.onload = function () {
+      add(frame.contentDocument.head, 'style', '.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }');
+    };
+    frame.src = '../' + id + '/example.html';
+    return box;
+  }
+
+  if (kit.logo) {
+    var logo = add(words, 'img');
+    logo.src = '../' + id + '/assets/' + kit.logo;
+    if (kit.round) logo.style.borderRadius = '16px';
+    if (kit.invert) logo.style.filter = 'invert(1)'; // black artwork on a dark card
+  }
+  add(add(words, 'h1', kit.name), 'span', kit.by || 'UI Kit');
+  add(words, 'p', kit.line);
+  if (id) {
+    var box = shot(card, id, 700, 518);
+    box.style.left = '446px'; box.style.top = '56px';
+  } else {
+    var grid = add(card, 'div'); grid.className = 'grid';
+    ['basic', 'flightspoke', 'syncdchat', 'tacticsjournal', 'scope', 'divernote'].forEach(function (k) { shot(grid, k, 390, 226); });
+  }
+</script>
+</body>
+</html>
