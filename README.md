@@ -18,3 +18,7 @@ Every page has a social sharing image: `<kit>/og.png`, and `og.png` for the home
 Published at https://ui.kyleboas.com by Cloudflare Pages, which deploys `main` as-is (no build step, output directory is the repo root).
 
 Serve locally: `python3 -m http.server 8816` from the repo root.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The home page and every kit's docs page say so at the bottom, with a link to the source; copy the `.docs-foot` footer into a new kit's `index.html`.
