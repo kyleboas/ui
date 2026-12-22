@@ -34,7 +34,9 @@
     divernote: { name: 'Divernote', line: 'Notes, tasks and issues in a terminal look.', logo: 'diver-mark.png', w: 820, size: 50, bg: '#2d2d30', fg: '#ffffff', dim: '#a0a0a0', accent: '#8abeb7', edge: dark, font: mono },
     diverfeed: { name: 'diverfeed', line: 'A feed reader made of plain rows.', logo: 'icon.png', round: true, w: 820, size: 54, bg: '#efedea', fg: '#1c1a1c', dim: '#6d6968', accent: '#2e7a72', edge: light, font: 'Verdana, sans-serif' },
     syncdchat: { name: 'Syncd', line: 'The watch room, and the pieces its games are built from.', logo: 'logo.png', invert: true, w: 1100, bg: '#1f1f22', fg: '#f5f5f7', dim: '#98989f', accent: '#0a84ff', edge: dark, font: sans },
-    flightspoke: { name: 'flightspoke', line: 'Every route from one airport, on a black map.', logo: 'icon.svg', w: 1100, bg: '#1c1c1e', fg: '#f2f2f7', dim: '#98989f', accent: '#4fb3ff', edge: dark, font: sans }
+    flightspoke: { name: 'flightspoke', line: 'Every route from one airport, on a black map.', logo: 'icon.svg', w: 1100, bg: '#1c1c1e', fg: '#f2f2f7', dim: '#98989f', accent: '#4fb3ff', edge: dark, font: sans },
+    board: { name: 'Board', line: 'A football tactics editor, with a pitch you can draw on.', logo: 'icon.svg', w: 1100, bg: '#f5f5f7', fg: '#1d1d1f', dim: '#6e6e73', accent: '#0071e3', edge: light, font: sans },
+    kyleboas: { name: 'kyleboas.com', line: 'A quiet personal site, and 46 loaders.', logo: 'avatar.png', round: true, w: 900, size: 50, bg: '#f2f2f3', fg: '#1a1a1a', dim: '#666666', accent: '#0b57d0', edge: light, font: sans }
   };
   var home = { name: 'UI Kits', by: 'by Kyle Boas', line: 'One CSS file, one optional JS file, and live docs for each.', bg: '#ffffff', fg: '#1d1d1f', dim: '#6e6e73', accent: '#a3195b', edge: light, font: sans };
 
@@ -52,7 +54,7 @@
     frame.style.transform = 'scale(' + scale + ')';
     // Show what a page would only fade in on scroll.
     frame.onload = function () {
-      add(frame.contentDocument.head, 'style', '.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }');
+      add(frame.contentDocument.head, 'style', '.reveal, .fade { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; animation: none !important; }');
     };
     frame.src = '../' + id + '/example.html';
     return box;
