@@ -1,3 +1,6 @@
 # Kits that are not public yet.
 /deck / 302
 /deck/* / 302
+# Moved out of this repo.
+/basic / 302
+/basic/* / 302

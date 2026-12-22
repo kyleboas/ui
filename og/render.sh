@@ -1,6 +1,6 @@
 #!/bin/sh
 # Redraw the social images: og/render.sh            every kit and the home page
-#                           og/render.sh basic deck  just those kits
+#                           og/render.sh scope deck  just those kits
 # Needs a Chrome: set CHROME to its path if it is not found below.
 set -e
 cd "$(dirname "$0")/.."

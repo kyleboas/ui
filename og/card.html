@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The social card, 1200x630. card.html?kit=basic draws one kit, card.html alone draws the home page's.
+<!-- The social card, 1200x630. card.html?kit=scope draws one kit, card.html alone draws the home page's.
      og/render.sh photographs these into <kit>/og.png and og.png. -->
 <html lang="en">
 <head>
@@ -28,7 +28,6 @@
   var sans = 'system-ui, sans-serif', mono = '"SF Mono", ui-monospace, Menlo, monospace';
   var light = 'rgb(0 0 0 / .1)', dark = 'rgb(255 255 255 / .14)';
   var kits = {
-    basic: { name: 'Orbit', line: 'A clean, minimal kit for general use.', w: 1100, bg: '#f5f5f7', fg: '#1d1d1f', dim: '#6e6e73', accent: '#a3195b', edge: light, font: sans },
     tacticsjournal: { name: 'Tactics Journal', line: 'The look of tacticsjournal.com.', logo: 'logo.png', w: 900, size: 46, bg: '#f5f5f7', fg: '#1d1d1f', dim: '#6e6e73', accent: '#004c64', edge: light, font: 'Helvetica, Arial, sans-serif' },
     deck: { name: 'Deck', line: 'The multi-column reader for X and the web.', logo: 'logo.png', round: true, w: 1300, bg: '#ececec', fg: '#1d1d1f', dim: '#66666b', accent: '#007aff', edge: light, font: sans },
     scope: { name: 'Scope', line: 'The dark, STARS-style radar scope.', logo: 'icon.svg', w: 1100, bg: '#1c1c1e', fg: '#f2f2f7', dim: '#98989f', accent: '#5ac8fa', edge: dark, font: sans },
@@ -72,7 +71,7 @@
     box.style.left = '446px'; box.style.top = '56px';
   } else {
     var grid = add(card, 'div'); grid.className = 'grid';
-    ['basic', 'flightspoke', 'syncdchat', 'tacticsjournal', 'scope', 'divernote'].forEach(function (k) { shot(grid, k, 390, 226); });
+    ['tacticsjournal', 'flightspoke', 'syncdchat', 'diverfeed', 'scope', 'divernote'].forEach(function (k) { shot(grid, k, 390, 226); });
   }
 </script>
 </body>

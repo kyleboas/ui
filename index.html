@@ -14,8 +14,23 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="UI Kits by Kyle Boas, beside example pages from the kits">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="basic/ui.css">
   <style>
+    :root {
+      --bg: #ffffff; --surface: #f5f5f7; --border: #d2d2d7; --text: #1d1d1f; --muted: #6e6e73; --link: #a3195b;
+      --radius-lg: 18px; color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #000000; --surface: #161617; --border: #424245; --text: #f5f5f7; --muted: #86868b; --link: #ff8abf; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.47059 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.022em;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2 { font-weight: 600; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .kits-main { max-width: 1040px; margin: 0 auto; padding: 72px 24px 120px; }
     .kits-main > h1 { font-size: 48px; line-height: 1.08; margin-bottom: 12px; }
     .kits-main > p { font-size: 19px; color: var(--muted); max-width: 600px; margin: 0 0 48px; }
@@ -40,12 +55,6 @@
 
   <!-- Add one <li> per kit folder. -->
   <ul class="kits">
-    <li class="kit">
-      <a class="kit-shot" href="basic/" aria-label="Orbit kit docs"><iframe src="basic/example.html" title="Orbit kit example page" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a>
-      <h2>Orbit</h2>
-      <p>A clean, minimal kit for general use.</p>
-      <div class="kit-links"><a href="basic/">Docs</a><a href="basic/example.html">Example page</a></div>
-    </li>
     <li class="kit">
       <a class="kit-shot" href="tacticsjournal/" aria-label="Tactics Journal kit docs"><iframe src="tacticsjournal/example.html" title="Tactics Journal kit example page" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a>
       <h2>Tactics Journal</h2>
