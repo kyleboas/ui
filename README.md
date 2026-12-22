@@ -4,7 +4,7 @@ UI kits.
 
 - `basic/` — clean, minimal kit: `ui.css` + `ui.js`. Open `basic/index.html` for the docs (live preview, code and copy button per component) and `basic/example.html` for a demo page.
 - `tacticsjournal/` — the look of tacticsjournal.com. Class names match the site, so markup drops straight in. Same layout: `index.html` docs, `example.html` article page.
-- `deck/` — the look of Deck, the native Mac and iPhone multi-column reader (kyleboas/deck), as a web rendition: column headers, reader, tiles, menus, settings. Same layout: `index.html` docs, `example.html` a Deck window of columns (one per screen on a phone).
+- `deck/` — the look of Deck, the native Mac and iPhone multi-column reader (kyleboas/deck), as a web rendition: column headers, reader, tiles, menus, settings. Same layout: `index.html` docs, `example.html` a Deck window of columns (one per screen on a phone). Not public for now: it is left off the root `index.html`, and `_redirects` sends `/deck` to the home page on the published site. To publish it, remove those `_redirects` lines and add its `<li>` back.
 - `scope/` — the look of livescope / infinitescope (kyleboas/scope), the STARS-style radar scope. Dark only, like the site. Class names follow the site (its element ids become classes). Same layout: `index.html` docs, `example.html` a full scope screen.
 - `divernote/` — Divernote's terminal look (kyleboas/divernote): monospace rows, cursor, composer, phone sheets. Dark only, like the app. Same layout: `index.html` docs, `example.html` a Notes timeline.
 - `diverfeed/` — the diverfeed reader (kyleboas/diverfeed): Verdana rows, monospaced cursor and icons, feed list, open post. Same layout: `index.html` docs, `example.html` the phone-style app.
