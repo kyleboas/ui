@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfc">
+  <title>Kyle Boas — UI Kit</title>
+  <meta name="description" content="The look of kyleboas.com: a small paper-white page of dots, dates and dotted links, with 46 loaders.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kyle Boas UI Kit">
+  <meta property="og:description" content="The look of kyleboas.com: a small paper-white page of dots, dates and dotted links, with 46 loaders.">
+  <meta property="og:url" content="https://ui.kyleboas.com/kyleboas/">
+  <meta property="og:image" content="https://ui.kyleboas.com/kyleboas/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kyle Boas UI Kit, beside its example page">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js"></script>
+  <script src="ui.js"></script>
+</head>
+<body>
+
+<header class="docs-top">
+  <button class="docs-menu" aria-label="Menu">☰</button>
+  <span class="brand"><img src="assets/avatar.png" alt="">Kyle Boas</span><span class="version">UI Kit</span>
+  <span class="spacer"></span>
+  <a href="example.html">Example</a>
+  <a href="ui.css" download>ui.css</a>
+  <a href="ui.js" download>ui.js</a>
+</header>
+
+<div class="docs">
+<nav class="docs-side">
+  <input class="docs-search" type="search" placeholder="Search" aria-label="Search components">
+  <h6>Getting started</h6>
+  <a href="#install">Install</a>
+  <a href="#principles">Principles</a>
+  <h6>Foundations</h6>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#motion">Motion</a>
+  <a href="#layout">Layout</a>
+  <h6>Loaders</h6>
+  <a href="#use-loaders">Using a loader</a>
+  <a href="#text-loaders">Text loaders</a>
+  <a href="#inline-loaders">Inline loaders</a>
+  <a href="#image-loaders">Image loaders</a>
+  <a href="#credit">Credit</a>
+  <h6>Pages</h6>
+  <a href="#header">Header</a>
+  <a href="#prose">Prose</a>
+  <a href="#timeline">Project timeline</a>
+  <a href="#writing">Writing list</a>
+  <a href="#experience">Experience</a>
+  <a href="#links">Dotted links</a>
+  <a href="#footer">Footer</a>
+  <a href="#post">Post</a>
+  <a href="#archive">Archive</a>
+  <a href="#entrance">Entrance</a>
+  <h6>Parts</h6>
+  <a href="#topnav">Nav pill</a>
+  <a href="#newsletter">Newsletter sheet</a>
+  <a href="#surface">Specimen surface</a>
+  <a href="#code-dialog">Code dialog</a>
+  <a href="#tool">One-purpose tool</a>
+  <a href="#check">Drawn check</a>
+</nav>
+
+<main class="docs-main">
+
+<div class="docs-intro">
+  <h1>Kyle Boas UI Kit</h1>
+  <p>The look of kyleboas.com in one CSS file and one optional JS file: the home page, posts and archive, the parts from its UI collection, and all 46 of its loaders. Class names match the site. Every component below is live. Copy the markup and go.</p>
+</div>
+
+<!-- ============ GETTING STARTED ============ -->
+<section class="doc" id="install">
+  <h2>Install</h2>
+  <p>Add the stylesheet. Add the script for the loaders, the newsletter sheet, the typed line and the entrance.</p>
+  <div class="ex-code solo"><pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;script src="ui.js"&gt;&lt;/script&gt;</code></pre></div>
+  <h3>Fonts</h3>
+  <p>The site sets Inter, JetBrains Mono and Libre Baskerville. The kit loads no fonts: it uses them if they are installed and falls back to system fonts, which is what this page shows. To match the site exactly, add its font link:</p>
+  <div class="ex-code solo"><pre><code>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;family=Libre+Baskerville:ital@1&amp;display=swap" rel="stylesheet"&gt;</code></pre></div>
+</section>
+<section class="doc" id="principles">
+  <h2>Principles</h2>
+  <p>One narrow column, small type and a lot of air. The words and the work carry it.</p>
+  <h3>Prefer</h3>
+  <p>Weight and grey for hierarchy, not size. Monospace for anything counted or dated. Hairlines and dots over boxes. Motion that ends within half a second.</p>
+  <h3>Avoid</h3>
+  <p>Cards around sections, color for decoration, large headings. Blue belongs to Subscribe alone.</p>
+</section>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section class="doc" id="colors">
+  <h2>Colors</h2>
+  <p>Light only, like the site. Pages use the short names; the collection parts use the longer set.</p>
+  <h3>Pages</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--bg"><div class="chip" style="background: var(--bg)"></div><div><code>--bg</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--c"><div class="chip" style="background: var(--c)"></div><div><code>--c</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--c2"><div class="chip" style="background: var(--c2)"></div><div><code>--c2</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--c3"><div class="chip" style="background: var(--c3)"></div><div><code>--c3</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--bdr"><div class="chip" style="background: var(--bdr)"></div><div><code>--bdr</code><div class="val"></div></div></div>
+  </div>
+  <h3>Parts</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--page"><div class="chip" style="background: var(--page)"></div><div><code>--page</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--canvas"><div class="chip" style="background: var(--canvas)"></div><div><code>--canvas</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--surface"><div class="chip" style="background: var(--surface)"></div><div><code>--surface</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--field"><div class="chip" style="background: var(--field)"></div><div><code>--field</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--hover"><div class="chip" style="background: var(--hover)"></div><div><code>--hover</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--ink"><div class="chip" style="background: var(--ink)"></div><div><code>--ink</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--ink-2"><div class="chip" style="background: var(--ink-2)"></div><div><code>--ink-2</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--ink-3"><div class="chip" style="background: var(--ink-3)"></div><div><code>--ink-3</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--line"><div class="chip" style="background: var(--line)"></div><div><code>--line</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--line-strong"><div class="chip" style="background: var(--line-strong)"></div><div><code>--line-strong</code><div class="val"></div></div></div>
+  </div>
+  <h3>Subscribe</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--blue"><div class="chip" style="background: var(--blue)"></div><div><code>--blue</code><div class="val"></div></div></div>
+    <div class="token-chip" data-token="--blue-deep"><div class="chip" style="background: var(--blue-deep)"></div><div><code>--blue-deep</code><div class="val"></div></div></div>
+  </div>
+</section>
+<section class="doc" id="typography">
+  <h2>Typography</h2>
+  <p>Three faces: sans for reading, mono for dates and labels, one italic serif for a single accent.</p>
+  <div>
+    <div class="type-row"><div class="meta"><code>.post-title</code>24px / 1.3, 500</div><div style="font: 500 24px/1.3 var(--sans)">Own your work</div></div>
+    <div class="type-row"><div class="meta"><code>h1, h3</code>15px, 500</div><div style="font: 500 15px/1.6 var(--sans)">Tactics Journal</div></div>
+    <div class="type-row"><div class="meta"><code>.body</code>15px / 1.6</div><div style="color: var(--c2)">I spot trends before they become popular.</div></div>
+    <div class="type-row"><div class="meta"><code>.sub, .desc</code>14px</div><div style="font-size: 14px; color: var(--c2)">A blog analyzing football tactics.</div></div>
+    <div class="type-row"><div class="meta"><code>.label</code>11.5px mono, uppercase, .08em</div><div style="font: 11.5px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--c3)">Writing</div></div>
+    <div class="type-row"><div class="meta"><code>.dt, .yr</code>11.5px mono</div><div style="font: 11.5px var(--mono); color: var(--c3)">Oct 21, 2025</div></div>
+    <div class="type-row"><div class="meta"><code>.accent</code>serif italic</div><div style="font-family: var(--serif); font-style: italic">for the web</div></div>
+  </div>
+</section>
+<section class="doc" id="motion">
+  <h2>Motion</h2>
+  <p>Every duration and easing in the parts reads from these variables. The scale is borrowed from transitions.dev.</p>
+  <div>
+    <div class="type-row"><div class="meta"><code>--duration-micro</code></div><div class="docs-note">80ms</div></div>
+    <div class="type-row"><div class="meta"><code>--duration-quick</code></div><div class="docs-note">150ms</div></div>
+    <div class="type-row"><div class="meta"><code>--duration-fast</code></div><div class="docs-note">250ms</div></div>
+    <div class="type-row"><div class="meta"><code>--duration-medium</code></div><div class="docs-note">350ms</div></div>
+    <div class="type-row"><div class="meta"><code>--duration-slow</code></div><div class="docs-note">400ms</div></div>
+    <div class="type-row"><div class="meta"><code>--duration-very-slow</code></div><div class="docs-note">500ms</div></div>
+    <div class="type-row"><div class="meta"><code>--ease-smooth-out</code></div><div class="docs-note">cubic-bezier(.22, 1, .36, 1)</div></div>
+    <div class="type-row"><div class="meta"><code>--ease-bounce</code></div><div class="docs-note">cubic-bezier(.34, 1.36, .64, 1)</div></div>
+  </div>
+  <p class="docs-gap">With reduced motion set on the device, every animation and transition stops and content rests in its finished state.</p>
+</section>
+<section class="doc" id="layout">
+  <h2>Layout</h2>
+  <p>Pages sit in <code>.wrap</code>, 680px wide with 64px between sections. The collection sits in <code>.shell</code>, 720px wide with a hairline down each side; put <code>.ui-body</code> on its <code>&lt;body&gt;</code>. Both tighten below 640px.</p>
+  <p class="classes"><code>.wrap</code><code>.shell</code><code>.col</code><code>.ui-body</code><code>.ui-head</code><code>.ui-title</code><code>.ui-lede</code><code>.ui-foot</code></p>
+</section>
+
+<!-- ============ LOADERS ============ -->
+<section class="doc" id="use-loaders">
+  <h2>Using a loader</h2>
+  <p>Name the variant and leave the rest to <code>ui.js</code>, which fills the element in. Loaders take the color of the text around them.</p>
+  <div class="ex" data-title="In a line of text">
+    <p class="sub"><span class="il-loader" data-variant="orbit" aria-label="Loading"></span> Loading older posts</p>
+  </div>
+  <div class="ex" data-title="Your own words">
+    <span class="tl-loader" data-variant="cascade">Reading the match report.</span>
+  </div>
+  <div class="ex" data-title="Where an image will be">
+    <span class="iml-loader" data-variant="tiles" aria-label="Loading image" style="--iml-size: 160px; --iml-radius: 6px"></span>
+  </div>
+  <h3>Size and speed</h3>
+  <p>Text loaders inherit their font size. Set <code>--il-size</code> and <code>--il-duration</code> on inline loaders, <code>--iml-size</code>, <code>--iml-radius</code> and <code>--iml-duration</code> on image loaders, and <code>--gl-text-duration</code> on or above text loaders. <code>data-paused="true"</code> holds a loader still.</p>
+  <div class="ex" data-title="Sizes">
+    <div class="loader-row">
+      <span class="il-loader" data-variant="vortex"></span>
+      <span class="il-loader" data-variant="vortex" style="--il-size: 28px"></span>
+      <span class="il-loader" data-variant="vortex" style="--il-size: 56px; --il-duration: 2s"></span>
+    </div>
+  </div>
+  <h3>From script</h3>
+  <p>After adding loaders to a page, call <code>ui.fill(element)</code>. For a page without the script, <code>ui.loader(kind, variant, text)</code> returns the finished markup to paste in; its kinds are <code>text</code>, <code>inline</code> and <code>image</code>.</p>
+  <div class="ex-code solo"><pre><code>list.innerHTML = '&lt;span class="tl-loader" data-variant="wave"&gt;Fetching posts&lt;/span&gt;';
+ui.fill(list);
+
+ui.loader("inline", "halo", "Loading");  // "&lt;span class=\"il-loader\" …"</code></pre></div>
+  <p class="classes"><code>.tl-loader</code><code>.il-loader</code><code>.iml-loader</code></p>
+</section>
+<section class="doc" id="text-loaders">
+  <h2>Text loaders</h2>
+  <p>Sixteen ways for a sentence to arrive. The words are yours; each loops while you wait. Copy takes the markup for one.</p>
+  <div class="ex" data-title="All sixteen" data-collapsed data-bg="bare">
+    <div class="gl-gallery">
+      <div class="gl-toolbar">
+        <p>MIT-licensed work by <a href="https://github.com/kasturikhanke/generative-loaders">Kasturi Khanke and contributors</a>.</p>
+        <div class="gl-controls">
+          <fieldset><legend>Animation speed</legend><button type="button" aria-pressed="false" data-gl-speed="0.75">0.75×</button><button type="button" aria-pressed="true" data-gl-speed="1">1×</button><button type="button" aria-pressed="false" data-gl-speed="1.5">1.5×</button></fieldset>
+          <button type="button" data-gl-pause aria-pressed="false">Pause</button>
+          <button type="button" data-gl-restart>Restart</button>
+        </div>
+      </div>
+      <div class="gl-collection">
+        <div class="gl-collection-head"><h3>Text loaders</h3><span>16</span></div>
+        <div class="gl-grid gl-grid--text">
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">01</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="decode">Thinking through the details.</span></span>
+            <h4>Decode</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">02</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="typewriter">Thinking through the details.</span></span>
+            <h4>Typewriter</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">03</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="skeleton">Thinking through the details.</span></span>
+            <h4>Skeleton</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">04</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="cascade">Thinking through the details.</span></span>
+            <h4>Cascade</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">05</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="focus">Thinking through the details.</span></span>
+            <h4>Focus</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">06</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="wipe">Thinking through the details.</span></span>
+            <h4>Wipe</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">07</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="flip">Thinking through the details.</span></span>
+            <h4>Flip</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">08</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="redact">Thinking through the details.</span></span>
+            <h4>Redact</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">09</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="line">Thinking through the details.</span></span>
+            <h4>Line by line</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">10</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="terminal">Thinking through the details.</span></span>
+            <h4>Terminal</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">11</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="wave">Thinking through the details.</span></span>
+            <h4>Wave</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">12</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="dissolve">Thinking through the details.</span></span>
+            <h4>Dissolve</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">13</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="slice">Thinking through the details.</span></span>
+            <h4>Slice</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">14</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="tracking">Thinking through the details.</span></span>
+            <h4>Tracking</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">15</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="coalesce">Thinking through the details.</span></span>
+            <h4>Coalesce</h4>
+          </article>
+          <article class="gl-card gl-card--text">
+            <span class="gl-card-n">16</span>
+            <span class="gl-demo gl-demo--text"><span class="tl-loader" data-variant="fragments">Thinking through the details.</span></span>
+            <h4>Fragments</h4>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="doc" id="inline-loaders">
+  <h2>Inline loaders</h2>
+  <p>Eighteen marks sized to sit in a line of text, shown large here.</p>
+  <div class="ex" data-title="All eighteen" data-collapsed data-bg="bare">
+    <div class="gl-gallery">
+      <div class="gl-toolbar">
+        <p>MIT-licensed work by <a href="https://github.com/kasturikhanke/generative-loaders">Kasturi Khanke and contributors</a>.</p>
+        <div class="gl-controls">
+          <fieldset><legend>Animation speed</legend><button type="button" aria-pressed="false" data-gl-speed="0.75">0.75×</button><button type="button" aria-pressed="true" data-gl-speed="1">1×</button><button type="button" aria-pressed="false" data-gl-speed="1.5">1.5×</button></fieldset>
+          <button type="button" data-gl-pause aria-pressed="false">Pause</button>
+          <button type="button" data-gl-restart>Restart</button>
+        </div>
+      </div>
+      <div class="gl-collection">
+        <div class="gl-collection-head"><h3>Inline loaders</h3><span>18</span></div>
+        <div class="gl-grid gl-grid--inline">
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">01</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="glyph" aria-label="Glyph"></span></span>
+            <h4>Glyph</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">02</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="matrix" aria-label="Matrix"></span></span>
+            <h4>Matrix</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">03</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="orbit" aria-label="Orbit"></span></span>
+            <h4>Orbit</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">04</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="ripple" aria-label="Ripple"></span></span>
+            <h4>Ripple</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">05</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="signal" aria-label="Signal"></span></span>
+            <h4>Signal</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">06</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="spark" aria-label="Spark"></span></span>
+            <h4>Spark</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">07</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="rotor" aria-label="Rotor"></span></span>
+            <h4>Rotor</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">08</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="pixel-drift" aria-label="Pixel drift"></span></span>
+            <h4>Pixel drift</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">09</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="chomp" aria-label="Chomp"></span></span>
+            <h4>Chomp</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">10</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="snake" aria-label="Snake"></span></span>
+            <h4>Snake</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">11</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="fold" aria-label="Fold"></span></span>
+            <h4>Fold</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">12</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="gravity" aria-label="Gravity"></span></span>
+            <h4>Gravity</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">13</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="domino" aria-label="Domino"></span></span>
+            <h4>Domino</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">14</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="aperture" aria-label="Aperture"></span></span>
+            <h4>Aperture</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">15</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="dot-pulse" aria-label="Dot pulse"></span></span>
+            <h4>Dot pulse</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">16</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="vortex" aria-label="Vortex"></span></span>
+            <h4>Vortex</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">17</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="halo" aria-label="Halo"></span></span>
+            <h4>Halo</h4>
+          </article>
+          <article class="gl-card gl-card--inline">
+            <span class="gl-card-n">18</span>
+            <span class="gl-demo gl-demo--inline"><span class="il-loader" data-variant="count-up" aria-label="Count up"></span></span>
+            <h4>Count up</h4>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="doc" id="image-loaders">
+  <h2>Image loaders</h2>
+  <p>Twelve placeholders for a picture that is on its way.</p>
+  <div class="ex" data-title="All twelve" data-collapsed data-bg="bare">
+    <div class="gl-gallery">
+      <div class="gl-toolbar">
+        <p>MIT-licensed work by <a href="https://github.com/kasturikhanke/generative-loaders">Kasturi Khanke and contributors</a>.</p>
+        <div class="gl-controls">
+          <fieldset><legend>Animation speed</legend><button type="button" aria-pressed="false" data-gl-speed="0.75">0.75×</button><button type="button" aria-pressed="true" data-gl-speed="1">1×</button><button type="button" aria-pressed="false" data-gl-speed="1.5">1.5×</button></fieldset>
+          <button type="button" data-gl-pause aria-pressed="false">Pause</button>
+          <button type="button" data-gl-restart>Restart</button>
+        </div>
+      </div>
+      <div class="gl-collection">
+        <div class="gl-collection-head"><h3>Image loaders</h3><span>12</span></div>
+        <div class="gl-grid gl-grid--image">
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">01</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="skeleton" aria-label="Skeleton"></span></span>
+            <h4>Skeleton</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">02</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="bands" aria-label="Bands"></span></span>
+            <h4>Bands</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">03</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="tiles" aria-label="Tiles"></span></span>
+            <h4>Tiles</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">04</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="scan" aria-label="Scan"></span></span>
+            <h4>Scan</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">05</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="pixel-grid" aria-label="Pixel grid"></span></span>
+            <h4>Pixel grid</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">06</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="resolution" aria-label="Resolution"></span></span>
+            <h4>Resolution</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">07</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="coalesce" aria-label="Coalesce"></span></span>
+            <h4>Coalesce</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">08</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="diffusion" aria-label="Diffusion"></span></span>
+            <h4>Diffusion</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">09</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="raster" aria-label="Raster"></span></span>
+            <h4>Raster</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">10</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="bloom" aria-label="Bloom"></span></span>
+            <h4>Bloom</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">11</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="focus" aria-label="Focus"></span></span>
+            <h4>Focus</h4>
+          </article>
+          <article class="gl-card gl-card--image">
+            <span class="gl-card-n">12</span>
+            <span class="gl-demo gl-demo--image"><span class="iml-loader" data-variant="shutter" aria-label="Shutter"></span></span>
+            <h4>Shutter</h4>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.gl-gallery</code><code>.gl-toolbar</code><code>.gl-controls</code><code>.gl-collection</code><code>.gl-grid</code><code>.gl-card</code></p>
+</section>
+<section class="doc" id="credit">
+  <h2>Credit</h2>
+  <p>The loaders are the work of Kasturi Khanke and the Generative Loaders contributors, released under the MIT License. kyleboas.com ports their React components to plain HTML and CSS, and this kit carries that port. If you copy them, keep the notice that sits above them in <code>ui.css</code>.</p>
+  <p><a href="https://github.com/kasturikhanke/generative-loaders">Generative Loaders on GitHub</a> · <a href="GENERATIVE_LOADERS_LICENSE.md">License</a></p>
+</section>
+
+<!-- ============ PAGES ============ -->
+<section class="doc" id="header">
+  <h2>Header</h2>
+  <p>A face, a name and a line that types itself. Separate the phrases with <code>|</code>.</p>
+  <div class="ex" data-title="Home">
+    <div class="wrap">
+      <header>
+        <img src="assets/avatar.png" alt="Kyle Boas" class="avatar">
+        <div>
+          <h1>Kyle Boas</h1>
+          <p class="sub">Currently <span class="tw" data-phrases="writing about football|building websites|creating agentic systems|analyzing football tactics"></span><span class="cur">|</span></p>
+        </div>
+      </header>
+    </div>
+  </div>
+  <div class="ex" data-title="Inner page">
+    <div class="wrap">
+      <header>
+        <a href="#" class="back">← Kyle Boas</a>
+      </header>
+    </div>
+  </div>
+  <p class="classes"><code>.avatar</code><code>.sub</code><code>.tw</code><code>.cur</code><code>.back</code></p>
+</section>
+<section class="doc" id="prose">
+  <h2>Prose</h2>
+  <p>Grey text, with links picked out in ink over a dotted rule.</p>
+  <div class="ex" data-title="Paragraphs">
+    <p class="body">Author of the <a href="#">Tactics Journal</a>, a blog analyzing football tactics. I spot trends before they become popular.</p>
+    <p class="body">When I'm not writing about football, I build things <span class="accent">for the web</span>.</p>
+  </div>
+  <p class="classes"><code>.body</code><code>.accent</code></p>
+</section>
+<section class="doc" id="timeline">
+  <h2>Project timeline</h2>
+  <p>A hairline with a dot per project. A dark dot with a ring means it is still active.</p>
+  <div class="ex" data-title="Projects">
+    <h2 class="label">Projects</h2>
+    <div class="tl">
+      <div class="tl-i">
+        <span class="dot active"></span>
+        <a href="#" class="tl-a">
+          <img src="assets/projects/syncd.png" alt="" class="tl-img">
+          <div>
+            <div class="tl-h"><h3>Syncd</h3><span class="yr">2026</span></div>
+            <p class="desc">Watch YouTube together in sync on any screen, with board games to play in the room.</p>
+          </div>
+        </a>
+      </div>
+      <div class="tl-i">
+        <span class="dot active"></span>
+        <a href="#" class="tl-a">
+          <img src="assets/projects/flightspoke.svg" alt="" class="tl-img">
+          <div>
+            <div class="tl-h"><h3>flightspoke</h3><span class="yr">2026</span></div>
+            <p class="desc">An airport's airline routes drawn as a hub and its spokes.</p>
+            <span class="stat"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 0</span>
+          </div>
+        </a>
+      </div>
+      <div class="tl-i">
+        <span class="dot"></span>
+        <a href="#" class="tl-a">
+          <img src="assets/avatar.png" alt="" class="tl-img">
+          <div>
+            <div class="tl-h"><h3>Kyle Boas</h3><span class="yr">2024</span></div>
+            <p class="desc">Personal website. A minimal portfolio and blog.</p>
+            <span class="stat"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 0</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.label</code><code>.tl</code><code>.tl-i</code><code>.dot</code><code>.dot.active</code><code>.tl-a</code><code>.tl-img</code><code>.tl-h</code><code>.yr</code><code>.desc</code><code>.stat</code></p>
+</section>
+<section class="doc" id="writing">
+  <h2>Writing list</h2>
+  <p>Title on the left, date on the right. On a phone the date drops below.</p>
+  <div class="ex" data-title="Recent posts">
+    <div class="wl">
+      <a href="#" class="wi"><span>CHATGPTactics</span><span class="dt">Nov 2, 2025</span></a>
+      <a href="#" class="wi"><span>Liverpool are losing second balls</span><span class="dt">Oct 28, 2025</span></a>
+      <a href="#" class="wi"><span>The Premier League is stale</span><span class="dt">Oct 21, 2025</span></a>
+    </div>
+    <a href="#" class="more-link">View all posts →</a>
+  </div>
+  <p class="classes"><code>.wl</code><code>.wi</code><code>.dt</code><code>.more-link</code></p>
+</section>
+<section class="doc" id="experience">
+  <h2>Experience</h2>
+  <p>A role, where it was, and when.</p>
+  <div class="ex" data-title="Roles">
+    <ul class="exp">
+      <li><div><h3>Author</h3><p class="sub">Tactics Journal</p></div><span class="dt">Jan 2023 – Present</span></li>
+      <li><div><h3>Founder and Editor</h3><p class="sub">IFATC Education Group</p></div><span class="dt">Jan 2018 – Aug 2022</span></li>
+    </ul>
+  </div>
+  <p class="classes"><code>.exp</code></p>
+</section>
+<section class="doc" id="links">
+  <h2>Dotted links</h2>
+  <p>The underline is a repeating gradient on the baseline, so hovering never shifts the layout.</p>
+  <div class="ex" data-title="Link row">
+    <div class="links">
+      <a href="#">Tactics Journal</a>
+      <a href="#">Bluesky</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">RSS</a>
+    </div>
+  </div>
+  <p class="classes"><code>.links</code></p>
+</section>
+<section class="doc" id="footer">
+  <h2>Footer</h2>
+  <p>A version badge and a name.</p>
+  <div class="ex" data-title="Footer">
+    <div class="wrap">
+      <footer>
+        <span class="badge">v1.0</span>
+        <span class="copy">Kyle Boas © 2026</span>
+      </footer>
+    </div>
+  </div>
+  <p class="classes"><code>.badge</code><code>.copy</code></p>
+</section>
+<section class="doc" id="post">
+  <h2>Post</h2>
+  <p>Prose in <code>.post-body</code> needs no classes of its own.</p>
+  <div class="ex" data-title="Article">
+    <article class="post">
+      <h1 class="post-title">Own your work</h1>
+      <time class="post-date" datetime="2025-01-15">January 15, 2025</time>
+      <div class="post-body">
+        <p>If you care about your work, make your own website and host your own blog on a <a href="#">domain you own</a>.</p>
+        <blockquote><p>Own your words and then link to it.</p></blockquote>
+        <p>Point the domain with one <code>CNAME</code> record:</p>
+        <pre><code>blog  CNAME  example.github.io</code></pre>
+      </div>
+    </article>
+  </div>
+  <p class="classes"><code>.post</code><code>.post-title</code><code>.post-date</code><code>.post-body</code></p>
+</section>
+<section class="doc" id="archive">
+  <h2>Archive</h2>
+  <p>Every post, grouped by year.</p>
+  <div class="ex" data-title="Archive">
+    <div class="archive-section">
+      <h1 class="archive-title">All Posts</h1>
+      <h2 class="label archive-year">2025</h2>
+      <div class="wl">
+        <a href="#" class="wi"><span>Free water</span><span class="dt">Oct 24, 2025</span></a>
+        <a href="#" class="wi"><span>Own your work</span><span class="dt">Jan 15, 2025</span></a>
+      </div>
+      <h2 class="label archive-year">2024</h2>
+      <div class="wl">
+        <a href="#" class="wi"><span>Writer's block remedy</span><span class="dt">Dec 18, 2024</span></a>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.archive-section</code><code>.archive-title</code><code>.archive-year</code></p>
+</section>
+<section class="doc" id="entrance">
+  <h2>Entrance</h2>
+  <p>Content lifts six pixels out of a blur as it scrolls into view. <code>data-s="1"</code> to <code>"6"</code> stagger it by 80ms steps. <code>ui.js</code> starts it, so use <code>.fade</code> only with the script.</p>
+  <div class="ex" data-title="Staggered">
+    <p class="body fade">Visible first,</p>
+    <p class="body fade" data-s="2">then the last six pixels</p>
+    <p class="body fade" data-s="4">lift out of a five-pixel blur.</p>
+  </div>
+  <p class="classes"><code>.fade</code><code>.fade.v</code></p>
+</section>
+
+<!-- ============ PARTS ============ -->
+<section class="doc" id="topnav">
+  <h2>Nav pill</h2>
+  <p>A face, a name and one action. Press Subscribe to open the sheet.</p>
+  <div class="ex" data-title="Nav pill with its sheet">
+    <nav class="topnav" aria-label="Site">
+      <a class="topnav-id" href="#">
+        <img class="topnav-face" src="assets/avatar.png" alt="" width="26" height="26">
+        <span class="topnav-name">Kyle Boas</span>
+      </a>
+      <div class="topnav-cta" data-newsletter-cta>
+        <a class="topnav-link topnav-link--nojs" href="#">Subscribe</a>
+        <button type="button" class="topnav-link topnav-link--js" data-newsletter-open aria-expanded="false">Subscribe</button>
+        <div class="newsletter-scrim" hidden></div>
+        <form class="newsletter-sheet" role="dialog" aria-label="Get the next note" aria-modal="true" hidden>
+          <span class="newsletter-sheet-handle" aria-hidden="true"></span>
+          <h2 class="newsletter-sheet-title">Get the next note</h2>
+          <p class="newsletter-sheet-copy">Occasional posts and experiments, sent only after you confirm by email.</p>
+          <div class="newsletter-sheet-row">
+            <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+            <button type="submit" class="newsletter-sheet-go">Subscribe</button>
+          </div>
+          <p class="newsletter-sheet-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </nav>
+  </div>
+  <p class="classes"><code>.topnav</code><code>.topnav-id</code><code>.topnav-face</code><code>.topnav-name</code><code>.topnav-cta</code><code>.topnav-link</code><code>.topnav-link--js</code><code>.topnav-link--nojs</code></p>
+</section>
+<section class="doc" id="newsletter">
+  <h2>Newsletter sheet</h2>
+  <p>Docked in the corner on a wide screen, across the bottom on a phone. The kit sends nothing: listen for <code>newsletter-submit</code>, call <code>preventDefault()</code>, send the address yourself, then call <code>done</code>.</p>
+  <div class="ex" data-title="Sheet" data-bg="sheet">
+    <form class="newsletter-sheet" role="dialog" aria-label="Get the next note">
+      <span class="newsletter-sheet-handle" aria-hidden="true"></span>
+      <h2 class="newsletter-sheet-title">Get the next note</h2>
+      <p class="newsletter-sheet-copy">Occasional posts and experiments, sent only after you confirm by email.</p>
+      <div class="newsletter-sheet-row">
+        <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+        <button type="submit" class="newsletter-sheet-go">Subscribe</button>
+      </div>
+      <p class="newsletter-sheet-status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="ex-code solo"><pre><code>document.addEventListener("newsletter-submit", async (event) =&gt; {
+  event.preventDefault();
+  const { email, done } = event.detail;
+  const ok = await sendToYourServer(email);
+  ok ? done("Check your inbox to confirm your subscription.", "success")
+     : done("We could not subscribe you right now. Please try again.", "error");
+});</code></pre></div>
+  <div class="ex" data-title="Results">
+    <p class="newsletter-sheet-status" data-state="success">Check your inbox to confirm your subscription.</p>
+    <p class="newsletter-sheet-status" data-state="error">Enter a valid email address.</p>
+  </div>
+  <p class="classes"><code>.newsletter-scrim</code><code>.newsletter-sheet</code><code>.newsletter-sheet-handle</code><code>.newsletter-sheet-title</code><code>.newsletter-sheet-copy</code><code>.newsletter-sheet-row</code><code>.newsletter-sheet-go</code><code>.newsletter-sheet-status</code></p>
+</section>
+<section class="doc" id="surface">
+  <h2>Specimen surface</h2>
+  <p>One thing on show: a baseline row of number, name and blurb, a stage, tabs along the bottom and tools that appear on hover. The tabs write <code>data-variant</code> on the <code>.stage</code>.</p>
+  <div class="ex" data-title="Three durations" data-collapsed>
+    <section class="spec">
+      <div class="spec-head"><span class="spec-n">05</span><h2>Three durations, two curves</h2><p class="spec-blurb">A drawer and a button press read as one hand because they share a scale.</p></div>
+      <div class="surface">
+        <div class="surface-actions">
+          <button type="button" class="ibtn" data-replay aria-label="Replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2v3.2H9.8"/></svg></button>
+          <button type="button" class="ibtn" data-copy aria-label="Copy the CSS"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.2A1.7 1.7 0 0 0 8.8 2H4.2A2.2 2.2 0 0 0 2 4.2v4.6c0 .8.5 1.4 1.2 1.7"/></svg><svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.2 12 13 4.6"/></svg></button>
+          <button type="button" class="ibtn" data-code aria-label="View the CSS"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 4.2 1.8 8l3.8 3.8"/><path d="M10.4 4.2 14.2 8l-3.8 3.8"/></svg></button>
+        </div>
+        <div class="surface-in">
+          <div class="stage motion-tokens-stage" data-variant="base">
+            <ul class="demo-track">
+              <li><span class="demo-track-l">fast · 120ms</span><span class="demo-rail"><span class="demo-pip" data-d="fast"></span></span></li>
+              <li><span class="demo-track-l">base · 200ms</span><span class="demo-rail"><span class="demo-pip" data-d="base"></span></span></li>
+              <li><span class="demo-track-l">slow · 280ms</span><span class="demo-rail"><span class="demo-pip" data-d="slow"></span></span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="spec-prov"><span class="proj">Notes app</span> <span class="sep">/</span> globals.css</p>
+        <div class="variants" role="radiogroup" aria-label="Variant">
+          <span class="variants-pill" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="true" data-variant="base">ease-out</button>
+          <button type="button" role="radio" aria-checked="false" data-variant="inout">ease-in-out</button>
+        </div>
+      </div>
+      <p class="spec-status" aria-live="polite"></p>
+      <pre class="spec-src"><code>:root{
+      --motion-fast:120ms;
+      --motion-base:200ms;
+      --motion-slow:280ms;
+    }</code></pre>
+    </section>
+  </div>
+  <p class="classes"><code>.spec</code><code>.spec-head</code><code>.spec-n</code><code>.spec-blurb</code><code>.surface</code><code>.surface-in</code><code>.stage</code><code>.spec-prov</code><code>.spec-status</code><code>.spec-src</code><code>.surface-actions</code><code>.ibtn</code><code>.variants</code><code>.variants-pill</code><code>.demo-track</code><code>.demo-rail</code><code>.demo-pip</code></p>
+</section>
+<section class="doc" id="code-dialog">
+  <h2>Code dialog</h2>
+  <p>Add one per page. The code button on any surface opens it with that surface's <code>.spec-src</code>; try it on the one above.</p>
+  <div class="ex" data-title="Dialog" data-collapsed>
+    <dialog class="code-dialog" aria-label="Code">
+      <div class="code-dialog-head">
+        <div>
+          <p class="code-dialog-t">Code</p>
+          <p class="code-dialog-path">Notes app / globals.css</p>
+        </div>
+        <div class="code-dialog-tools">
+          <button type="button" class="ibtn" data-dialog-copy aria-label="Copy this code"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.2A1.7 1.7 0 0 0 8.8 2H4.2A2.2 2.2 0 0 0 2 4.2v4.6c0 .8.5 1.4 1.2 1.7"/></svg><svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.2 12 13 4.6"/></svg></button>
+          <button type="button" class="ibtn" data-dialog-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+        </div>
+      </div>
+      <pre class="code-dialog-body"><code data-dialog-code></code></pre>
+      <p class="code-dialog-live" aria-live="polite"></p>
+    </dialog>
+    <p class="docs-note">Opens over the page.</p>
+  </div>
+  <p class="classes"><code>.code-dialog</code><code>.code-dialog-head</code><code>.code-dialog-t</code><code>.code-dialog-path</code><code>.code-dialog-tools</code><code>.code-dialog-body</code><code>.code-dialog-live</code></p>
+</section>
+<section class="doc" id="tool">
+  <h2>One-purpose tool</h2>
+  <p>One field, four states: empty, has value, copied, cleared. The label and hint carry the state, so nothing moves.</p>
+  <div class="ex" data-title="Plain text">
+    <form class="demo-tool" novalidate>
+      <label for="plain">Plain text</label>
+      <p class="demo-tool-hint" aria-live="polite">One job, stated once.</p>
+      <textarea id="plain" rows="3" placeholder="Paste anything…"></textarea>
+      <div class="demo-tool-btns">
+        <button type="submit" class="demo-tool-go"><span>Copy plain text</span></button>
+        <button type="button" class="demo-tool-clear">Clear</button>
+      </div>
+    </form>
+  </div>
+  <p class="classes"><code>.demo-tool</code><code>.demo-tool-hint</code><code>.demo-tool-btns</code><code>.demo-tool-go</code><code>.demo-tool-clear</code></p>
+</section>
+<section class="doc" id="check">
+  <h2>Drawn check</h2>
+  <p>The mark is clipped before it is rotated, so it draws from one end to the other. Teal by default; blue inside a <code>.drawn-check-stage</code> set to <code>checked</code>.</p>
+  <div class="ex" data-title="Teal">
+    <ul class="demo-checks">
+      <li><label><input type="checkbox" class="demo-check"> Re-read the second half</label></li>
+      <li><label><input type="checkbox" class="demo-check" checked> File the pressing note</label></li>
+    </ul>
+  </div>
+  <div class="ex" data-title="Blue">
+    <div class="drawn-check-stage" data-variant="checked">
+      <ul class="demo-checks">
+        <li><label><input type="checkbox" class="demo-check" checked> Ask about the left side</label></li>
+      </ul>
+    </div>
+  </div>
+  <p class="classes"><code>.demo-checks</code><code>.demo-check</code><code>.drawn-check-stage</code></p>
+</section>
+
+<footer class="docs-foot" id="license">
+  <h2>MIT License</h2>
+  <p>This kit is free to use under the MIT License. <a href="https://github.com/kyleboas/ui/tree/main/kyleboas">Source on GitHub</a>.</p>
+  <p>The loaders are not mine: they come from <a href="https://github.com/kasturikhanke/generative-loaders">Generative Loaders</a>, Copyright (c) 2026 Kasturi Khanke and Generative Loaders contributors, under the <a href="GENERATIVE_LOADERS_LICENSE.md">same license</a>. Keep that notice when you copy them.</p>
+  <p>Copyright (c) 2026 Kyle Boas</p>
+  <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+  <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+  <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>

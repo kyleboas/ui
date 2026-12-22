@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Board — UI Kit</title>
+  <meta name="description" content="The Tactics Journal Board editor: toolbars, panels, sheets and a pitch you can draw on.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Board UI Kit">
+  <meta property="og:description" content="The Tactics Journal Board editor: toolbars, panels, sheets and a pitch you can draw on.">
+  <meta property="og:url" content="https://ui.kyleboas.com/board/">
+  <meta property="og:image" content="https://ui.kyleboas.com/board/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Board UI Kit, beside its example page">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try { var t = localStorage.getItem("board-theme"); } catch (e) {} document.documentElement.dataset.themeResolved = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";</script>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js"></script>
+  <script src="ui.js"></script>
+</head>
+<body>
+
+<header class="docs-top">
+  <button class="docs-menu" aria-label="Menu">☰</button>
+  <span class="brand"><img src="assets/icon.svg" alt="">Board</span><span class="version">UI Kit</span>
+  <span class="spacer"></span>
+  <a href="example.html">Example</a>
+  <a href="ui.css" download>ui.css</a>
+  <a href="ui.js" download>ui.js</a>
+  <select class="docs-theme" data-theme-select aria-label="Theme">
+    <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+  </select>
+</header>
+
+<div class="docs">
+<nav class="docs-side">
+  <input class="docs-search" type="search" placeholder="Search" aria-label="Search components">
+  <h6>Getting started</h6>
+  <a href="#install">Install</a>
+  <a href="#principles">Principles</a>
+  <h6>Foundations</h6>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#motion">Motion</a>
+  <h6>The board</h6>
+  <a href="#pitch">Pitch and pieces</a>
+  <a href="#order">Order and piece actions</a>
+  <a href="#floating">Floating notes</a>
+  <h6>Tools</h6>
+  <a href="#action-row">Action row</a>
+  <a href="#toolbar">Tool rail and rooms</a>
+  <a href="#shelf">Shapes shelf</a>
+  <a href="#options">Options tray</a>
+  <a href="#styles">Styles panel</a>
+  <a href="#quick-settings">Settings panel</a>
+  <h6>Controls</h6>
+  <a href="#button">Buttons</a>
+  <a href="#segments">Segments</a>
+  <a href="#swatches">Colour swatches</a>
+  <a href="#inputs">Switch and stepper</a>
+  <h6>Over the board</h6>
+  <a href="#menus">Menus</a>
+  <a href="#share">Share sheet</a>
+  <a href="#settings">Settings sheet</a>
+  <a href="#form">Match form</a>
+  <a href="#choices">Choice cards and pitch picker</a>
+  <a href="#dialog">Dialog</a>
+  <a href="#toast">Toast and banner</a>
+  <h6>Lists</h6>
+  <a href="#boards">Boards list</a>
+  <h6>About</h6>
+  <a href="#license">License</a>
+</nav>
+
+<main class="docs-main">
+<div class="docs-intro" id="install">
+  <h1>Board UI Kit</h1>
+  <p>The look of the <a href="https://board.tacticsjournal.com/">Tactics Journal Board</a> editor: tools, panels, sheets and a pitch drawn as SVG. Class names and values come from the app.</p>
+  <pre><code>&lt;link rel="stylesheet" href="ui.css"&gt;
+&lt;script src="ui.js"&gt;&lt;/script&gt;</code></pre>
+  <p style="font-size:15px;margin-top:14px"><code>ui.js</code> is needed for dark mode, the wide layout, sheets and the working board. Without it you get the light theme and the phone layout.</p>
+</div>
+
+<section class="doc" id="principles">
+  <h2>Principles</h2>
+  <p>Why the board looks the way it does.</p>
+  <p><b>One accent.</b> Blue marks what you can press or what is on. Everything else is white and grey, so the only strong colours on screen are the ones on the pitch.</p>
+  <p><b>Pictures before words.</b> A cell shows the thing it places. Words are kept for names and settings.</p>
+  <p><b>The same parts everywhere.</b> A phone stacks board, panel and rooms. A wide window stands the same parts beside the board.</p>
+</section>
+
+<section class="doc" id="colors">
+  <h2>Colors</h2>
+  <p>White and system grey, one blue. The values below follow the theme you are in.</p>
+  <h3>Surfaces and ink</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--bg"><div class="chip" style="background:var(--bg)"></div><div><code>--bg</code><div class="val"></div>Page</div></div>
+    <div class="token-chip" data-token="--bar"><div class="chip" style="background:var(--bar)"></div><div><code>--bar</code><div class="val"></div>Bars</div></div>
+    <div class="token-chip" data-token="--panel"><div class="chip" style="background:var(--panel)"></div><div><code>--panel</code><div class="val"></div>Panels</div></div>
+    <div class="token-chip" data-token="--card"><div class="chip" style="background:var(--card)"></div><div><code>--card</code><div class="val"></div>Active cells, menus</div></div>
+    <div class="token-chip" data-token="--track"><div class="chip" style="background:var(--track)"></div><div><code>--track</code><div class="val"></div>Segment well</div></div>
+    <div class="token-chip" data-token="--line"><div class="chip" style="background:var(--line)"></div><div><code>--line</code><div class="val"></div>Hairlines</div></div>
+    <div class="token-chip" data-token="--ink"><div class="chip" style="background:var(--ink)"></div><div><code>--ink</code><div class="val"></div>Text</div></div>
+    <div class="token-chip" data-token="--ink-soft"><div class="chip" style="background:var(--ink-soft)"></div><div><code>--ink-soft</code><div class="val"></div>Quiet text</div></div>
+  </div>
+  <h3>Marks</h3>
+  <div class="swatch-grid">
+    <div class="token-chip" data-token="--action"><div class="chip" style="background:var(--action)"></div><div><code>--action</code><div class="val"></div>The accent</div></div>
+    <div class="token-chip" data-token="--grip"><div class="chip" style="background:var(--grip)"></div><div><code>--grip</code><div class="val"></div>Filled controls</div></div>
+    <div class="token-chip" data-token="--pill"><div class="chip" style="background:var(--pill)"></div><div><code>--pill</code><div class="val"></div>Switch, off</div></div>
+    <div class="token-chip" data-token="--blue"><div class="chip" style="background:var(--blue)"></div><div><code>--blue</code><div class="val"></div>Selection on the board</div></div>
+  </div>
+  <h3>Kit colours</h3>
+  <p>The colours a player, arrow or zone can take. They do not change with the theme, because the pitch does not.</p>
+  <div class="ex" data-collapsed>
+    <span class="swRow" role="group" aria-label="Colour">
+      <button class="sw active" type="button" aria-label="Red" data-value="#e02020" style="background:#e02020"></button>
+      <button class="sw" type="button" aria-label="Navy" data-value="#1e2f6f" style="background:#1e2f6f"></button>
+      <button class="sw" type="button" aria-label="Blue" data-value="#3b82f6" style="background:#3b82f6"></button>
+      <button class="sw" type="button" aria-label="Purple" data-value="#7c3aed" style="background:#7c3aed"></button>
+      <button class="sw" type="button" aria-label="Green" data-value="#16a34a" style="background:#16a34a"></button>
+      <button class="sw" type="button" aria-label="Yellow" data-value="#facc15" style="background:#facc15"></button>
+      <button class="sw" type="button" aria-label="White" data-value="#ffffff" style="background:#ffffff"></button>
+      <button class="sw" type="button" aria-label="Black" data-value="#111111" style="background:#111111"></button>
+    </span>
+  </div>
+</section>
+
+<section class="doc" id="typography">
+  <h2>Typography</h2>
+  <p>The platform font, small and tight. No font files.</p>
+  <div>
+    <div class="type-row"><div class="meta"><code>.setTitle</code>22px / 700</div><div style="font-size:22px;font-weight:700;letter-spacing:-.03em">Settings</div></div>
+    <div class="type-row"><div class="meta"><code>.setItem</code>15px</div><div style="font-size:15px;letter-spacing:-.01em">Match details</div></div>
+    <div class="type-row"><div class="meta"><code>button</code>13px</div><div style="font-size:13px">Add board</div></div>
+    <div class="type-row"><div class="meta"><code>.hint</code>12px</div><div style="font-size:12px;color:var(--ink-soft)">Tap the board to place a cone.</div></div>
+    <div class="type-row"><div class="meta"><code>.mLabel</code>11px / 700</div><div class="mLabel">Home</div></div>
+  </div>
+</section>
+
+<section class="doc" id="motion">
+  <h2>Motion</h2>
+  <p>Short, and never over 300ms for anything you use while drawing.</p>
+  <p><code>--ease-out</code> for things that arrive, <code>--ease-drawer</code> for things that slide along an edge. Presses scale to 0.94. Panels, sheets and toasts take <code>--dur-push</code> 220ms, <code>--dur-sheet</code> 300ms and <code>--toast-open</code> 350ms. Reduced motion keeps the fades and drops the panel, readout and toast movement.</p>
+</section>
+
+<section class="doc" id="pitch">
+  <h2>Pitch and pieces</h2>
+  <p>The app draws on a canvas. The kit draws the same objects as SVG, on a board 800 by 618 units, so sizes match the app’s.</p>
+  <div class="ex" data-title="Try it: drag a player, or drag the ends of an arrow" data-collapsed>
+    <div data-editor class="demo-board">
+      <svg class="scene" viewBox="0 0 800 618" data-edit role="application" aria-label="A full pitch with two teams">
+        <image class="ground" href="assets/pitch.svg" width="800" height="618"/>
+        <g class="objs">
+          <g class="obj" data-type="box" data-shape="rect" data-x="585" data-y="104" data-w="150" data-h="124" style="--c:#fde047" transform="translate(585 104)"><rect x="-75" y="-62" width="150" height="124"/></g>
+          <g class="obj" data-type="text" data-x="585" data-y="30" style="--c:#111111" transform="translate(585 30)"><text class="label">Overload</text></g>
+          <g class="obj" data-type="arrow" data-from="364,187" data-to="480,136" data-dash="dashed" style="--c:#111111"><path class="shaft" d="M364 187L469.7 140.5" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/><path class="head" d="M480 136L470.7 149.6Q469.7 140.5 463.7 133.7Z"/></g>
+          <g class="obj" data-type="arrow" data-from="512,120" data-to="640,92" data-mid="572,82" data-dash="solid" style="--c:#111111"><path class="shaft" d="M512 120Q568 58 629.9 87.2" stroke-width="4.5"/><path class="head" d="M640 92L623.6 93.9Q629.9 87.2 631 78.2Z"/></g>
+          <g class="obj" data-type="arrow" data-from="552,298" data-to="640,206" data-mid="606,266" data-dash="dotted" style="--c:#e02020"><path class="shaft" d="M552 298Q616 280 636.5 216.7" stroke-width="8.1" stroke-dasharray=".001 17"/><path class="head" d="M640 206L643.9 222Q636.5 216.7 627.4 216.6Z"/></g>
+          <g class="obj" data-type="player" data-x="48" data-y="309" style="--c:#16a34a" transform="translate(48 309)"><circle r="13"/><text class="no" y="5">1</text><text class="name" y="36">Tarn</text></g>
+<g class="obj" data-type="player" data-x="186" data-y="112" style="--c:#e02020" transform="translate(186 112)"><circle r="13"/><text class="no" y="5">2</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="168" data-y="236" style="--c:#e02020" transform="translate(168 236)"><circle r="13"/><text class="no" y="5">4</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="168" data-y="382" style="--c:#e02020" transform="translate(168 382)"><circle r="13"/><text class="no" y="5">5</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="186" data-y="506" style="--c:#e02020" transform="translate(186 506)"><circle r="13"/><text class="no" y="5">3</text><text class="name" y="36"></text></g>
+
+          <g class="obj" data-type="player" data-x="322" data-y="204" style="--c:#e02020" transform="translate(322 204)"><circle r="13"/><text class="no" y="5">8</text><text class="name" y="36">Marlow</text></g>
+<g class="obj" data-type="player" data-x="300" data-y="326" style="--c:#e02020" transform="translate(300 326)"><circle r="13"/><text class="no" y="5">6</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="336" data-y="436" style="--c:#e02020" transform="translate(336 436)"><circle r="13"/><text class="no" y="5">10</text><text class="name" y="36"></text></g>
+
+          <g class="obj" data-type="player" data-x="498" data-y="128" data-picked style="--c:#e02020" transform="translate(498 128)"><circle r="13"/><text class="no" y="5">7</text><text class="name" y="36">Finch</text></g>
+<g class="obj" data-type="player" data-x="534" data-y="309" style="--c:#e02020" transform="translate(534 309)"><circle r="13"/><text class="no" y="5">9</text><text class="name" y="36">Quill</text></g>
+<g class="obj" data-type="player" data-x="500" data-y="492" style="--c:#e02020" transform="translate(500 492)"><circle r="13"/><text class="no" y="5">11</text><text class="name" y="36"></text></g>
+
+          <g class="obj" data-type="player" data-x="752" data-y="309" style="--c:#facc15;--no:#111111" transform="translate(752 309)"><circle r="13"/><text class="no" y="5">1</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="640" data-y="150" style="--c:#1e2f6f" transform="translate(640 150)"><circle r="13"/><text class="no" y="5">3</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="668" data-y="284" style="--c:#1e2f6f" transform="translate(668 284)"><circle r="13"/><text class="no" y="5">5</text><text class="name" y="36">Sorrel</text></g>
+<g class="obj" data-type="player" data-x="652" data-y="362" style="--c:#1e2f6f" transform="translate(652 362)"><circle r="13"/><text class="no" y="5">4</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="628" data-y="486" style="--c:#1e2f6f" transform="translate(628 486)"><circle r="13"/><text class="no" y="5">2</text><text class="name" y="36"></text></g>
+
+          <g class="obj" data-type="player" data-x="566" data-y="206" style="--c:#1e2f6f" transform="translate(566 206)"><circle r="13"/><text class="no" y="5">6</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="572" data-y="408" style="--c:#1e2f6f" transform="translate(572 408)"><circle r="13"/><text class="no" y="5">8</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="430" data-y="178" style="--c:#1e2f6f" transform="translate(430 178)"><circle r="13"/><text class="no" y="5">11</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="436" data-y="309" style="--c:#1e2f6f" transform="translate(436 309)"><circle r="13"/><text class="no" y="5">10</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="430" data-y="452" style="--c:#1e2f6f" transform="translate(430 452)"><circle r="13"/><text class="no" y="5">7</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="250" data-y="270" style="--c:#1e2f6f" transform="translate(250 270)"><circle r="13"/><text class="no" y="5">9</text><text class="name" y="36"></text></g>
+
+          <g class="obj" data-type="ball" data-x="350" data-y="193" transform="translate(350 193)"><image href="assets/ball.svg" x="-9" y="-9" width="18" height="18"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p class="classes"><code>.scene</code><code>.ground</code><code>.objs</code><code>.obj</code><code>data-edit</code></p>
+  <h3>Pieces</h3>
+  <div class="ex" data-bg="onpitch" data-collapsed>
+    <svg class="scene" viewBox="0 0 800 130" role="img" aria-label="A player, a keeper, three arrows, two zones, a label and the equipment">
+      <g class="obj" data-type="player" data-x="50" data-y="50" style="--c:#e02020" transform="translate(50 50)"><circle r="13"/><text class="no" y="5">9</text><text class="name" y="36">Quill</text></g>
+<g class="obj" data-type="player" data-x="140" data-y="50" style="--c:#facc15;--no:#111111" transform="translate(140 50)"><circle r="13"/><text class="no" y="5">1</text><text class="name" y="36">Keeper</text></g>
+
+      <g class="obj" data-type="arrow" data-from="200,30" data-to="310,30" data-dash="solid" style="--c:#111111"><path class="shaft" d="M200 30L298.8 30" stroke-width="4.5"/><path class="head" d="M310 30L296 38.7Q298.8 30 296 21.3Z"/></g><g class="obj" data-type="arrow" data-from="200,60" data-to="310,60" data-dash="dashed" style="--c:#1e2f6f"><path class="shaft" d="M200 60L298.8 60" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/><path class="head" d="M310 60L296 68.7Q298.8 60 296 51.3Z"/></g><g class="obj" data-type="arrow" data-from="200,90" data-to="310,90" data-dash="dotted" style="--c:#e02020"><path class="shaft" d="M200 90L298.8 90" stroke-width="8.1" stroke-dasharray=".001 17"/><path class="head" d="M310 90L296 98.7Q298.8 90 296 81.3Z"/></g>
+      <g class="obj" data-type="box" transform="translate(395 58)" style="--c:#fde047"><rect x="-50" y="-36" width="100" height="72"/></g>
+      <g class="obj" data-type="box" transform="translate(515 58)" style="--c:#3b82f6"><rect class="outline" x="-46" y="-34" width="92" height="68"/></g>
+      <g class="obj" data-type="text" transform="translate(620 66)"><text class="label">Press</text></g>
+      <image href="assets/ball.svg" x="680" y="50" width="18" height="18"/>
+      <image href="assets/cone.svg" x="708" y="50" width="28" height="18"/>
+      <image href="assets/goal.svg" x="742" y="40" width="56" height="30"/>
+    </svg>
+  </div>
+  <p>Set a piece’s colour with <code>--c</code>, and a light kit’s number with <code>--no:#111111</code>. <code>ui.arrow({ from, to, mid, dash, width, head })</code> returns the paths for an arrow.</p>
+  <h3>Picked</h3>
+  <div class="ex" data-bg="onpitch" data-collapsed>
+    <svg class="scene" viewBox="0 0 400 110" style="max-width:400px" role="img" aria-label="A picked player and a picked zone">
+      <g class="obj" data-type="player" transform="translate(70 45)"><circle r="13"/><text class="no" y="5">7</text><text class="name" y="36">Finch</text><rect class="selRect" x="-28" y="-21" width="56" height="66"/></g>
+      <g class="obj" data-type="box" transform="translate(250 54)" style="--c:#ef4444"><rect x="-70" y="-36" width="140" height="72"/><g class="selBox"><rect class="selRect" x="-75" y="-41" width="150" height="82"/><circle class="handle" cx="-70" cy="-36" r="6"/><circle class="handle" cx="70" cy="-36" r="6"/><circle class="handle" cx="70" cy="36" r="6"/><circle class="handle" cx="-70" cy="36" r="6"/></g></g>
+    </svg>
+  </div>
+  <p class="classes"><code>data-type="player | arrow | box | text"</code><code>.no</code><code>.name</code><code>.label</code><code>.outline</code><code>.selRect</code><code>.handle</code></p>
+</section>
+
+<section class="doc" id="order">
+  <h2>Order and piece actions</h2>
+  <p>What you can do to the piece you picked. Floats at the right of the board on a phone, sits in the bar on a wide window. The app has no layers list: a piece is moved to the front or the back.</p>
+  <div class="ex" data-collapsed>
+    <div class="demo-row">
+      <div class="fabCol" data-when="any">
+        <div class="fabPair">
+          <button class="fab" type="button" aria-label="Bring to front" title="Bring to front" data-act="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M4 20h3M10.5 20h3M17 20h3" stroke-dasharray="2.5 3"/></svg></button>
+          <button class="fab" type="button" aria-label="Send to back" title="Send to back" data-act="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h3M10.5 4h3M17 4h3" stroke-dasharray="2.5 3"/><path d="M12 9v11"/><path d="M8 16l4 4 4-4"/></svg></button>
+        </div>
+        <button class="fab" type="button" aria-label="Reverse" title="Reverse" data-act="flip" data-when="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 5.4v13.2L3.6 12z" fill="currentColor" stroke="none"/><path d="M13.7 5.4v13.2L20.4 12z"/></svg></button>
+        <button class="fab" type="button" aria-label="Turn" title="Turn" data-act="rotate" data-when="box cone goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.6 7.4A7 7 0 1 1 13.2 5.2"/><path d="M12.4 2.7l4.2 2.5-4.2 2.5z" fill="currentColor" stroke="none"/></svg></button>
+        <button class="fab" type="button" aria-label="Duplicate" title="Duplicate" data-act="dup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2.2"/><rect x="9" y="9" width="11" height="11" rx="2.2" fill="var(--fab-bg)"/><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M14.5 12.2v4.6M12.2 14.5h4.6"/></svg></button>
+        <button class="fab muted" type="button" aria-label="Delete" title="Delete" data-act="delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5.4A1.4 1.4 0 0 1 10.9 4h2.2a1.4 1.4 0 0 1 1.4 1.4V7"/><path d="M7 7.6l.7 11.1A1.6 1.6 0 0 0 9.3 20.2h5.4a1.6 1.6 0 0 0 1.6-1.5l.7-11.1"/><path d="M10.6 11v5.4M13.4 11v5.4"/></svg></button>
+      </div>
+      <button class="fab active" type="button" aria-label="Turn, on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.6 7.4A7 7 0 1 1 13.2 5.2"/><path d="M12.4 2.7l4.2 2.5-4.2 2.5z" fill="currentColor" stroke="none"/></svg></button>
+    </div>
+  </div>
+  <p class="classes"><code>.fabCol</code><code>.fabPair</code><code>.fab</code><code>.fab.muted</code><code>.fab.active</code></p>
+</section>
+
+<section class="doc" id="floating">
+  <h2>Floating notes</h2>
+  <p>Said on the board itself, and gone when they no longer apply.</p>
+  <div class="ex" data-bg="surface" data-collapsed>
+    <div class="demo-row">
+      <span class="angleReadout is-up">45°</span>
+      <button class="backBtn" type="button">Back to boards</button>
+      <span class="textEdit" contenteditable="true" role="textbox" aria-label="Label">Overload</span>
+    </div>
+  </div>
+  <p class="classes"><code>.angleReadout.is-up</code><code>.backBtn</code><code>.textEdit</code></p>
+</section>
+
+<section class="doc" id="action-row">
+  <h2>Action row</h2>
+  <p>The icons across the top. A wider gap marks where the kind of action changes.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <nav class="actionRow" aria-label="Board actions">
+      <button class="iconBtn active" type="button" aria-label="Snap to grid" aria-pressed="true" title="Snap to grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(1,-1) translate(0,-24)"><path d="M4 13v-8a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v8a2 2 0 0 0 6 0v-8a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v8a8 8 0 0 1-16 0"/><path d="M4 8h5M15 8h4"/></g></svg></button>
+      <button class="iconBtn" type="button" aria-label="Share" title="Share and export" data-open="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M8 9H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></button>
+      <button class="iconBtn barGap" type="button" aria-label="Undo" title="Undo" data-act="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7L4 11l4 4"/><path d="M4 11h9a6 6 0 0 1 6 6v1"/></svg></button>
+      <button class="iconBtn" type="button" aria-label="Redo" title="Redo" data-act="redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7l4 4-4 4"/><path d="M20 11h-9a6 6 0 0 0-6 6v1"/></svg></button>
+      <button class="iconBtn barGap" type="button" aria-label="Boards" title="Boards in this project" data-open="#boards"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 4.5l-8 4.5l-8-4.5zM4 12l8 4.5l8-4.5M4 16.5L12 21l8-4.5"/></svg></button>
+      <button class="iconBtn" type="button" aria-label="More" title="More" aria-haspopup="menu" aria-expanded="false" data-menu="#barMenu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0"/></svg></button>
+      <div class="barMenu" id="barMenu" hidden>
+        <button type="button" data-open="#newBoard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg>New board</button>
+        <button type="button" data-open="#match"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9-2v2m0 3v1m0 3v1m0 3v1M7 3v2m10-2v2"/><path d="M15 10.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-3 0M6 9h1.5a1.5 1.5 0 0 1 0 3H7h.5a1.5 1.5 0 0 1 0 3H6"/></g></svg>Match details</button>
+        <button type="button" data-open="#settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></svg>Settings</button>
+      </div>
+    </nav>
+  </div>
+  <p class="classes"><code>.actionRow</code><code>.iconBtn</code><code>.iconBtn.active</code><code>.barGap</code></p>
+</section>
+
+<section class="doc" id="toolbar">
+  <h2>Tool rail and rooms</h2>
+  <p>The same choice twice: tools down the left of a wide window, rooms along the bottom of a phone.</p>
+  <div class="ex" data-title="Rail" data-collapsed>
+    <div class="deskMode">
+      <nav class="toolbar" aria-label="Tools">
+        <button class="railBtn active" type="button" title="Players" aria-label="Players" aria-pressed="true" data-tool="players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.4"/></svg></button>
+        <button class="railBtn" type="button" title="Arrows" aria-label="Arrows" aria-pressed="false" data-tool="arrows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.4C7.6 8.6 13.2 6 19.4 6"/><path d="M15 4.8L19.6 6l-1.2 4.6"/></svg></button>
+        <button class="railBtn" type="button" title="Zones" aria-label="Zones" aria-pressed="false" data-tool="zones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.6" width="16" height="12.8" rx="1.8" stroke-dasharray="3 2.6"/></svg></button>
+        <button class="railBtn" type="button" title="Equipment" aria-label="Equipment" aria-pressed="false" data-tool="equipment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4l5.6 13.2H6.4z"/><path d="M4.2 19.8h15.6"/></svg></button>
+        <button class="railBtn railFoot" type="button" title="Settings" aria-label="Settings" data-open="#settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.7 4.6L4 16l-1 3 3-1 4.9-4.8a4 4 0 0 0 4.6-5.7l-2.7 2.7-2.5-.5-.5-2.5z"/></svg></button>
+      </nav>
+    </div>
+  </div>
+  <div class="ex" data-title="Rooms" data-bg="phone" data-collapsed>
+    <nav class="toolbar" aria-label="Rooms">
+      <button type="button"><span class="tlabel">Settings</span></button>
+      <button type="button" class="active"><span class="tlabel">Shapes</span></button>
+      <button type="button"><span class="tlabel">Text</span></button>
+      <button type="button" disabled><span class="tlabel">Styles</span></button>
+    </nav>
+  </div>
+  <p class="classes"><code>.toolbar</code><code>.railBtn</code><code>.railBtn.active</code><code>.railFoot</code><code>.tlabel</code><code>.deskMode</code></p>
+</section>
+
+<section class="doc" id="shelf">
+  <h2>Shapes shelf</h2>
+  <p>Everything you can place, drawn as it will look. Two rows that scroll sideways on a phone; three columns inside <code>.deskMode</code>.</p>
+  <div class="ex" data-title="Phone" data-bg="phone" data-collapsed>
+    <div class="shelf" data-panel="shapes">
+      <div class="shelfScroll"><div class="shelfTrack">
+        <section class="shelfSec" data-sec="players">
+          <div class="shelfHead"><span class="shelfName">Players</span></div>
+          <div class="shelfGrid" data-cat="players">
+            <button class="cell cellTeam" type="button" title="Harbour (home)" data-open="#match"><span class="cellTeamInner"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#e02020" stroke="#0b0b0e" stroke-width="3.8"/></svg><span class="cellCode">HAR</span></span></button>
+            <button class="cell cellTeam" type="button" title="Upland (away)" data-open="#match"><span class="cellTeamInner"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="3.8"/></svg><span class="cellCode">UPL</span></span></button>
+            <button class="cell" type="button" title="Home player" data-place="player" data-c="#e02020"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#e02020" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+            <button class="cell" type="button" title="Away player" data-place="player" data-c="#1e2f6f"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+            <button class="cell" type="button" title="Home keeper" data-place="player" data-c="#16a34a"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#16a34a" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+            <button class="cell" type="button" title="Away keeper" data-place="player" data-c="#facc15"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#facc15" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+          </div>
+        </section>
+        <div class="shelfSecRule"></div>
+        <section class="shelfSec" data-sec="arrows">
+          <div class="shelfHead"><span class="shelfName">Arrows</span></div>
+          <div class="shelfGrid" data-cat="arrows">
+            <button class="cell" type="button" title="Solid arrow" data-place="arrow" data-dash="solid"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+            <button class="cell" type="button" title="Solid line" data-place="arrow" data-dash="solid" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="4.5"/></svg></button>
+            <button class="cell" type="button" title="Dashed arrow" data-place="arrow" data-dash="dashed"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+            <button class="cell" type="button" title="Dashed line" data-place="arrow" data-dash="dashed" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/></svg></button>
+            <button class="cell" type="button" title="Dotted arrow" data-place="arrow" data-dash="dotted"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="8.1" stroke-dasharray=".001 17"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+            <button class="cell" type="button" title="Dotted line" data-place="arrow" data-dash="dotted" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="8.1" stroke-dasharray=".001 17"/></svg></button>
+          </div>
+        </section>
+        <div class="shelfSecRule"></div>
+        <section class="shelfSec" data-sec="zones">
+          <div class="shelfHead"><span class="shelfName">Zones</span></div>
+          <div class="shelfGrid" data-cat="zones">
+            <button class="cell" type="button" title="Box" data-place="box" data-shape="rect" data-c="#9ca3af"><svg viewBox="0 0 34 34"><rect x="4" y="10" width="26" height="15" rx="1" fill="#9ca3af" opacity=".45"/></svg></button>
+            <button class="cell" type="button" title="Circle" data-place="box" data-shape="ellipse" data-c="#fde047"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="10" fill="#fde047" opacity=".6"/></svg></button>
+            <button class="cell" type="button" title="Triangle" data-place="box" data-shape="triangle" data-c="#ef4444"><svg viewBox="0 0 34 34"><polygon points="17,8 30,25 4,25" fill="#ef4444" opacity=".45"/></svg></button>
+            <button class="cell" type="button" title="Outline" data-place="box" data-shape="outline" data-c="#3b82f6"><svg viewBox="0 0 34 34"><rect x="5" y="11" width="24" height="13" fill="none" stroke="#3b82f6" stroke-width="3"/></svg></button>
+          </div>
+        </section>
+        <div class="shelfSecRule"></div>
+        <section class="shelfSec" data-sec="equipment">
+          <div class="shelfHead"><span class="shelfName">Equipment</span></div>
+          <div class="shelfGrid" data-cat="equipment">
+            <button class="cell" type="button" title="Ball" data-place="ball" data-art="assets/ball.svg" data-w="18" data-h="18"><img src="assets/ball.svg" alt="" width="24" height="24"></button>
+            <button class="cell" type="button" title="Cone" data-place="cone" data-art="assets/cone.svg" data-w="28" data-h="18"><img src="assets/cone.svg" alt="" width="26" height="17"></button>
+            <button class="cell" type="button" title="Goal" data-place="goal" data-art="assets/goal.svg" data-w="64" data-h="34"><img src="assets/goal.svg" alt="" width="30" height="16"></button>
+            <button class="cell" type="button" title="Label" data-place="text"><span class="cellLetter" style="font-size:18px;color:inherit">A</span></button>
+          </div>
+        </section>
+      </div></div>
+      <div class="shelfRail">
+        <div class="shelfRailList">
+          <button type="button" class="active" data-value="players">Players</button>
+          <button type="button" data-value="arrows">Arrows</button>
+          <button type="button" data-value="zones">Zones</button>
+          <button type="button" data-value="equipment">Equipment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ex" data-title="Wide window" data-collapsed>
+    <div class="deskMode">
+      <div class="shelf" data-panel="shapes">
+        <div class="shelfScroll"><div class="shelfTrack">
+          <section class="shelfSec" data-sec="players">
+            <div class="shelfHead"><span class="shelfName">Players</span></div>
+            <div class="shelfGrid" data-cat="players">
+              <button class="cell cellTeam" type="button" title="Harbour (home)" data-open="#match"><span class="cellTeamInner"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#e02020" stroke="#0b0b0e" stroke-width="3.8"/></svg><span class="cellCode">HAR</span></span></button>
+              <button class="cell cellTeam" type="button" title="Upland (away)" data-open="#match"><span class="cellTeamInner"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="3.8"/></svg><span class="cellCode">UPL</span></span></button>
+              <button class="cell" type="button" title="Home player" data-place="player" data-c="#e02020"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#e02020" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+              <button class="cell" type="button" title="Away player" data-place="player" data-c="#1e2f6f"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+              <button class="cell" type="button" title="Home keeper" data-place="player" data-c="#16a34a"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#16a34a" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+              <button class="cell" type="button" title="Away keeper" data-place="player" data-c="#facc15"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#facc15" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+            </div>
+          </section>
+          <div class="shelfSecRule"></div>
+          <section class="shelfSec" data-sec="arrows">
+            <div class="shelfHead"><span class="shelfName">Arrows</span></div>
+            <div class="shelfGrid" data-cat="arrows">
+              <button class="cell" type="button" title="Solid arrow" data-place="arrow" data-dash="solid"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+              <button class="cell" type="button" title="Solid line" data-place="arrow" data-dash="solid" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="4.5"/></svg></button>
+              <button class="cell" type="button" title="Dashed arrow" data-place="arrow" data-dash="dashed"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+              <button class="cell" type="button" title="Dashed line" data-place="arrow" data-dash="dashed" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/></svg></button>
+              <button class="cell" type="button" title="Dotted arrow" data-place="arrow" data-dash="dotted"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="8.1" stroke-dasharray=".001 17"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+              <button class="cell" type="button" title="Dotted line" data-place="arrow" data-dash="dotted" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="8.1" stroke-dasharray=".001 17"/></svg></button>
+            </div>
+          </section>
+          <div class="shelfSecRule"></div>
+          <section class="shelfSec" data-sec="zones">
+            <div class="shelfHead"><span class="shelfName">Zones</span></div>
+            <div class="shelfGrid" data-cat="zones">
+              <button class="cell" type="button" title="Box" data-place="box" data-shape="rect" data-c="#9ca3af"><svg viewBox="0 0 34 34"><rect x="4" y="10" width="26" height="15" rx="1" fill="#9ca3af" opacity=".45"/></svg></button>
+              <button class="cell" type="button" title="Circle" data-place="box" data-shape="ellipse" data-c="#fde047"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="10" fill="#fde047" opacity=".6"/></svg></button>
+              <button class="cell" type="button" title="Triangle" data-place="box" data-shape="triangle" data-c="#ef4444"><svg viewBox="0 0 34 34"><polygon points="17,8 30,25 4,25" fill="#ef4444" opacity=".45"/></svg></button>
+              <button class="cell" type="button" title="Outline" data-place="box" data-shape="outline" data-c="#3b82f6"><svg viewBox="0 0 34 34"><rect x="5" y="11" width="24" height="13" fill="none" stroke="#3b82f6" stroke-width="3"/></svg></button>
+            </div>
+          </section>
+          <div class="shelfSecRule"></div>
+          <section class="shelfSec" data-sec="equipment">
+            <div class="shelfHead"><span class="shelfName">Equipment</span></div>
+            <div class="shelfGrid" data-cat="equipment">
+              <button class="cell" type="button" title="Ball" data-place="ball" data-art="assets/ball.svg" data-w="18" data-h="18"><img src="assets/ball.svg" alt="" width="24" height="24"></button>
+              <button class="cell" type="button" title="Cone" data-place="cone" data-art="assets/cone.svg" data-w="28" data-h="18"><img src="assets/cone.svg" alt="" width="26" height="17"></button>
+              <button class="cell" type="button" title="Goal" data-place="goal" data-art="assets/goal.svg" data-w="64" data-h="34"><img src="assets/goal.svg" alt="" width="30" height="16"></button>
+              <button class="cell" type="button" title="Label" data-place="text"><span class="cellLetter" style="font-size:18px;color:inherit">A</span></button>
+            </div>
+          </section>
+        </div></div>
+        <div class="shelfRail">
+          <div class="shelfRailList">
+            <button type="button" class="active" data-value="players">Players</button>
+            <button type="button" data-value="arrows">Arrows</button>
+            <button type="button" data-value="zones">Zones</button>
+            <button type="button" data-value="equipment">Equipment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.shelf</code><code>.shelfSec</code><code>.shelfGrid</code><code>.cell</code><code>.cell.active</code><code>.cellTeam</code><code>.cellAdd</code><code>.shelfRail</code></p>
+</section>
+
+<section class="doc" id="options">
+  <h2>Options tray</h2>
+  <p>One line of controls for what is picked, or for the tool in hand. It scrolls sideways rather than wrapping.</p>
+  <div class="ex" data-title="A player" data-bg="flush" data-collapsed>
+    <div class="options">
+      <label class="lbl">Name <input class="labelIn nameIn" value="Finch"></label>
+      <label class="lbl">No. <input class="labelIn" value="7"></label>
+      <span class="trayDiv"></span>
+      <span class="swRow" role="group" aria-label="Colour">
+        <button class="sw active" type="button" aria-label="Red" data-value="#e02020" style="background:#e02020"></button>
+        <button class="sw" type="button" aria-label="Navy" data-value="#1e2f6f" style="background:#1e2f6f"></button>
+        <button class="sw" type="button" aria-label="Blue" data-value="#3b82f6" style="background:#3b82f6"></button>
+        <button class="sw" type="button" aria-label="Purple" data-value="#7c3aed" style="background:#7c3aed"></button>
+        <button class="sw" type="button" aria-label="Green" data-value="#16a34a" style="background:#16a34a"></button>
+        <button class="sw" type="button" aria-label="Yellow" data-value="#facc15" style="background:#facc15"></button>
+        <button class="sw" type="button" aria-label="White" data-value="#ffffff" style="background:#ffffff"></button>
+        <button class="sw" type="button" aria-label="Black" data-value="#111111" style="background:#111111"></button>
+      </span>
+    </div>
+  </div>
+  <div class="ex" data-title="An arrow" data-bg="flush" data-collapsed>
+    <div class="options">
+      <span class="seg" role="group" aria-label="Line"><button type="button" class="active">Solid</button><button type="button">Dashed</button><button type="button">Dotted</button></span>
+      <span class="seg" role="group" aria-label="Width"><button type="button">S</button><button type="button" class="active">M</button><button type="button">L</button></span>
+      <span class="hint">Drag anywhere to draw.</span>
+    </div>
+  </div>
+  <p class="classes"><code>.options</code><code>.lbl</code><code>.labelIn</code><code>.nameIn</code><code>.hint</code><code>.trayDiv</code></p>
+</section>
+
+<section class="doc" id="styles">
+  <h2>Styles panel</h2>
+  <p>One tab for each property, one line of controls under it. The height is fixed, so changing tab never moves the panel.</p>
+  <div class="ex" data-title="An arrow" data-bg="phone" data-collapsed>
+    <div class="stylesShelf">
+      <div class="styleTabs">
+        <div class="styleTabList" role="tablist"><button type="button" class="styleTab on" role="tab" aria-selected="true">Line</button><button type="button" class="styleTab" role="tab" aria-selected="false">Head</button><button type="button" class="styleTab" role="tab" aria-selected="false">Shadow</button></div>
+        <button type="button" class="styleKit" aria-label="Colour"><span style="background:#e02020"></span><svg viewBox="0 0 12 8"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
+      </div>
+      <div class="styleBody">
+        <div class="styleRings" role="group" aria-label="Line" data-bind="dash">
+          <button type="button" class="styleRing on" aria-label="Solid line" data-value="solid"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+          <button type="button" class="styleRing" aria-label="Dashed line" data-value="dashed"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+          <button type="button" class="styleRing" aria-label="Dotted line" data-value="dotted"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="8.1" stroke-dasharray=".001 17"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+        </div>
+        <div class="styleMain">
+          <input class="styleRail" type="range" min="3" max="6.5" step="0.5" value="4.5" aria-label="Width" data-bind="w">
+          <div class="styleEnds"><span>Thin</span><span>Thick</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ex" data-title="A player, with the squad open" data-bg="phone" data-collapsed>
+    <div class="stylesShelf">
+      <div class="nameBox">
+        <div class="nameFields">
+          <input class="in nameIn" value="Finch" maxlength="24" aria-label="Name" placeholder="Name" data-bind="name">
+          <input class="numToggle hasNo numEdit" value="7" maxlength="2" inputmode="numeric" aria-label="Number" data-bind="no">
+          <button type="button" class="rosterBtn" aria-label="Squad" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0-4 0m-2 8v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M15 5a2 2 0 1 0 4 0a2 2 0 0 0-4 0m2 5h2a2 2 0 0 1 2 2v1M5 5a2 2 0 1 0 4 0a2 2 0 0 0-4 0m-2 8v-1a2 2 0 0 1 2-2h2"/></svg></button>
+        </div>
+      </div>
+      <div class="rosterList" role="group" aria-label="Squad">
+        <div class="rosterHead">Harbour</div>
+        <button type="button" class="rosterRow"><span class="rNum">1</span><span class="rDot" style="background:#16a34a"></span><span class="rName">Tarn</span><span class="rPos">GK</span></button>
+        <button type="button" class="rosterRow on"><span class="rNum">7</span><span class="rDot" style="background:#e02020"></span><span class="rName">Finch</span><span class="rPos">RW</span></button>
+        <button type="button" class="rosterRow"><span class="rNum">9</span><span class="rDot" style="background:#e02020"></span><span class="rName">Quill</span><span class="rPos">ST</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.stylesShelf</code><code>.styleTab.on</code><code>.styleRing.on</code><code>.styleRail</code><code>.styleKit</code><code>.nameFields</code><code>.numToggle</code><code>.rosterBtn</code><code>.rosterRow</code></p>
+</section>
+
+<section class="doc" id="quick-settings">
+  <h2>Settings panel</h2>
+  <p>The few settings worth reaching while you draw.</p>
+  <div class="ex" data-bg="phone" data-collapsed>
+    <div class="quickSet">
+      <div class="panelScroll"><div class="setGroup">
+        <button type="button" class="setItem" data-open="#match"><span class="setItemLabel">Teams</span><span class="setItemValue">Harbour v Upland</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+        <button type="button" class="setItem"><span class="setItemLabel">Background</span><span class="setItemValue">Pitch</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+        <div class="setItem setItemStatic"><span class="setItemLabel">Players</span><span class="stepper"><button type="button" data-step="-1" aria-label="Smaller players">−</button><input class="stepVal" value="13" aria-label="Player size"><button type="button" data-step="1" aria-label="Bigger players">+</button></span></div>
+        <button type="button" class="setItem quickDo"><span class="setItemLabel">Save styles as default</span></button>
+        <button type="button" class="setItem" data-quick="more" data-open="#settings"><span class="setItemLabel">More settings</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+      </div></div>
+    </div>
+  </div>
+  <h3>Appearance rows</h3>
+  <div class="ex" data-bg="phone" data-collapsed>
+    <div class="quickSet">
+      <div class="panelHead">
+        <div class="panelNav"><button type="button" class="panelBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 6l-6 6l6 6"/></svg></button><strong>Appearance</strong></div>
+        <div class="panelChips" role="tablist"><button type="button" role="tab" aria-selected="true">Players</button><button type="button" role="tab" aria-selected="false">Arrows</button><button type="button" role="tab" aria-selected="false">Zones</button><button type="button" role="tab" aria-selected="false">Labels</button></div>
+      </div>
+      <div class="panelScroll"><div class="setGroup">
+        <div class="setItem lookRow"><div class="lookRowHead"><span class="setItemLabel">Size</span><span class="lookValue">13</span></div><input class="lookRange" type="range" min="8" max="24" value="13" aria-label="Size"></div>
+        <div class="setItem setItemStatic isOpen"><span class="setItemLabel">Edge</span></div>
+        <div class="lookSwatches" role="group" aria-label="Edge">
+          <button type="button" class="lookSwatchAuto">Auto</button>
+          <button type="button" class="lookSwatch on" aria-label="Black" style="background:#0b0b0e"></button>
+          <button type="button" class="lookSwatch" aria-label="White" style="background:#ffffff"></button>
+          <button type="button" class="lookSwatch" aria-label="Red" style="background:#e02020"></button>
+          <button type="button" class="lookSwatch" aria-label="Yellow" style="background:#f2c744"></button>
+          <button type="button" class="lookMore">More<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <p class="classes"><code>.quickSet</code><code>.panelNav</code><code>.panelChips</code><code>.lookRow</code><code>.lookRange</code><code>.lookSwatches</code><code>.quickDo</code><code>.quickQuiet</code></p>
+</section>
+
+<section class="doc" id="button">
+  <h2>Buttons</h2>
+  <p>Plain blue text is the default button. A chip has an edge; a filled pill is the one thing a dialog is for.</p>
+  <div class="ex" data-bg="surface" data-collapsed>
+    <div class="demo-row">
+      <button type="button">Plain</button>
+      <button type="button" disabled>Plain, off</button>
+      <button type="button" class="addChip">Add team</button>
+      <span class="carrySplit"><button type="button" class="addChip carryNow">Carry forward</button><button type="button" class="addChip carryMore" aria-label="More ways to carry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></button></span>
+      <button type="button" class="nodeBtn" aria-label="Add node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2.2"/></svg></button>
+      <button type="button" class="nodeBtn armed" aria-label="Add node, on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2.2"/></svg></button>
+    </div>
+  </div>
+  <p class="classes"><code>button</code><code>.addChip</code><code>.carrySplit</code><code>.nodeBtn</code><code>.nodeBtn.armed</code></p>
+</section>
+
+<section class="doc" id="segments">
+  <h2>Segments</h2>
+  <p>Pick one of a few. <code>.seg</code> on the board, <code>.setSeg</code> in a sheet.</p>
+  <div class="ex" data-collapsed>
+    <span class="seg" role="group" aria-label="Shape"><button type="button" class="active">Box</button><button type="button">Circle</button><button type="button">Triangle</button><button type="button">Outline</button></span>
+  </div>
+  <p>Listen for <code>change</code> on the group: <code>event.detail</code> is the button’s <code>data-value</code>, or its text.</p>
+  <p class="classes"><code>.seg</code><code>.seg.pic</code><code>.setSeg</code><code>.active</code></p>
+</section>
+
+<section class="doc" id="swatches">
+  <h2>Colour swatches</h2>
+  <p>Round, with the black edge the board gives every token, so white still reads as white.</p>
+  <div class="ex" data-title="In the tray" data-bg="surface" data-collapsed>
+    <span class="swRow" role="group" aria-label="Colour">
+      <button class="sw active" type="button" aria-label="Red" data-value="#e02020" style="background:#e02020"></button>
+      <button class="sw" type="button" aria-label="Navy" data-value="#1e2f6f" style="background:#1e2f6f"></button>
+      <button class="sw" type="button" aria-label="Blue" data-value="#3b82f6" style="background:#3b82f6"></button>
+      <button class="sw" type="button" aria-label="Purple" data-value="#7c3aed" style="background:#7c3aed"></button>
+      <button class="sw" type="button" aria-label="Green" data-value="#16a34a" style="background:#16a34a"></button>
+      <button class="sw" type="button" aria-label="Yellow" data-value="#facc15" style="background:#facc15"></button>
+      <button class="sw" type="button" aria-label="White" data-value="#ffffff" style="background:#ffffff"></button>
+      <button class="sw" type="button" aria-label="Black" data-value="#111111" style="background:#111111"></button>
+    </span>
+  </div>
+  <h3>Team chips</h3>
+  <div class="ex" data-bg="surface" data-collapsed>
+    <div class="demo-row">
+      <button type="button" class="teamChip active"><span class="chipDot" style="background:#e02020"></span>Harbour</button>
+      <button type="button" class="teamChip"><span class="chipDot" style="background:#1e2f6f"></span>Upland</button>
+      <button type="button" class="teamChip ghost">Set away team</button>
+    </div>
+  </div>
+  <h3>Colour sheet</h3>
+  <div class="ex" data-title="Always dark, so it does not tint the colours" data-bg="flush" data-collapsed>
+    <div class="colorPicker open">
+      <div class="pickerHeader"><div class="pickerTabs" role="tablist"><button type="button" role="tab" aria-selected="true">Swatches</button><button type="button" role="tab" aria-selected="false">Custom</button></div></div>
+      <div class="pickerSwatches">
+        <button class="pickerSwatch" type="button" aria-label="#ffffff" aria-pressed="false" style="--c:#ffffff;left:60px;top:30px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#d1d5db" aria-pressed="false" style="--c:#d1d5db;left:98px;top:30px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#9ca3af" aria-pressed="false" style="--c:#9ca3af;left:136px;top:30px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#6b7280" aria-pressed="false" style="--c:#6b7280;left:174px;top:30px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#4b5563" aria-pressed="false" style="--c:#4b5563;left:212px;top:30px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#1f2937" aria-pressed="false" style="--c:#1f2937;left:250px;top:30px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#111827" aria-pressed="false" style="--c:#111827;left:288px;top:30px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#0b0b0e" aria-pressed="false" style="--c:#0b0b0e;left:326px;top:30px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#fecaca" aria-pressed="false" style="--c:#fecaca;left:60px;top:76px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#f87171" aria-pressed="false" style="--c:#f87171;left:98px;top:76px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#e02020" aria-pressed="true" style="--c:#e02020;left:136px;top:76px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#991b1b" aria-pressed="false" style="--c:#991b1b;left:174px;top:76px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#fde047" aria-pressed="false" style="--c:#fde047;left:212px;top:76px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#facc15" aria-pressed="false" style="--c:#facc15;left:250px;top:76px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#f97316" aria-pressed="false" style="--c:#f97316;left:288px;top:76px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#9a3412" aria-pressed="false" style="--c:#9a3412;left:326px;top:76px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#bbf7d0" aria-pressed="false" style="--c:#bbf7d0;left:60px;top:122px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#4ade80" aria-pressed="false" style="--c:#4ade80;left:98px;top:122px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#16a34a" aria-pressed="false" style="--c:#16a34a;left:136px;top:122px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#166534" aria-pressed="false" style="--c:#166534;left:174px;top:122px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#bae6fd" aria-pressed="false" style="--c:#bae6fd;left:212px;top:122px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#3b82f6" aria-pressed="false" style="--c:#3b82f6;left:250px;top:122px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#1d4ed8" aria-pressed="false" style="--c:#1d4ed8;left:288px;top:122px"></button>
+        <button class="pickerSwatch" type="button" aria-label="#1e2f6f" aria-pressed="false" style="--c:#1e2f6f;left:326px;top:122px"></button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.sw</code><code>.sw.active</code><code>.teamChip</code><code>.colorPicker.open</code><code>.pickerSwatch</code></p>
+</section>
+
+<section class="doc" id="inputs">
+  <h2>Switch and stepper</h2>
+  <p>For on or off, and for small numbers.</p>
+  <div class="ex" data-collapsed>
+    <div class="demo-row">
+      <button type="button" class="setToolSwitch" role="switch" aria-checked="true" aria-label="Scoreboard"><span class="mTrack"><span class="mThumb"></span></span></button>
+      <button type="button" class="setToolSwitch" role="switch" aria-checked="false" aria-label="Date"><span class="mTrack"><span class="mThumb"></span></span></button>
+      <span class="stepper"><button type="button" data-step="-1" aria-label="Fewer">−</button><input class="labelIn mStepIn" value="2" inputmode="numeric" aria-label="Goals"><button type="button" data-step="1" aria-label="More">+</button></span>
+    </div>
+  </div>
+  <p class="classes"><code>.setToolSwitch</code><code>.mTrack</code><code>.mThumb</code><code>.stepper</code><code>data-step</code></p>
+</section>
+
+<section class="doc" id="menus">
+  <h2>Menus</h2>
+  <p>Under the button that opened them. Give the button <code>data-menu="#id"</code>.</p>
+  <div class="ex" data-bg="surface" data-collapsed>
+    <div class="demo-row" style="align-items:flex-start">
+      <div class="barMenu">
+        <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg>New board</button>
+        <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9-2v2m0 3v1m0 3v1m0 3v1M7 3v2m10-2v2"/><path d="M15 10.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-3 0M6 9h1.5a1.5 1.5 0 0 1 0 3H7h.5a1.5 1.5 0 0 1 0 3H6"/></g></svg>Match details</button>
+        <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></svg>Settings</button>
+      </div>
+      <div class="exportMenu">
+        <button type="button">Carry to next board</button>
+        <button type="button">Carry to every board</button>
+        <button type="button" disabled>Choose boards</button>
+      </div>
+      <div class="linkMenu">
+        <button type="button"><span class="linkIc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 15l6-6m-4-3l.463-.536a5 5 0 0 1 7.071 7.072L18 13m-5 5l-.397.534a5.07 5.07 0 0 1-7.127 0a4.97 4.97 0 0 1 0-7.071L6 11"/></g></svg></span>Link</button>
+        <button type="button"><span class="linkIc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M7 9.667A2.667 2.667 0 0 1 9.667 7h8.666A2.667 2.667 0 0 1 21 9.667v8.666A2.667 2.667 0 0 1 18.333 21H9.667A2.667 2.667 0 0 1 7 18.333z"/><path d="M4.012 16.737A2 2 0 0 1 3 15V5c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1"/></g></svg></span>Copy</button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.barMenu</code><code>.exportMenu</code><code>.linkMenu</code></p>
+</section>
+
+<section class="doc" id="share">
+  <h2>Share sheet</h2>
+  <p>Rises from the bottom on a phone and settles in the middle of a wide window. Open it with <code>data-open="#id"</code>; <code>data-close</code>, the dimmed ground and Escape put it away.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <div class="modal" role="dialog" aria-label="Share">
+      <div class="sheet shareSheet">
+        <div class="sheetHead"><strong>Share</strong><button type="button" data-close>Close</button></div>
+        <button type="button" class="shareRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 15l6-6m-4-3l.463-.536a5 5 0 0 1 7.071 7.072L18 13m-5 5l-.397.534a5.07 5.07 0 0 1-7.127 0a4.97 4.97 0 0 1 0-7.071L6 11"/></g></svg><span><b>Copy link</b><small>Anyone with the link can view this board.</small></span></button>
+        <button type="button" class="shareRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"/><path d="m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"/></g></svg><span><b>Save image</b><small>A PNG at twice the size of the board.</small></span></button>
+        <button type="button" class="shareRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16l13-8z"/></svg><span><b>Export animation</b><small>Every board in the project, one after another.</small></span></button>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.modal</code><code>.modal.hidden</code><code>.sheet</code><code>.sheetHead</code><code>.shareSheet</code><code>.shareRow</code></p>
+</section>
+
+<section class="doc" id="settings">
+  <h2>Settings sheet</h2>
+  <p>Grouped cards on grey, with room for a value at the right of each row.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <div class="modal" role="dialog" aria-label="Settings">
+      <div class="sheet setSheet">
+        <div class="setNav"><strong class="setTitle">Settings</strong><button type="button" class="setDone" data-close>Done</button></div>
+        <div>
+          <div class="setGroup">
+            <button type="button" class="setItem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="M9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m-2.832 8.849A4 4 0 0 1 10 16h4a4 4 0 0 1 3.834 2.855"/></g></svg><span class="setItemLabel">Account</span><span class="setTag setTagPro">Pro</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+            <button type="button" class="setItem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 4.5l-8 4.5l-8-4.5zM4 12l8 4.5l8-4.5M4 16.5L12 21l8-4.5"/></svg><span class="setItemLabel">Projects</span><span class="setItemValue">4</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+            <button type="button" class="setItem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 9h3v6H3zm15 0h3v6h-3z"/><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9-2v14"/></g></svg><span class="setItemLabel">Background</span><span class="setItemValue">Pitch</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+          </div>
+          <div class="setGroupHead">Board</div>
+          <div class="setGroup">
+            <div class="setItem setItemStatic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.87a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span class="setItemLabel">Names</span>
+              <div class="setSeg" role="group" aria-label="Names"><button type="button">First</button><button type="button" class="active">Last</button><button type="button">Full</button></div>
+            </div>
+            <div class="setItem setItemStatic setToolRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9-2v2m0 3v1m0 3v1m0 3v1M7 3v2m10-2v2"/><path d="M15 10.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-3 0M6 9h1.5a1.5 1.5 0 0 1 0 3H7h.5a1.5 1.5 0 0 1 0 3H6"/></g></svg><span class="setItemLabel">Scoreboard<span class="setToolNote">Shown at the top of the pitch</span></span>
+              <button type="button" class="setToolSwitch" role="switch" aria-checked="true" aria-label="Scoreboard"><span class="mTrack"><span class="mThumb"></span></span></button>
+            </div>
+          </div>
+          <p class="setNote">These apply to every board in the project.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.setSheet</code><code>.setNav</code><code>.setGroup</code><code>.setGroupHead</code><code>.setItem</code><code>.setItemValue</code><code>.setTag</code><code>.setNote</code></p>
+</section>
+
+<section class="doc" id="form">
+  <h2>Match form</h2>
+  <p>Small capital labels over plain fields.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <div class="modal" role="dialog" aria-label="Match details">
+      <div class="sheet matchSheet">
+        <div class="sheetHead"><strong>Match details</strong><button type="button" data-close>Done</button></div>
+        <div class="mPair">
+          <label class="mField mGrow"><span class="mLabel">Home</span><input class="labelIn mGrow" value="Harbour"></label>
+          <label class="mField mGrow"><span class="mLabel">Away</span><input class="labelIn mGrow" value="Upland"></label>
+        </div>
+        <div class="mField"><span class="mLabel">Score</span>
+          <div class="mScore">
+            <span class="stepper"><button type="button" data-step="-1" aria-label="One fewer for home">−</button><input class="labelIn mStepIn" inputmode="numeric" value="2" aria-label="Home score"><button type="button" data-step="1" aria-label="One more for home">+</button></span>
+            <span class="mDash">–</span>
+            <span class="stepper"><button type="button" data-step="-1" aria-label="One fewer for away">−</button><input class="labelIn mStepIn" inputmode="numeric" value="1" aria-label="Away score"><button type="button" data-step="1" aria-label="One more for away">+</button></span>
+          </div>
+        </div>
+        <div class="mSwitches">
+          <button type="button" class="mSwitch on" role="switch" aria-checked="true">Show scoreboard<span class="mTrack"><span class="mThumb"></span></span></button>
+          <button type="button" class="mSwitch" role="switch" aria-checked="false">Show date<span class="mTrack"><span class="mThumb"></span></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.matchSheet</code><code>.mField</code><code>.mLabel</code><code>.mPair</code><code>.mScore</code><code>.mSwitch</code></p>
+</section>
+
+<section class="doc" id="choices">
+  <h2>Choice cards and pitch picker</h2>
+  <p>For a decision with an explanation, and for choosing by picture.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <div class="modal" role="dialog" aria-label="New board">
+      <div class="sheet">
+        <div class="sheetHead"><strong>New board</strong><button type="button">Close</button></div>
+        <button type="button" class="kindOpt"><span class="kindName">Copy this one</span><span class="kindWhat">Start from where everybody is standing now.</span></button>
+        <button type="button" class="kindOpt"><span class="kindName">Empty pitch</span><span class="kindWhat">Nothing on it.</span></button>
+        <div class="pitchGrid">
+          <button type="button" class="pitchTile on"><span class="pitchShot"><img class="pitchShotImg" src="assets/pitch.svg" alt=""><span class="pitchTick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12l5 5L20 7"/></svg></span></span><span class="pitchTileName">Pitch, with guides</span></button>
+          <button type="button" class="pitchTile"><span class="pitchShot"><img class="pitchShotImg" src="assets/pitch-plain.svg" alt=""></span><span class="pitchTileName">Plain pitch</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="classes"><code>.kindOpt</code><code>.kindName</code><code>.kindWhat</code><code>.pitchGrid</code><code>.pitchTile.on</code><code>.pitchShot</code><code>.pitchTick</code></p>
+</section>
+
+<section class="doc" id="dialog">
+  <h2>Dialog</h2>
+  <p>A native <code>&lt;dialog&gt;</code> for one question. Opens and closes with the same attributes as a sheet.</p>
+  <div class="ex" data-collapsed>
+    <button type="button" class="addChip" data-open="#invite">Invite someone</button>
+    <dialog class="shareDialog" id="invite" aria-labelledby="inviteTitle">
+      <form class="shareForm" method="dialog">
+        <h2 id="inviteTitle">Invite someone</h2>
+        <label>Their email<input type="email" placeholder="name@example.com"></label>
+        <div class="shareActions"><button type="button" data-close>Cancel</button><button type="submit">Send invite</button></div>
+      </form>
+    </dialog>
+  </div>
+  <p class="classes"><code>.shareDialog</code><code>.shareForm</code><code>.shareActions</code><code>.shareStatus</code></p>
+</section>
+
+<section class="doc" id="toast">
+  <h2>Toast and banner</h2>
+  <p>A toast says one thing and leaves. A banner stays until you answer it.</p>
+  <div class="ex" data-collapsed>
+    <div class="demo-row">
+      <div class="toastBand"><div class="toast t-toast is-open toast--action"><span>Board deleted</span><button type="button" class="toastAction">Undo</button></div></div>
+      <button type="button" class="addChip" onclick="ui.toast('Link copied')">Show a toast</button>
+    </div>
+  </div>
+  <div class="ex" data-title="Banner" data-bg="flush" data-collapsed>
+    <div class="appBanner appBannerWarn" role="status">
+      <p>This board was changed on another device.</p>
+      <div class="appBannerActions"><button type="button">Keep mine</button><button type="button">Load theirs</button></div>
+    </div>
+  </div>
+  <p class="classes"><code>.toast</code><code>.toast--action</code><code>.toastAction</code><code>.appBanner</code><code>.appBannerWarn</code></p>
+</section>
+
+<section class="doc" id="boards">
+  <h2>Boards list</h2>
+  <p>The boards in a project, in order. The chips between two boards set how one becomes the next.</p>
+  <div class="ex" data-bg="flush" data-collapsed>
+    <div class="lib">
+      <div class="libHead"><button type="button" class="libUp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 6l-6 6l6 6"/></svg>Projects</button><span class="libTitleSlot"><b class="libTitle">Harbour v Upland</b></span><button type="button" class="libClose">Close</button></div>
+      <div class="libList">
+        <div class="libCard boardCard is-live">
+          <span class="boardNum">1</span>
+          <span class="boardShot"><svg class="libShot" viewBox="0 0 800 618" aria-hidden="true"><image href="assets/pitch-plain.svg" width="800" height="618"/><circle cx="60" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="120" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="250" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="370" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="500" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="200" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="420" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="130" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="520" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="490" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="740" cy="309" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="640" cy="150" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="650" cy="260" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="650" cy="360" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="640" cy="480" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="560" cy="220" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="560" cy="400" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="420" cy="180" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="420" cy="440" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="270" cy="300" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/></svg></span>
+          <span class="boardMeta"><span class="boardTitle">Build-up</span><span class="boardNote">Back four split, six drops between them.</span></span>
+          <span class="boardActs">
+            <button type="button" aria-label="Move earlier" title="Move earlier" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 15l6-6l6 6"/></svg></button>
+            <button type="button" aria-label="Move later" title="Move later"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></button>
+            <button type="button" aria-label="Delete this board" title="Delete this board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg></button>
+          </span>
+        </div>
+        <div class="libLink">
+          <button type="button" title="How long this move takes">1.2s</button>
+          <button type="button" title="How this move accelerates">ease</button>
+          <button type="button" aria-label="Add a board here" title="Add a board here"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <div class="libCard boardCard">
+          <span class="boardNum">2</span>
+          <span class="boardShot"><svg class="libShot" viewBox="0 0 800 618" aria-hidden="true"><image href="assets/pitch-plain.svg" width="800" height="618"/><circle cx="60" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="260" cy="100" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="210" cy="250" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="210" cy="370" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="260" cy="520" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="400" cy="210" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="390" cy="400" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="590" cy="110" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="610" cy="290" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="570" cy="480" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="740" cy="309" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="660" cy="170" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="670" cy="270" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="670" cy="350" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="660" cy="450" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="610" cy="200" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="600" cy="390" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="500" cy="230" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="430" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="310" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/></svg></span>
+          <span class="boardMeta"><span class="boardTitle">Into the half-space</span><span class="boardNote boardNote--empty">No note</span></span>
+          <span class="boardActs">
+            <button type="button" aria-label="Move earlier" title="Move earlier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 15l6-6l6 6"/></svg></button>
+            <button type="button" aria-label="Move later" title="Move later" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></button>
+            <button type="button" aria-label="Delete this board" title="Delete this board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg></button>
+          </span>
+        </div>
+      </div>
+      <div class="libFoot"><button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg>Add board</button><button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16l13-8z"/></svg>View animation</button></div>
+    </div>
+  </div>
+  <h3>Project card</h3>
+  <div class="ex" data-collapsed>
+    <div class="libCard projCard">
+      <div class="projTop"><span class="projName">Harbour v Upland</span><span class="projMeta">3 boards</span><button type="button" class="projMore" aria-label="More"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0"/></svg></button></div>
+      <div class="projStrip"><span><svg class="libShot" viewBox="0 0 800 618" aria-hidden="true"><image href="assets/pitch-plain.svg" width="800" height="618"/><circle cx="60" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="120" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="250" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="370" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="500" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="200" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="420" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="130" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="520" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="490" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="740" cy="309" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="640" cy="150" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="650" cy="260" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="650" cy="360" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="640" cy="480" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="560" cy="220" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="560" cy="400" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="420" cy="180" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="420" cy="440" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="270" cy="300" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/></svg></span><span><svg class="libShot" viewBox="0 0 800 618" aria-hidden="true"><image href="assets/pitch-plain.svg" width="800" height="618"/><circle cx="60" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="260" cy="100" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="210" cy="250" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="210" cy="370" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="260" cy="520" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="400" cy="210" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="390" cy="400" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="590" cy="110" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="610" cy="290" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="570" cy="480" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="740" cy="309" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="660" cy="170" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="670" cy="270" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="670" cy="350" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="660" cy="450" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="610" cy="200" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="600" cy="390" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="500" cy="230" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="430" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="310" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/></svg></span><span><svg class="libShot" viewBox="0 0 800 618" aria-hidden="true"><image href="assets/pitch-plain.svg" width="800" height="618"/><circle cx="60" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="90" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="260" cy="240" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="260" cy="380" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="530" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="220" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="470" cy="390" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="690" cy="130" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="680" cy="290" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="660" cy="430" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="750" cy="309" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="700" cy="200" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="710" cy="260" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="710" cy="350" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="700" cy="420" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="650" cy="240" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="640" cy="360" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="560" cy="300" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="540" cy="430" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="420" cy="300" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/></svg></span></div>
+    </div>
+  </div>
+  <p class="classes"><code>.lib</code><code>.libHead</code><code>.libCard</code><code>.boardCard.is-live</code><code>.boardShot</code><code>.libLink</code><code>.libFoot</code><code>.projCard</code><code>.projStrip</code></p>
+</section>
+
+<footer class="docs-foot" id="license">
+  <h2>MIT License</h2>
+  <p>This kit is free to use under the MIT License. <a href="https://github.com/kyleboas/ui/tree/main/board">Source on GitHub</a>.</p>
+  <p>Copyright (c) 2026 Kyle Boas</p>
+  <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+  <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+  <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+  <p>The names “Tactics Journal” and “Tactics Journal Board” and their logos are not covered by the MIT License. Give what you build its own name and mark. The logos, pitch photographs and equipment art are not in this kit; the pitch, ball, cone, goal and icon here were drawn for it.</p>
+  <p>Some icons in the examples are from <a href="https://tabler.io/icons">Tabler Icons</a>, MIT, Copyright (c) 2020-2026 Paweł Kuna. Keep <a href="assets/LICENSE-icons">their notice</a> with them.</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>

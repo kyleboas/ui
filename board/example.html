@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Example — Board UI Kit</title>
+  <meta name="description" content="The Tactics Journal Board editor: toolbars, panels, sheets and a pitch you can draw on.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Board UI Kit — example page">
+  <meta property="og:description" content="The Tactics Journal Board editor: toolbars, panels, sheets and a pitch you can draw on.">
+  <meta property="og:url" content="https://ui.kyleboas.com/board/example">
+  <meta property="og:image" content="https://ui.kyleboas.com/board/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Board UI Kit, beside its example page">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try { var t = localStorage.getItem("board-theme"); } catch (e) {} document.documentElement.dataset.themeResolved = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";</script>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+<div class="app" data-editor>
+  <nav class="actionRow" aria-label="Board actions">
+    <button class="iconBtn active" type="button" aria-label="Snap to grid" aria-pressed="true" title="Snap to grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(1,-1) translate(0,-24)"><path d="M4 13v-8a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v8a2 2 0 0 0 6 0v-8a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v8a8 8 0 0 1-16 0"/><path d="M4 8h5M15 8h4"/></g></svg></button>
+    <button class="iconBtn" type="button" aria-label="Share" title="Share and export" data-open="#share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M8 9H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></button>
+    <button class="iconBtn barGap" type="button" aria-label="Undo" title="Undo" data-act="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7L4 11l4 4"/><path d="M4 11h9a6 6 0 0 1 6 6v1"/></svg></button>
+    <button class="iconBtn" type="button" aria-label="Redo" title="Redo" data-act="redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7l4 4-4 4"/><path d="M20 11h-9a6 6 0 0 0-6 6v1"/></svg></button>
+    <button class="iconBtn barGap" type="button" aria-label="Boards" title="Boards in this project" data-open="#boards"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 4.5l-8 4.5l-8-4.5zM4 12l8 4.5l8-4.5M4 16.5L12 21l8-4.5"/></svg></button>
+    <button class="iconBtn" type="button" aria-label="More" title="More" aria-haspopup="menu" aria-expanded="false" data-menu="#barMenu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0m6 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0"/></svg></button>
+    <div class="barMenu" id="barMenu" hidden>
+      <button type="button" data-open="#newBoard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg>New board</button>
+      <button type="button" data-open="#match"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9-2v2m0 3v1m0 3v1m0 3v1M7 3v2m10-2v2"/><path d="M15 10.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-3 0M6 9h1.5a1.5 1.5 0 0 1 0 3H7h.5a1.5 1.5 0 0 1 0 3H6"/></g></svg>Match details</button>
+      <button type="button" data-open="#settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></svg>Settings</button>
+    </div>
+  </nav>
+
+  <div class="workArea">
+    <nav class="toolbar hidden" aria-label="Tools" data-rail-tools>
+      <button class="railBtn active" type="button" title="Players" aria-label="Players" aria-pressed="true" data-tool="players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.4"/></svg></button>
+      <button class="railBtn" type="button" title="Arrows" aria-label="Arrows" aria-pressed="false" data-tool="arrows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.4C7.6 8.6 13.2 6 19.4 6"/><path d="M15 4.8L19.6 6l-1.2 4.6"/></svg></button>
+      <button class="railBtn" type="button" title="Zones" aria-label="Zones" aria-pressed="false" data-tool="zones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.6" width="16" height="12.8" rx="1.8" stroke-dasharray="3 2.6"/></svg></button>
+      <button class="railBtn" type="button" title="Equipment" aria-label="Equipment" aria-pressed="false" data-tool="equipment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4l5.6 13.2H6.4z"/><path d="M4.2 19.8h15.6"/></svg></button>
+      <button class="railBtn railFoot" type="button" title="Settings" aria-label="Settings" data-open="#settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.7 4.6L4 16l-1 3 3-1 4.9-4.8a4 4 0 0 0 4.6-5.7l-2.7 2.7-2.5-.5-.5-2.5z"/></svg></button>
+    </nav>
+
+    <main class="stageWrap">
+      <div class="ctxDock"></div>
+      <div class="boardArea">
+        <svg class="scene" viewBox="0 0 800 618" data-edit role="application" aria-label="Harbour against Upland, on a full pitch">
+          <image class="ground" href="assets/pitch.svg" width="800" height="618"/>
+          <g class="objs">
+            <g class="obj" data-type="box" data-shape="rect" data-x="585" data-y="104" data-w="150" data-h="124" style="--c:#fde047" transform="translate(585 104)"><rect x="-75" y="-62" width="150" height="124"/></g>
+            <g class="obj" data-type="text" data-x="585" data-y="30" style="--c:#111111" transform="translate(585 30)"><text class="label">Overload</text></g>
+            <g class="obj" data-type="arrow" data-from="364,187" data-to="480,136" data-dash="dashed" style="--c:#111111"><path class="shaft" d="M364 187L469.7 140.5" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/><path class="head" d="M480 136L470.7 149.6Q469.7 140.5 463.7 133.7Z"/></g>
+            <g class="obj" data-type="arrow" data-from="512,120" data-to="640,92" data-mid="572,82" data-dash="solid" style="--c:#111111"><path class="shaft" d="M512 120Q568 58 629.9 87.2" stroke-width="4.5"/><path class="head" d="M640 92L623.6 93.9Q629.9 87.2 631 78.2Z"/></g>
+            <g class="obj" data-type="arrow" data-from="552,298" data-to="640,206" data-mid="606,266" data-dash="dotted" style="--c:#e02020"><path class="shaft" d="M552 298Q616 280 636.5 216.7" stroke-width="8.1" stroke-dasharray=".001 17"/><path class="head" d="M640 206L643.9 222Q636.5 216.7 627.4 216.6Z"/></g>
+            <g class="obj" data-type="player" data-x="48" data-y="309" style="--c:#16a34a" transform="translate(48 309)"><circle r="13"/><text class="no" y="5">1</text><text class="name" y="36">Tarn</text></g>
+<g class="obj" data-type="player" data-x="186" data-y="112" style="--c:#e02020" transform="translate(186 112)"><circle r="13"/><text class="no" y="5">2</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="168" data-y="236" style="--c:#e02020" transform="translate(168 236)"><circle r="13"/><text class="no" y="5">4</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="168" data-y="382" style="--c:#e02020" transform="translate(168 382)"><circle r="13"/><text class="no" y="5">5</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="186" data-y="506" style="--c:#e02020" transform="translate(186 506)"><circle r="13"/><text class="no" y="5">3</text><text class="name" y="36"></text></g>
+
+            <g class="obj" data-type="player" data-x="322" data-y="204" style="--c:#e02020" transform="translate(322 204)"><circle r="13"/><text class="no" y="5">8</text><text class="name" y="36">Marlow</text></g>
+<g class="obj" data-type="player" data-x="300" data-y="326" style="--c:#e02020" transform="translate(300 326)"><circle r="13"/><text class="no" y="5">6</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="336" data-y="436" style="--c:#e02020" transform="translate(336 436)"><circle r="13"/><text class="no" y="5">10</text><text class="name" y="36"></text></g>
+
+            <g class="obj" data-type="player" data-x="498" data-y="128" data-picked style="--c:#e02020" transform="translate(498 128)"><circle r="13"/><text class="no" y="5">7</text><text class="name" y="36">Finch</text></g>
+<g class="obj" data-type="player" data-x="534" data-y="309" style="--c:#e02020" transform="translate(534 309)"><circle r="13"/><text class="no" y="5">9</text><text class="name" y="36">Quill</text></g>
+<g class="obj" data-type="player" data-x="500" data-y="492" style="--c:#e02020" transform="translate(500 492)"><circle r="13"/><text class="no" y="5">11</text><text class="name" y="36"></text></g>
+
+            <g class="obj" data-type="player" data-x="752" data-y="309" style="--c:#facc15;--no:#111111" transform="translate(752 309)"><circle r="13"/><text class="no" y="5">1</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="640" data-y="150" style="--c:#1e2f6f" transform="translate(640 150)"><circle r="13"/><text class="no" y="5">3</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="668" data-y="284" style="--c:#1e2f6f" transform="translate(668 284)"><circle r="13"/><text class="no" y="5">5</text><text class="name" y="36">Sorrel</text></g>
+<g class="obj" data-type="player" data-x="652" data-y="362" style="--c:#1e2f6f" transform="translate(652 362)"><circle r="13"/><text class="no" y="5">4</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="628" data-y="486" style="--c:#1e2f6f" transform="translate(628 486)"><circle r="13"/><text class="no" y="5">2</text><text class="name" y="36"></text></g>
+
+            <g class="obj" data-type="player" data-x="566" data-y="206" style="--c:#1e2f6f" transform="translate(566 206)"><circle r="13"/><text class="no" y="5">6</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="572" data-y="408" style="--c:#1e2f6f" transform="translate(572 408)"><circle r="13"/><text class="no" y="5">8</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="430" data-y="178" style="--c:#1e2f6f" transform="translate(430 178)"><circle r="13"/><text class="no" y="5">11</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="436" data-y="309" style="--c:#1e2f6f" transform="translate(436 309)"><circle r="13"/><text class="no" y="5">10</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="430" data-y="452" style="--c:#1e2f6f" transform="translate(430 452)"><circle r="13"/><text class="no" y="5">7</text><text class="name" y="36"></text></g>
+<g class="obj" data-type="player" data-x="250" data-y="270" style="--c:#1e2f6f" transform="translate(250 270)"><circle r="13"/><text class="no" y="5">9</text><text class="name" y="36"></text></g>
+
+            <g class="obj" data-type="ball" data-x="350" data-y="193" transform="translate(350 193)"><image href="assets/ball.svg" x="-9" y="-9" width="18" height="18"/></g>
+          </g>
+        </svg>
+        <div class="fabCol" data-when="any">
+          <div class="fabPair">
+            <button class="fab" type="button" aria-label="Bring to front" title="Bring to front" data-act="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M4 20h3M10.5 20h3M17 20h3" stroke-dasharray="2.5 3"/></svg></button>
+            <button class="fab" type="button" aria-label="Send to back" title="Send to back" data-act="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h3M10.5 4h3M17 4h3" stroke-dasharray="2.5 3"/><path d="M12 9v11"/><path d="M8 16l4 4 4-4"/></svg></button>
+          </div>
+          <button class="fab" type="button" aria-label="Reverse" title="Reverse" data-act="flip" data-when="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 5.4v13.2L3.6 12z" fill="currentColor" stroke="none"/><path d="M13.7 5.4v13.2L20.4 12z"/></svg></button>
+          <button class="fab" type="button" aria-label="Turn" title="Turn" data-act="rotate" data-when="box cone goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.6 7.4A7 7 0 1 1 13.2 5.2"/><path d="M12.4 2.7l4.2 2.5-4.2 2.5z" fill="currentColor" stroke="none"/></svg></button>
+          <button class="fab" type="button" aria-label="Duplicate" title="Duplicate" data-act="dup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2.2"/><rect x="9" y="9" width="11" height="11" rx="2.2" fill="var(--fab-bg)"/><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M14.5 12.2v4.6M12.2 14.5h4.6"/></svg></button>
+          <button class="fab muted" type="button" aria-label="Delete" title="Delete" data-act="delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5.4A1.4 1.4 0 0 1 10.9 4h2.2a1.4 1.4 0 0 1 1.4 1.4V7"/><path d="M7 7.6l.7 11.1A1.6 1.6 0 0 0 9.3 20.2h5.4a1.6 1.6 0 0 0 1.6-1.5l.7-11.1"/><path d="M10.6 11v5.4M13.4 11v5.4"/></svg></button>
+        </div>
+      </div>
+    </main>
+
+    <div class="panelDock">
+      <div class="shelf" data-panel="shapes">
+        <div class="shelfScroll"><div class="shelfTrack">
+          <section class="shelfSec" data-sec="players">
+            <div class="shelfHead"><span class="shelfName">Players</span></div>
+            <div class="shelfGrid" data-cat="players">
+              <button class="cell cellTeam" type="button" title="Harbour (home)" data-open="#match"><span class="cellTeamInner"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#e02020" stroke="#0b0b0e" stroke-width="3.8"/></svg><span class="cellCode">HAR</span></span></button>
+              <button class="cell cellTeam" type="button" title="Upland (away)" data-open="#match"><span class="cellTeamInner"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="3.8"/></svg><span class="cellCode">UPL</span></span></button>
+              <button class="cell" type="button" title="Home player" data-place="player" data-c="#e02020"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#e02020" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+              <button class="cell" type="button" title="Away player" data-place="player" data-c="#1e2f6f"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+              <button class="cell" type="button" title="Home keeper" data-place="player" data-c="#16a34a"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#16a34a" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+              <button class="cell" type="button" title="Away keeper" data-place="player" data-c="#facc15"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#facc15" stroke="#0b0b0e" stroke-width="3.8"/></svg></button>
+            </div>
+          </section>
+          <div class="shelfSecRule"></div>
+          <section class="shelfSec" data-sec="arrows">
+            <div class="shelfHead"><span class="shelfName">Arrows</span></div>
+            <div class="shelfGrid" data-cat="arrows">
+              <button class="cell" type="button" title="Solid arrow" data-place="arrow" data-dash="solid"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+              <button class="cell" type="button" title="Solid line" data-place="arrow" data-dash="solid" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="4.5"/></svg></button>
+              <button class="cell" type="button" title="Dashed arrow" data-place="arrow" data-dash="dashed"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+              <button class="cell" type="button" title="Dashed line" data-place="arrow" data-dash="dashed" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/></svg></button>
+              <button class="cell" type="button" title="Dotted arrow" data-place="arrow" data-dash="dotted"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="8.1" stroke-dasharray=".001 17"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+              <button class="cell" type="button" title="Dotted line" data-place="arrow" data-dash="dotted" data-head="no"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L58 17" stroke-width="8.1" stroke-dasharray=".001 17"/></svg></button>
+            </div>
+          </section>
+          <div class="shelfSecRule"></div>
+          <section class="shelfSec" data-sec="zones">
+            <div class="shelfHead"><span class="shelfName">Zones</span></div>
+            <div class="shelfGrid" data-cat="zones">
+              <button class="cell" type="button" title="Box" data-place="box" data-shape="rect" data-c="#9ca3af"><svg viewBox="0 0 34 34"><rect x="4" y="10" width="26" height="15" rx="1" fill="#9ca3af" opacity=".45"/></svg></button>
+              <button class="cell" type="button" title="Circle" data-place="box" data-shape="ellipse" data-c="#fde047"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="10" fill="#fde047" opacity=".6"/></svg></button>
+              <button class="cell" type="button" title="Triangle" data-place="box" data-shape="triangle" data-c="#ef4444"><svg viewBox="0 0 34 34"><polygon points="17,8 30,25 4,25" fill="#ef4444" opacity=".45"/></svg></button>
+              <button class="cell" type="button" title="Outline" data-place="box" data-shape="outline" data-c="#3b82f6"><svg viewBox="0 0 34 34"><rect x="5" y="11" width="24" height="13" fill="none" stroke="#3b82f6" stroke-width="3"/></svg></button>
+            </div>
+          </section>
+          <div class="shelfSecRule"></div>
+          <section class="shelfSec" data-sec="equipment">
+            <div class="shelfHead"><span class="shelfName">Equipment</span></div>
+            <div class="shelfGrid" data-cat="equipment">
+              <button class="cell" type="button" title="Ball" data-place="ball" data-art="assets/ball.svg" data-w="18" data-h="18"><img src="assets/ball.svg" alt="" width="24" height="24"></button>
+              <button class="cell" type="button" title="Cone" data-place="cone" data-art="assets/cone.svg" data-w="28" data-h="18"><img src="assets/cone.svg" alt="" width="26" height="17"></button>
+              <button class="cell" type="button" title="Goal" data-place="goal" data-art="assets/goal.svg" data-w="64" data-h="34"><img src="assets/goal.svg" alt="" width="30" height="16"></button>
+              <button class="cell" type="button" title="Label" data-place="text"><span class="cellLetter" style="font-size:18px;color:inherit">A</span></button>
+            </div>
+          </section>
+        </div></div>
+        <div class="shelfRail">
+          <div class="shelfRailList">
+            <button type="button" class="active" data-value="players">Players</button>
+            <button type="button" data-value="arrows">Arrows</button>
+            <button type="button" data-value="zones">Zones</button>
+            <button type="button" data-value="equipment">Equipment</button>
+          </div>
+        </div>
+      </div>
+      <button class="panelFold" type="button" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 6l-6 6l6 6"/></svg>Hide panel</button>
+      <div class="stylesShelf hidden" data-panel="styles">
+        <div data-when="arrow">
+          <div class="styleTabs">
+            <div class="styleTabList" role="tablist"><button type="button" class="styleTab on" role="tab" aria-selected="true">Line</button><button type="button" class="styleTab" role="tab" aria-selected="false">Head</button><button type="button" class="styleTab" role="tab" aria-selected="false">Shadow</button></div>
+            <button type="button" class="styleKit" aria-label="Colour"><span style="background:#e02020"></span><svg viewBox="0 0 12 8"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
+          </div>
+          <div class="styleBody">
+            <div class="styleRings" role="group" aria-label="Line" data-bind="dash">
+              <button type="button" class="styleRing on" aria-label="Solid line" data-value="solid"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+              <button type="button" class="styleRing" aria-label="Dashed line" data-value="dashed"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="4.5" stroke-dasharray="10.799999999999999 9"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+              <button type="button" class="styleRing" aria-label="Dotted line" data-value="dotted"><svg class="obj" viewBox="0 0 62 34" style="--c:currentColor" aria-hidden="true"><path class="shaft" d="M4 17L46.8 17" stroke-width="8.1" stroke-dasharray=".001 17"/><path class="head" d="M58 17L44 25.7Q46.8 17 44 8.3Z"/></svg></button>
+            </div>
+            <div class="styleMain">
+              <input class="styleRail" type="range" min="3" max="6.5" step="0.5" value="4.5" aria-label="Width" data-bind="w">
+              <div class="styleEnds"><span>Thin</span><span>Thick</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="nameBox" data-when="player">
+          <div class="nameFields">
+            <input class="in nameIn" value="Finch" maxlength="24" aria-label="Name" placeholder="Name" data-bind="name">
+            <input class="numToggle hasNo numEdit" value="7" maxlength="2" inputmode="numeric" aria-label="Number" data-bind="no">
+            <button type="button" class="rosterBtn" aria-label="Squad" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0-4 0m-2 8v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M15 5a2 2 0 1 0 4 0a2 2 0 0 0-4 0m2 5h2a2 2 0 0 1 2 2v1M5 5a2 2 0 1 0 4 0a2 2 0 0 0-4 0m-2 8v-1a2 2 0 0 1 2-2h2"/></svg></button>
+          </div>
+        </div>
+        <div class="nameBox" data-when="box text ball cone goal"><p class="styleEmptyNote">Use the bar below, or drag it on the board.</p></div>
+      </div>
+      <div class="quickSet hidden" data-panel="settings">
+        <div class="panelScroll"><div class="setGroup">
+          <button type="button" class="setItem" data-open="#match"><span class="setItemLabel">Teams</span><span class="setItemValue">Harbour v Upland</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+          <button type="button" class="setItem"><span class="setItemLabel">Background</span><span class="setItemValue">Pitch</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+          <div class="setItem setItemStatic"><span class="setItemLabel">Players</span><span class="stepper"><button type="button" data-step="-1" aria-label="Smaller players">−</button><input class="stepVal" value="13" aria-label="Player size"><button type="button" data-step="1" aria-label="Bigger players">+</button></span></div>
+          <button type="button" class="setItem quickDo"><span class="setItemLabel">Save styles as default</span></button>
+          <button type="button" class="setItem" data-quick="more" data-open="#settings"><span class="setItemLabel">More settings</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+        </div></div>
+      </div>
+      <div class="options">
+        <span class="hint" data-when="none">Pick something on the board, or choose a shape to place.</span>
+        <label class="lbl" data-when="player">Name <input class="labelIn nameIn" maxlength="24" data-bind="name"></label>
+        <label class="lbl" data-when="player">No. <input class="labelIn" maxlength="2" inputmode="numeric" data-bind="no"></label>
+        <label class="lbl" data-when="text">Text <input class="labelIn nameIn" maxlength="24" data-bind="label"></label>
+        <span class="seg" role="group" aria-label="Line" data-when="arrow" data-bind="dash"><button type="button" class="active" data-value="solid">Solid</button><button type="button" data-value="dashed">Dashed</button><button type="button" data-value="dotted">Dotted</button></span>
+        <span class="seg" role="group" aria-label="End" data-when="arrow" data-bind="head"><button type="button" class="active" data-value="yes">Arrow</button><button type="button" data-value="no">Line</button></span>
+        <span class="seg" role="group" aria-label="Shape" data-when="box" data-bind="shape"><button type="button" class="active" data-value="rect">Box</button><button type="button" data-value="ellipse">Circle</button><button type="button" data-value="triangle">Triangle</button><button type="button" data-value="outline">Outline</button></span>
+        <span data-when="player arrow box text"><span class="swRow" role="group" aria-label="Colour">
+          <button class="sw active" type="button" aria-label="Red" data-value="#e02020" style="background:#e02020"></button>
+          <button class="sw" type="button" aria-label="Navy" data-value="#1e2f6f" style="background:#1e2f6f"></button>
+          <button class="sw" type="button" aria-label="Blue" data-value="#3b82f6" style="background:#3b82f6"></button>
+          <button class="sw" type="button" aria-label="Purple" data-value="#7c3aed" style="background:#7c3aed"></button>
+          <button class="sw" type="button" aria-label="Green" data-value="#16a34a" style="background:#16a34a"></button>
+          <button class="sw" type="button" aria-label="Yellow" data-value="#facc15" style="background:#facc15"></button>
+          <button class="sw" type="button" aria-label="White" data-value="#ffffff" style="background:#ffffff"></button>
+          <button class="sw" type="button" aria-label="Black" data-value="#111111" style="background:#111111"></button>
+        </span></span>
+        <span class="hint" data-when="ball cone goal">Drag it, or use the buttons to order, copy and delete.</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toolbar" aria-label="Rooms" data-rooms>
+    <button type="button" data-room="settings" aria-expanded="false"><span class="tlabel">Settings</span></button>
+    <button type="button" class="active" data-room="shapes" aria-expanded="true"><span class="tlabel">Shapes</span></button>
+    <button type="button" data-room="styles" aria-expanded="false"><span class="tlabel">Styles</span></button>
+  </nav>
+</div>
+
+<div class="modal hidden" id="share" role="dialog" aria-modal="true" aria-label="Share">
+  <div class="sheet shareSheet">
+    <div class="sheetHead"><strong>Share</strong><button type="button" data-close>Close</button></div>
+    <button type="button" class="shareRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 15l6-6m-4-3l.463-.536a5 5 0 0 1 7.071 7.072L18 13m-5 5l-.397.534a5.07 5.07 0 0 1-7.127 0a4.97 4.97 0 0 1 0-7.071L6 11"/></g></svg><span><b>Copy link</b><small>Anyone with the link can view this board.</small></span></button>
+    <button type="button" class="shareRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="m3 16l5-5c.928-.893 2.072-.893 3 0l5 5"/><path d="m14 14l1-1c.928-.893 2.072-.893 3 0l3 3"/></g></svg><span><b>Save image</b><small>A PNG at twice the size of the board.</small></span></button>
+    <button type="button" class="shareRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16l13-8z"/></svg><span><b>Export animation</b><small>Every board in the project, one after another.</small></span></button>
+  </div>
+</div>
+<div class="modal hidden" id="settings" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="sheet setSheet">
+    <div class="setNav"><strong class="setTitle">Settings</strong><button type="button" class="setDone" data-close>Done</button></div>
+    <div>
+      <div class="setGroup">
+        <button type="button" class="setItem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="M9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0m-2.832 8.849A4 4 0 0 1 10 16h4a4 4 0 0 1 3.834 2.855"/></g></svg><span class="setItemLabel">Account</span><span class="setTag setTagPro">Pro</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+        <button type="button" class="setItem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 4.5l-8 4.5l-8-4.5zM4 12l8 4.5l8-4.5M4 16.5L12 21l8-4.5"/></svg><span class="setItemLabel">Projects</span><span class="setItemValue">4</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+        <button type="button" class="setItem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 9h3v6H3zm15 0h3v6h-3z"/><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9-2v14"/></g></svg><span class="setItemLabel">Background</span><span class="setItemValue">Pitch</span><svg class="ic setChev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg></button>
+      </div>
+      <div class="setGroupHead">Board</div>
+      <div class="setGroup">
+        <div class="setItem setItemStatic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.87a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span class="setItemLabel">Names</span>
+          <div class="setSeg" role="group" aria-label="Names"><button type="button">First</button><button type="button" class="active">Last</button><button type="button">Full</button></div>
+        </div>
+        <div class="setItem setItemStatic setToolRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9-2v2m0 3v1m0 3v1m0 3v1M7 3v2m10-2v2"/><path d="M15 10.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-3 0M6 9h1.5a1.5 1.5 0 0 1 0 3H7h.5a1.5 1.5 0 0 1 0 3H6"/></g></svg><span class="setItemLabel">Scoreboard<span class="setToolNote">Shown at the top of the pitch</span></span>
+          <button type="button" class="setToolSwitch" role="switch" aria-checked="true" aria-label="Scoreboard"><span class="mTrack"><span class="mThumb"></span></span></button>
+        </div>
+      </div>
+      <p class="setNote">These apply to every board in the project.</p>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="match" role="dialog" aria-modal="true" aria-label="Match details">
+  <div class="sheet matchSheet">
+    <div class="sheetHead"><strong>Match details</strong><button type="button" data-close>Done</button></div>
+    <div class="mPair">
+      <label class="mField mGrow"><span class="mLabel">Home</span><input class="labelIn mGrow" value="Harbour"></label>
+      <label class="mField mGrow"><span class="mLabel">Away</span><input class="labelIn mGrow" value="Upland"></label>
+    </div>
+    <div class="mField"><span class="mLabel">Score</span>
+      <div class="mScore">
+        <span class="stepper"><button type="button" data-step="-1" aria-label="One fewer for home">−</button><input class="labelIn mStepIn" inputmode="numeric" value="2" aria-label="Home score"><button type="button" data-step="1" aria-label="One more for home">+</button></span>
+        <span class="mDash">–</span>
+        <span class="stepper"><button type="button" data-step="-1" aria-label="One fewer for away">−</button><input class="labelIn mStepIn" inputmode="numeric" value="1" aria-label="Away score"><button type="button" data-step="1" aria-label="One more for away">+</button></span>
+      </div>
+    </div>
+    <div class="mSwitches">
+      <button type="button" class="mSwitch on" role="switch" aria-checked="true">Show scoreboard<span class="mTrack"><span class="mThumb"></span></span></button>
+      <button type="button" class="mSwitch" role="switch" aria-checked="false">Show date<span class="mTrack"><span class="mThumb"></span></span></button>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="boards" role="dialog" aria-modal="true" aria-label="Boards">
+  <div class="sheet">
+    <div class="sheetHead"><strong>Boards</strong><button type="button" data-close>Close</button></div>
+    <div>
+      <div class="libCard boardCard is-live">
+        <span class="boardNum">1</span>
+        <span class="boardShot"><svg class="libShot" viewBox="0 0 800 618" aria-hidden="true"><image href="assets/pitch-plain.svg" width="800" height="618"/><circle cx="60" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="120" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="250" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="370" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="190" cy="500" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="200" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="420" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="130" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="520" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="490" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="740" cy="309" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="640" cy="150" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="650" cy="260" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="650" cy="360" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="640" cy="480" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="560" cy="220" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="560" cy="400" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="420" cy="180" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="420" cy="440" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="270" cy="300" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/></svg></span>
+        <span class="boardMeta"><span class="boardTitle">Build-up</span><span class="boardNote">Back four split, six drops between them.</span></span>
+        <span class="boardActs">
+          <button type="button" aria-label="Move earlier" title="Move earlier" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 15l6-6l6 6"/></svg></button>
+          <button type="button" aria-label="Move later" title="Move later"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></button>
+          <button type="button" aria-label="Delete this board" title="Delete this board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg></button>
+        </span>
+      </div>
+      <div class="libLink">
+        <button type="button" title="How long this move takes">1.2s</button>
+        <button type="button" title="How this move accelerates">ease</button>
+        <button type="button" aria-label="Add a board here" title="Add a board here"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div class="libCard boardCard">
+        <span class="boardNum">2</span>
+        <span class="boardShot"><svg class="libShot" viewBox="0 0 800 618" aria-hidden="true"><image href="assets/pitch-plain.svg" width="800" height="618"/><circle cx="60" cy="309" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="260" cy="100" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="210" cy="250" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="210" cy="370" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="260" cy="520" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="400" cy="210" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="390" cy="400" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="590" cy="110" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="610" cy="290" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="570" cy="480" r="20" fill="#e02020" stroke="#0b0b0e" stroke-width="7"/><circle cx="740" cy="309" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="660" cy="170" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="670" cy="270" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="670" cy="350" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="660" cy="450" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="610" cy="200" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="600" cy="390" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="500" cy="230" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="480" cy="430" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/><circle cx="330" cy="310" r="20" fill="#1e2f6f" stroke="#0b0b0e" stroke-width="7"/></svg></span>
+        <span class="boardMeta"><span class="boardTitle">Into the half-space</span><span class="boardNote boardNote--empty">No note</span></span>
+        <span class="boardActs">
+          <button type="button" aria-label="Move earlier" title="Move earlier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 15l6-6l6 6"/></svg></button>
+          <button type="button" aria-label="Move later" title="Move later" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></button>
+          <button type="button" aria-label="Delete this board" title="Delete this board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg></button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="newBoard" role="dialog" aria-modal="true" aria-label="New board">
+  <div class="sheet">
+    <div class="sheetHead"><strong>New board</strong><button type="button" data-close>Close</button></div>
+    <button type="button" class="kindOpt" data-close><span class="kindName">Copy this one</span><span class="kindWhat">Start from where everybody is standing now.</span></button>
+    <button type="button" class="kindOpt" data-close><span class="kindName">Empty pitch</span><span class="kindWhat">Nothing on it.</span></button>
+  </div>
+</div>
+<script>
+  // The rows in this example don't leave the page; they only answer.
+  document.querySelectorAll("#share .shareRow").forEach((row) => row.addEventListener("click", () => {
+    ui.closeSheet(document.querySelector("#share"));
+    ui.toast(row.querySelector("b").textContent + ": example only");
+  }));
+</script>
+</body>
+</html>

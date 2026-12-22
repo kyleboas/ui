@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfc">
+  <title>Kyle Boas</title>
+  <meta name="description" content="The look of kyleboas.com: a small paper-white page of dots, dates and dotted links, with 46 loaders.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kyle Boas UI Kit — example page">
+  <meta property="og:description" content="The look of kyleboas.com: a small paper-white page of dots, dates and dotted links, with 46 loaders.">
+  <meta property="og:url" content="https://ui.kyleboas.com/kyleboas/example">
+  <meta property="og:image" content="https://ui.kyleboas.com/kyleboas/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kyle Boas UI Kit, beside its example page">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="fade">
+    <img src="assets/avatar.png" alt="Kyle Boas" class="avatar">
+    <div>
+      <h1>Kyle Boas</h1>
+      <p class="sub">Currently <span class="tw" data-phrases="writing about football|building websites|creating agentic systems|analyzing football tactics"></span><span class="cur">|</span></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="fade" data-s="1">
+      <p class="body">Author of the <a href="#">Tactics Journal</a>, a blog analyzing football tactics. I spot trends before they become popular. I point out what works, what doesn't work, and what we should be paying attention to.</p>
+      <p class="body">When I'm not writing about football, I build things for the web.</p>
+    </section>
+
+    <section class="fade" data-s="2">
+      <h2 class="label">WRITING</h2>
+      <div class="wl" id="posts">
+        <a href="#" class="wi"><span>CHATGPTactics</span><span class="dt">Nov 2, 2025</span></a>
+        <a href="#" class="wi"><span>The taker is the most important player in the set piece</span><span class="dt">Oct 31, 2025</span></a>
+        <a href="#" class="wi"><span>Liverpool are losing second balls</span><span class="dt">Oct 28, 2025</span></a>
+        <a href="#" class="wi"><span>The Premier League is stale</span><span class="dt">Oct 21, 2025</span></a>
+      </div>
+      <!-- the loader shows while older posts are on their way -->
+      <p class="sub" id="loading" style="display: flex; align-items: center; gap: 10px">
+        <span class="il-loader" data-variant="dot-pulse" aria-hidden="true" style="--il-size: 24px"></span>
+        <span class="tl-loader" data-variant="cascade">Loading older posts</span>
+      </p>
+      <a href="index.html#archive" class="more-link" id="all" hidden>View all posts →</a>
+    </section>
+
+    <section class="fade" data-s="3">
+      <h2 class="label">PROJECTS</h2>
+      <div class="tl">
+        <div class="tl-i">
+          <span class="dot active"></span>
+          <a href="#" class="tl-a">
+            <img src="assets/projects/syncd.png" alt="" class="tl-img">
+            <div>
+              <div class="tl-h"><h3>Syncd</h3><span class="yr">2026</span></div>
+              <p class="desc">Watch YouTube together in sync on any screen, with board games to play in the room.</p>
+            </div>
+          </a>
+        </div>
+        <div class="tl-i">
+          <span class="dot active"></span>
+          <a href="#" class="tl-a">
+            <img src="assets/projects/flightspoke.svg" alt="" class="tl-img">
+            <div>
+              <div class="tl-h"><h3>flightspoke</h3><span class="yr">2026</span></div>
+              <p class="desc">An airport's airline routes drawn as a hub and its spokes.</p>
+              <span class="stat"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 0</span>
+            </div>
+          </a>
+        </div>
+        <div class="tl-i">
+          <span class="dot active"></span>
+          <a href="#" class="tl-a">
+            <img src="assets/projects/divernote.png" alt="" class="tl-img">
+            <div>
+              <div class="tl-h"><h3>Divernote</h3><span class="yr">2025</span></div>
+              <p class="desc">Notes, tasks and projects on one timeline of days, and coding agents that work on your own computers.</p>
+            </div>
+          </a>
+        </div>
+        <div class="tl-i">
+          <span class="dot"></span>
+          <a href="#" class="tl-a">
+            <img src="assets/avatar.png" alt="" class="tl-img">
+            <div>
+              <div class="tl-h"><h3>Kyle Boas</h3><span class="yr">2024</span></div>
+              <p class="desc">Personal website. A minimal portfolio and blog.</p>
+              <span class="stat"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 0</span>
+            </div>
+          </a>
+        </div>
+        <div class="tl-i">
+          <span class="dot"></span>
+          <a href="#" class="tl-a">
+            <img src="assets/projects/tacticsjournal.png" alt="" class="tl-img">
+            <div>
+              <div class="tl-h"><h3>Tactics Journal</h3><span class="yr">2023</span></div>
+              <p class="desc">A blog analyzing football tactics.</p>
+              <span class="stat"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg> 1</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade" data-s="4">
+      <h2 class="label">EXPERIENCE</h2>
+      <ul class="exp">
+        <li><div><h3>Author</h3><p class="sub">Tactics Journal</p></div><span class="dt">Jan 2023 – Present</span></li>
+        <li><div><h3>Founder and Editor</h3><p class="sub">IFATC Education Group</p></div><span class="dt">Jan 2018 – Aug 2022</span></li>
+      </ul>
+    </section>
+
+    <section class="fade" data-s="5">
+      <h2 class="label">LINKS</h2>
+      <div class="links">
+        <a href="#">Tactics Journal</a>
+        <a href="index.html">UI collection</a>
+        <a href="#">Bluesky</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+        <a href="#">RSS</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fade" data-s="6">
+    <span class="badge">v1.0</span>
+    <span class="copy">Kyle Boas © 2026</span>
+  </footer>
+</div>
+
+<script>
+  // Stand-in for a real request: the older posts arrive after eight seconds.
+  setTimeout(function () {
+    var older = [["Free water", "Oct 24, 2025"], ["How MKBHD edits videos", "Oct 14, 2025"], ["Own your work", "Jan 15, 2025"]];
+    document.getElementById("posts").insertAdjacentHTML("beforeend", older.map(function (p) {
+      return '<a href="#" class="wi"><span>' + p[0] + '</span><span class="dt">' + p[1] + '</span></a>';
+    }).join(""));
+    document.getElementById("loading").remove();
+    document.getElementById("all").hidden = false;
+  }, 8000);
+</script>
+</body>
+</html>
