@@ -28,7 +28,7 @@
   var sans = 'system-ui, sans-serif', mono = '"SF Mono", ui-monospace, Menlo, monospace';
   var light = 'rgb(0 0 0 / .1)', dark = 'rgb(255 255 255 / .14)';
   var kits = {
-    basic: { name: 'Orbit', line: 'A clean, minimal kit for general use.', w: 1100, bg: '#f5f5f7', fg: '#1d1d1f', dim: '#6e6e73', accent: '#0071e3', edge: light, font: sans },
+    basic: { name: 'Orbit', line: 'A clean, minimal kit for general use.', w: 1100, bg: '#f5f5f7', fg: '#1d1d1f', dim: '#6e6e73', accent: '#a3195b', edge: light, font: sans },
     tacticsjournal: { name: 'Tactics Journal', line: 'The look of tacticsjournal.com.', logo: 'logo.png', w: 900, size: 46, bg: '#f5f5f7', fg: '#1d1d1f', dim: '#6e6e73', accent: '#004c64', edge: light, font: 'Helvetica, Arial, sans-serif' },
     deck: { name: 'Deck', line: 'The multi-column reader for X and the web.', logo: 'logo.png', round: true, w: 1300, bg: '#ececec', fg: '#1d1d1f', dim: '#66666b', accent: '#007aff', edge: light, font: sans },
     scope: { name: 'Scope', line: 'The dark, STARS-style radar scope.', logo: 'icon.svg', w: 1100, bg: '#1c1c1e', fg: '#f2f2f7', dim: '#98989f', accent: '#5ac8fa', edge: dark, font: sans },
@@ -37,7 +37,7 @@
     syncdchat: { name: 'Syncd', line: 'The watch room, and the pieces its games are built from.', logo: 'logo.png', invert: true, w: 1100, bg: '#1f1f22', fg: '#f5f5f7', dim: '#98989f', accent: '#0a84ff', edge: dark, font: sans },
     flightspoke: { name: 'flightspoke', line: 'Every route from one airport, on a black map.', logo: 'icon.svg', w: 1100, bg: '#1c1c1e', fg: '#f2f2f7', dim: '#98989f', accent: '#4fb3ff', edge: dark, font: sans }
   };
-  var home = { name: 'UI Kits', by: 'by Kyle Boas', line: 'One CSS file, one optional JS file, and live docs for each.', bg: '#ffffff', fg: '#1d1d1f', dim: '#6e6e73', accent: '#0071e3', edge: light, font: sans };
+  var home = { name: 'UI Kits', by: 'by Kyle Boas', line: 'One CSS file, one optional JS file, and live docs for each.', bg: '#ffffff', fg: '#1d1d1f', dim: '#6e6e73', accent: '#a3195b', edge: light, font: sans };
 
   var id = new URLSearchParams(location.search).get('kit'), kit = id ? kits[id] : home;
   var card = document.querySelector('.card'), words = document.querySelector('.words');

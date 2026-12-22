@@ -96,7 +96,7 @@
   <h3>Theming</h3>
   <p>Light and dark follow the system. Force one with <code>&lt;html data-theme="dark"&gt;</code> or <code>ui.setTheme("light" | "dark" | "auto")</code>. Restyle by overriding tokens:</p>
   <div class="ex-code" style="border: 1px solid var(--border); border-radius: 14px; margin-top: 12px"><pre><code>:root {
-  --accent: #bf5af2;
+  --accent: #1f5c46;
   --radius-lg: 24px;
 }</code></pre></div>
 </section>
@@ -234,7 +234,7 @@
 <!-- ============ FORMS ============ -->
 <section class="doc" id="input">
   <h2>Text field</h2>
-  <p>Tall, rounded fields with a blue focus ring. Wrap in <code>.field</code> for a label, hint or error.</p>
+  <p>Tall, rounded fields with a plum focus ring. Wrap in <code>.field</code> for a label, hint or error.</p>
   <div class="ex" data-title="With label and hint">
     <div class="field" style="max-width: 420px">
       <label for="f1">Name</label>
@@ -257,7 +257,7 @@
   <p>The label sits inside the field and shrinks up when you type. The input needs <code>placeholder=" "</code>.</p>
   <div class="ex">
     <div class="stack" style="max-width: 420px">
-      <div class="float"><input id="fl1" class="input" placeholder=" "><label for="fl1">Email or Phone Number</label></div>
+      <div class="float"><input id="fl1" class="input" placeholder=" "><label for="fl1">Email</label></div>
       <div class="float"><input id="fl2" class="input" type="password" placeholder=" "><label for="fl2">Password</label></div>
     </div>
   </div>
@@ -308,9 +308,9 @@
   <p>Large selectable boxes for choosing one option, like a configurator. Wraps a hidden radio.</p>
   <div class="ex">
     <div class="stack" style="max-width: 420px; gap: 12px">
-      <label class="option"><input type="radio" name="storage" checked><div class="row"><strong>256GB</strong><span>$999</span></div></label>
-      <label class="option"><input type="radio" name="storage"><div class="row"><strong>512GB</strong><span>$1,199</span></div></label>
-      <label class="option"><input type="radio" name="storage"><div class="row"><strong>1TB</strong><span>$1,399</span></div></label>
+      <label class="option"><input type="radio" name="arm" checked><div class="row"><strong>30 cm</strong><span>$89</span></div></label>
+      <label class="option"><input type="radio" name="arm"><div class="row"><strong>45 cm</strong><span>$104</span></div></label>
+      <label class="option"><input type="radio" name="arm"><div class="row"><strong>60 cm</strong><span>$119</span></div></label>
     </div>
   </div>
 </section>
@@ -320,9 +320,9 @@
   <p>Uses the segmented-control behavior from <code>ui.js</code>.</p>
   <div class="ex">
     <div class="swatches" data-segmented>
-      <button class="swatch" aria-pressed="true" value="Graphite" style="background:#3a3a3c" aria-label="Graphite"></button>
-      <button class="swatch" aria-pressed="false" value="Ocean" style="background:#0071e3" aria-label="Ocean"></button>
-      <button class="swatch" aria-pressed="false" value="Sunset" style="background:#ff7a45" aria-label="Sunset"></button>
+      <button class="swatch" aria-pressed="true" value="Plum" style="background:#a3195b" aria-label="Plum"></button>
+      <button class="swatch" aria-pressed="false" value="Pine" style="background:#1f5c46" aria-label="Pine"></button>
+      <button class="swatch" aria-pressed="false" value="Brick" style="background:#c4512d" aria-label="Brick"></button>
       <button class="swatch" aria-pressed="false" value="Silver" style="background:#e3e4e5" aria-label="Silver"></button>
     </div>
   </div>
@@ -335,13 +335,13 @@
   <div class="ex" data-bg="surface">
     <div class="grid">
       <div class="card hover">
-        <h3>Get it fast. Get it free.</h3>
-        <p class="muted">Most orders arrive within three days.</p>
+        <h3>Built when you order</h3>
+        <p class="muted">Your lamp is made that week, then sent flat.</p>
         <a class="link-chevron" href="#">Learn more</a>
       </div>
       <div class="card">
-        <h3>Help when you need it.</h3>
-        <p class="muted">Talk to a specialist any time.</p>
+        <h3>Ask the workshop</h3>
+        <p class="muted">Someone who builds them will answer.</p>
       </div>
     </div>
   </div>
@@ -354,14 +354,14 @@
   <div class="ex">
     <div class="grid two">
       <div class="tile" style="min-height: 320px">
-        <h2 class="title">Product</h2>
-        <p class="subhead">A short, punchy line.</p>
+        <h2 class="title">Clamp lamp</h2>
+        <p class="subhead">Grips any edge up to 6 cm.</p>
         <div class="links"><a class="link-chevron" href="#">Learn more</a><a class="link-chevron" href="#">Buy</a></div>
-        <div class="art"><div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#8ec5ff,#0071e3)"></div></div>
+        <div class="art"><div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#f08ab8,#a3195b)"></div></div>
       </div>
       <div class="tile dark" style="min-height: 320px">
-        <h2 class="title">Product Pro</h2>
-        <p class="subhead">More room for bigger work.</p>
+        <h2 class="title">Floor lamp</h2>
+        <p class="subhead">The same arm on a tall pole.</p>
         <div class="row center"><button class="btn">Learn more</button><button class="btn secondary">Buy</button></div>
         <div class="art"><div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#ffd59e,#ff7a45)"></div></div>
       </div>
@@ -376,8 +376,8 @@
   <div class="ex">
     <header class="hero" style="padding: 24px 0">
       <div class="eyebrow">New</div>
-      <h1 class="headline">Product</h1>
-      <p class="subhead">Small enough to carry. <span class="gradient-text">Built to last.</span></p>
+      <h1 class="headline">Desk lamp</h1>
+      <p class="subhead">One arm, one joint, <span class="gradient-text">a full circle of light.</span></p>
       <div class="row"><button class="btn">Buy</button><button class="btn secondary">Learn more</button></div>
     </header>
   </div>
@@ -410,9 +410,9 @@
   <p>Two-column label/value list for tech specs or details.</p>
   <div class="ex">
     <dl class="specs">
-      <dt>Size</dt><dd>24 × 16 cm</dd>
-      <dt>Battery</dt><dd>Up to 22 hours</dd>
-      <dt>Weight</dt><dd>420 grams</dd>
+      <dt>Size</dt><dd>48 cm tall, 30 cm arm</dd>
+      <dt>Bulb</dt><dd>E27, up to 12 W</dd>
+      <dt>Weight</dt><dd>1.8 kg</dd>
     </dl>
   </div>
 </section>
@@ -423,8 +423,8 @@
     <table class="table">
       <thead><tr><th>Order</th><th>Status</th><th>Total</th></tr></thead>
       <tbody>
-        <tr><td>#1042</td><td><span class="badge success">Delivered</span></td><td>$999</td></tr>
-        <tr><td>#1043</td><td><span class="badge accent">Shipped</span></td><td>$1,199</td></tr>
+        <tr><td>#1042</td><td><span class="badge success">Delivered</span></td><td>$89</td></tr>
+        <tr><td>#1043</td><td><span class="badge accent">Shipped</span></td><td>$104</td></tr>
         <tr><td>#1044</td><td><span class="badge danger">Cancelled</span></td><td>$49</td></tr>
       </tbody>
     </table>
@@ -467,7 +467,7 @@
   <h2>Toast</h2>
   <p>A short frosted message at the bottom of the screen. Needs <code>ui.js</code>.</p>
   <div class="ex">
-    <button class="btn gray" onclick="ui.toast('Added to cart')">Show toast</button>
+    <button class="btn gray" onclick="ui.toast('Added to basket')">Show toast</button>
   </div>
 </section>
 
@@ -479,7 +479,7 @@
       <button class="btn gray" onclick="document.getElementById('demo-modal').showModal()">Open modal</button>
       <dialog id="demo-modal" class="modal center">
         <h3 style="font-size: 28px">Remove this item?</h3>
-        <p class="muted">It will be removed from your cart.</p>
+        <p class="muted">It will be removed from your basket.</p>
         <form method="dialog" class="stack" style="margin-top: 24px; gap: 10px">
           <button class="btn lg block">Remove</button>
           <button class="btn lg block gray">Cancel</button>

@@ -18,11 +18,8 @@
   <script src="ui.js"></script>
   <style>
     .kit-label { font: 600 17px var(--font); letter-spacing: -.022em; color: var(--muted); margin-bottom: 24px; }
-    .orb { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #8ec5ff, #0071e3 55%, #003a80); box-shadow: 0 30px 60px rgb(0 113 227 / .35); }
-    .orb.warm { background: radial-gradient(circle at 30% 30%, #ffd59e, #ff7a45 55%, #a3271f); box-shadow: 0 30px 60px rgb(255 122 69 / .35); }
-    .orb.mono { background: radial-gradient(circle at 30% 30%, #fff, #8e8e93 55%, #1d1d1f); box-shadow: 0 30px 60px rgb(0 0 0 / .4); }
-    .device { width: min(560px, 90%); aspect-ratio: 16/10; border-radius: 22px; background: linear-gradient(160deg, #1d1d1f, #3a3a3c); box-shadow: 0 40px 80px rgb(0 0 0 / .25); display: grid; place-items: center; }
-    .device span { font: 600 64px var(--font-display); }
+    .lamp { --shade: var(--accent); display: block; width: min(480px, 100%); }
+    .lamp .shade { fill: var(--shade); }
   </style>
 </head>
 <body>
@@ -33,15 +30,15 @@
   <div class="container">
     <a class="brand" href="#">◆ Orbit</a>
     <ul>
-      <li><a href="#">Store</a></li><li><a href="#">Products</a></li><li><a href="#">Accessories</a></li>
-      <li><a href="#">Support</a></li><li><a href="#">About</a></li>
+      <li><a href="#">Lamps</a></li><li><a href="#">Bulbs</a></li><li><a href="#">Spare parts</a></li>
+      <li><a href="#">Repairs</a></li><li><a href="#">Workshop</a></li>
     </ul>
     <a href="#" aria-label="Search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="5.3"/><path d="M10.8 10.8L15 15"/></svg></a>
   </div>
 </nav>
 <div class="subnav">
   <div class="container">
-    <span class="title-sm">Orbit</span>
+    <span class="title-sm">Desk lamp</span>
     <div class="row" style="gap: 20px">
       <a href="#" style="font-size: 12px; color: var(--text)">Overview</a>
       <a href="#" style="font-size: 12px; color: var(--text)">Details</a>
@@ -52,16 +49,23 @@
 
 <!-- Hero -->
 <header class="hero container">
-  <div class="eyebrow reveal">New</div>
-  <h1 class="headline-xl reveal">Orbit</h1>
-  <p class="subhead reveal">Small enough to carry. <span class="gradient-text">Built to last.</span></p>
-  <p class="muted reveal">Starts at $999. Free returns for 30 days.</p>
+  <h1 class="headline-xl reveal">The lamp that goes <span class="gradient-text">all the way round.</span></h1>
+  <p class="subhead reveal">One arm, one joint, a full circle of light.</p>
+  <p class="muted reveal">From $89. Made to be repaired.</p>
   <div class="row reveal" style="margin-top: 12px">
-    <button class="btn">Buy</button>
-    <button class="btn secondary">Learn more</button>
+    <button class="btn">Choose yours</button>
+    <button class="btn secondary">See how it moves</button>
   </div>
-  <div class="reveal" style="display: grid; place-items: center; margin-top: 56px">
-    <div class="device"><span class="gradient-text">Orbit</span></div>
+  <div class="reveal" style="display: grid; place-items: center; margin-top: 40px">
+    <svg class="lamp" viewBox="0 0 480 400" role="img" aria-label="A desk lamp whose arm swings in a full circle">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 7" opacity=".35"><circle cx="240" cy="190" r="150"/><circle cx="240" cy="190" r="85"/></g>
+      <path d="M296 104L236 338H452L376 104z" fill="url(#beam1)"/>
+      <path d="M240 340V190L336 84" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <path class="shade" d="M284 106a52 52 0 0 1 104 0z"/>
+      <circle class="shade" cx="240" cy="190" r="13"/>
+      <rect x="176" y="338" width="128" height="14" rx="7" fill="currentColor"/>
+      <defs><linearGradient id="beam1" x2="0" y2="1"><stop stop-color="#ffc766" stop-opacity=".85"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></linearGradient></defs>
+    </svg>
   </div>
 </header>
 
@@ -69,16 +73,16 @@
 <section class="container wide" style="padding-bottom: 12px">
   <div class="grid two">
     <div class="tile reveal">
-      <h2 class="title">Orbit Air</h2>
-      <p class="subhead">Thin. Light. Ready for anything.</p>
-      <div class="links"><a class="link-chevron" href="#">Learn more</a><a class="link-chevron" href="#">Buy</a></div>
-      <div class="art"><div class="orb"></div></div>
+      <h2 class="title">Clamp it</h2>
+      <p class="subhead">Grips any edge up to 6 cm.</p>
+      <div class="links"><a class="link-chevron" href="#">Clamp lamp, $99</a></div>
+      <div class="art"><svg width="250" height="210" viewBox="0 0 250 210" aria-hidden="true"><rect y="118" width="250" height="26" rx="4" fill="var(--border)"/><path d="M178 104H102V162H160M134 104V52L196 26" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M160 190V148M146 148H174M144 190H176" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M162 56a34 34 0 0 1 68 0z" fill="var(--accent)"/></svg></div>
     </div>
     <div class="tile dark reveal">
-      <h2 class="title">Orbit Pro</h2>
-      <p class="subhead">More room for bigger work.</p>
-      <div class="row center"><button class="btn">Learn more</button><button class="btn secondary">Buy</button></div>
-      <div class="art"><div class="orb warm"></div></div>
+      <h2 class="title">Stand it</h2>
+      <p class="subhead">The same arm on a tall pole.</p>
+      <div class="links"><a class="link-chevron" href="#">Floor lamp, $149</a></div>
+      <div class="art"><svg width="250" height="240" viewBox="0 0 250 240" aria-hidden="true"><path d="M76 72L26 232H180L136 72z" fill="url(#beam1)"/><path d="M208 230V24L106 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M64 74a42 42 0 0 1 84 0z" fill="#c2317a"/><path d="M178 232H238" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg></div>
     </div>
   </div>
 </section>
@@ -101,22 +105,22 @@
       <button class="btn lg">Large</button>
       <button class="btn gray"><span class="spinner" style="width:14px;height:14px"></span> Loading</button>
     </div>
-    <div class="links" style="justify-content: flex-start"><a class="link-chevron" href="#">Learn more</a><a class="link-chevron" href="#">Compare models</a></div>
+    <div class="links" style="justify-content: flex-start"><a class="link-chevron" href="#">Learn more</a><a class="link-chevron" href="#">Compare lamps</a></div>
 
     <div class="kit-label" style="margin-top: 64px">Cards</div>
     <div class="grid">
       <div class="card hover reveal">
-        <h3>Get it fast. Get it free.</h3>
-        <p class="muted">Most orders arrive within three days.</p>
+        <h3>Built when you order</h3>
+        <p class="muted">Your lamp is made that week, then sent flat.</p>
         <a class="link-chevron" href="#">Learn more</a>
       </div>
       <div class="card hover reveal">
-        <h3>Send back your old one.</h3>
-        <p class="muted">We'll recycle it and take 10% off your order.</p>
-        <a class="link-chevron" href="#">How it works</a>
+        <h3>Swap a worn part</h3>
+        <p class="muted">Joints, cords and shades are sold separately.</p>
+        <a class="link-chevron" href="#">Find a part</a>
       </div>
       <div class="card hover reveal">
-        <h3>Help when you need it.</h3>
+        <h3>Ask the workshop</h3>
         <div class="row" style="margin-top: 16px"><span class="avatar">KB</span><div><strong>Support team</strong><div class="caption">Usually replies in 2 min</div></div></div>
       </div>
     </div>
@@ -125,31 +129,39 @@
 
 <section class="section">
   <div class="container">
-    <div class="kit-label">Configurator</div>
+    <div class="kit-label">Product picker</div>
     <div class="grid two" style="gap: 48px; align-items: start">
-      <div style="display: grid; place-items: center; background: var(--surface); border-radius: var(--radius-lg); padding: 60px 0">
-        <div class="orb mono" id="preview"></div>
+      <div style="display: grid; place-items: center; background: var(--surface); border-radius: var(--radius-lg); padding: 40px 24px" id="preview">
+    <svg class="lamp" viewBox="0 0 480 400" role="img" aria-label="A desk lamp whose arm swings in a full circle">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 7" opacity=".35"><circle cx="240" cy="190" r="150"/><circle cx="240" cy="190" r="85"/></g>
+      <path d="M296 104L236 338H452L376 104z" fill="url(#beam2)"/>
+      <path d="M240 340V190L336 84" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <path class="shade" d="M284 106a52 52 0 0 1 104 0z"/>
+      <circle class="shade" cx="240" cy="190" r="13"/>
+      <rect x="176" y="338" width="128" height="14" rx="7" fill="currentColor"/>
+      <defs><linearGradient id="beam2" x2="0" y2="1"><stop stop-color="#ffc766" stop-opacity=".85"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></linearGradient></defs>
+    </svg>
       </div>
       <div class="stack">
-        <span class="badge">New</span>
-        <h2 class="title" style="margin: 0">Buy Orbit</h2>
+        <span class="badge success">In stock</span>
+        <h2 class="title" style="margin: 0">Orbit desk lamp</h2>
         <div>
-          <p style="font-weight: 600; margin-bottom: 12px">Finish. <span class="muted" style="font-weight: 400" id="finish-name">Graphite</span></p>
+          <p style="font-weight: 600; margin-bottom: 12px">Shade: <span class="muted" style="font-weight: 400" id="finish-name">Plum</span></p>
           <div class="swatches" data-segmented id="finish">
-            <button class="swatch" aria-pressed="true" value="Graphite" style="background:#3a3a3c" aria-label="Graphite"></button>
-            <button class="swatch" aria-pressed="false" value="Ocean" style="background:#0071e3" aria-label="Ocean"></button>
-            <button class="swatch" aria-pressed="false" value="Sunset" style="background:#ff7a45" aria-label="Sunset"></button>
+            <button class="swatch" aria-pressed="true" value="Plum" style="background:#a3195b" aria-label="Plum"></button>
+            <button class="swatch" aria-pressed="false" value="Pine" style="background:#1f5c46" aria-label="Pine"></button>
+            <button class="swatch" aria-pressed="false" value="Brick" style="background:#c4512d" aria-label="Brick"></button>
           </div>
         </div>
         <div>
-          <p style="font-weight: 600; margin-bottom: 12px">Storage. <span class="muted" style="font-weight: 400">How much space do you need?</span></p>
+          <p style="font-weight: 600; margin-bottom: 12px">Arm length</p>
           <div class="stack" style="gap: 12px">
-            <label class="option"><input type="radio" name="storage" checked><div class="row"><strong>256GB</strong><span>$999</span></div></label>
-            <label class="option"><input type="radio" name="storage"><div class="row"><strong>512GB</strong><span>$1,199</span></div></label>
-            <label class="option"><input type="radio" name="storage"><div class="row"><strong>1TB</strong><span>$1,399</span></div></label>
+            <label class="option"><input type="radio" name="arm" checked><div class="row"><strong>30 cm</strong><span>$89</span></div></label>
+            <label class="option"><input type="radio" name="arm"><div class="row"><strong>45 cm</strong><span>$104</span></div></label>
+            <label class="option"><input type="radio" name="arm"><div class="row"><strong>60 cm</strong><span>$119</span></div></label>
           </div>
         </div>
-        <button class="btn lg block" onclick="ui.toast('Added to cart')">Add to Cart</button>
+        <button class="btn lg block" onclick="ui.toast('Added to basket')">Add to basket</button>
       </div>
     </div>
   </div>
@@ -158,9 +170,9 @@
 <section class="section alt">
   <div class="container" style="max-width: 640px">
     <div class="kit-label">Form</div>
-    <h2 class="title">Sign in.</h2>
+    <h2 class="title">Sign in</h2>
     <div class="stack">
-      <div class="float"><input id="em" class="input" placeholder=" "><label for="em">Email or Phone Number</label></div>
+      <div class="float"><input id="em" class="input" placeholder=" "><label for="em">Email</label></div>
       <div class="float"><input id="pw" type="password" class="input" placeholder=" "><label for="pw">Password</label></div>
       <div class="field">
         <input class="input" value="not-an-email" aria-invalid="true" aria-label="Email">
@@ -189,19 +201,19 @@
   <div class="container">
     <div class="kit-label">Tabs, specs &amp; badges</div>
     <div class="tabs" data-tabs>
-      <button aria-controls="t1" aria-selected="true">Orbit</button>
-      <button aria-controls="t2">Orbit Air</button>
-      <button aria-controls="t3">Orbit Pro</button>
+      <button aria-controls="t1" aria-selected="true">Desk</button>
+      <button aria-controls="t2">Clamp</button>
+      <button aria-controls="t3">Floor</button>
     </div>
     <div id="t1" style="padding-top: 32px">
       <dl class="specs">
-        <dt>Size</dt><dd>24 × 16 cm</dd>
-        <dt>Material</dt><dd>Recycled aluminum <span class="badge accent">New</span></dd>
-        <dt>Battery</dt><dd>Up to 22 hours</dd>
+        <dt>Size</dt><dd>48 cm tall, 30 cm arm</dd>
+        <dt>Material</dt><dd>Powder-coated steel <span class="badge accent">New</span></dd>
+        <dt>Bulb</dt><dd>E27, up to 12 W</dd>
       </dl>
     </div>
-    <div id="t2" style="padding-top: 32px"><p class="muted">Thinner and lighter. <span class="badge success">In stock</span></p></div>
-    <div id="t3" style="padding-top: 32px"><p class="muted">Pro everything. <span class="badge danger">Sold out</span></p></div>
+    <div id="t2" style="padding-top: 32px"><p class="muted">Fits edges up to 6 cm. <span class="badge success">In stock</span></p></div>
+    <div id="t3" style="padding-top: 32px"><p class="muted">140 cm tall, weighted base. <span class="badge danger">Sold out</span></p></div>
 
     <div class="stack" style="margin-top: 48px">
       <div class="alert info">Orders placed today ship tomorrow.</div>
@@ -215,7 +227,7 @@
 <section class="section alt">
   <div class="container">
     <div class="kit-label">Accordion &amp; modal</div>
-    <h2 class="title">Questions? Answers.</h2>
+    <h2 class="title">Common questions</h2>
     <details class="accordion" open><summary>How long does shipping take?</summary><div class="body">Most orders arrive in two business days.</div></details>
     <details class="accordion"><summary>Can I return it?</summary><div class="body">Yes, within 14 days, for any reason.</div></details>
     <details class="accordion"><summary>Is there a warranty?</summary><div class="body">One year, covering parts and labor.</div></details>
@@ -225,7 +237,7 @@
     </div>
     <dialog id="dlg" class="modal center">
       <h3 style="font-size: 28px">Remove this item?</h3>
-      <p class="muted">It will be removed from your cart.</p>
+      <p class="muted">It will be removed from your basket.</p>
       <form method="dialog" class="stack" style="margin-top: 24px; gap: 10px">
         <button class="btn lg block" onclick="ui.toast('Removed')">Remove</button>
         <button class="btn lg block gray">Cancel</button>
@@ -236,15 +248,15 @@
 
 <footer class="footer">
   <div class="container">
-    <p>Prices shown are examples. This page is a demo of the UI kit.</p>
+    <p>This shop is made up. This page is a demo of the UI kit.</p>
     <div class="cols">
-      <div><h4>Shop</h4><ul><li><a href="#">Store</a></li><li><a href="#">Orbit</a></li><li><a href="#">Accessories</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="#">Lamps</a></li><li><a href="#">Bulbs</a></li><li><a href="#">Spare parts</a></li></ul></div>
       <div><h4>Account</h4><ul><li><a href="#">Manage account</a></li><li><a href="#">Orders</a></li></ul></div>
       <div><h4>Support</h4><ul><li><a href="#">Help</a></li><li><a href="#">Contact</a></li></ul></div>
       <div><h4>About</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li></ul></div>
     </div>
     <div class="legal row" style="justify-content: space-between">
-      <span>Copyright © 2026 Kit. All rights reserved.</span>
+      <span>Copyright © 2026 Orbit. All rights reserved.</span>
       <span class="row" style="gap: 16px"><a href="#">Privacy</a><a href="#">Terms</a></span>
     </div>
   </div>
@@ -253,10 +265,10 @@
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("theme").addEventListener("change", (e) => ui.setTheme(e.detail));
-    const shades = { Graphite: "mono", Ocean: "", Sunset: "warm" };
+    const shades = { Plum: "#a3195b", Pine: "#1f5c46", Brick: "#c4512d" };
     document.getElementById("finish").addEventListener("change", (e) => {
       document.getElementById("finish-name").textContent = e.detail;
-      document.getElementById("preview").className = "orb " + shades[e.detail];
+      document.querySelector("#preview .lamp").style.setProperty("--shade", shades[e.detail]);
     });
   });
 </script>
